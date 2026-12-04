@@ -17,6 +17,14 @@ const PUTHH_CONFIG = {
   // (columns: Name, Role/Title, Testimony Text, Picture). While empty,
   // the site shows the bundled testimonies from supporters.json.
   TESTIMONIES_SHEET_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQkx0H_i2QM8-j_UgGopKgzF1R9azO48U3c8NI-i7MwFIWTH5JasuODne9Skq6T0vNkCGCM7MzMzfYP/pub?output=csv',
+  // Content spreadsheet tabs, published the same way (one CSV link per tab).
+  // While a link is empty, the site shows that tab's backup copy from
+  // static/content.json; once a link is set, the tab is the source of truth.
+  // Tab layouts: docs/content-updates.md; importable tabs:
+  // docs/templates/website-content.xlsx
+  TEAM_SHEET_URL: '',       // columns: Section, Name, Role, Affiliation, Photo, Bio
+  AWARDS_SHEET_URL: '',     // columns: Type, Year, Title, From, Description, Link
+  LINKS_SHEET_URL: '',      // columns: Name, URL
   // Google Form: Order Materials (iframe appends ?embedded=true)
   GOOGLE_FORM_URL: 'https://docs.google.com/forms/d/e/1FAIpQLScNOBfKAanjziMngN4BmT3u5t5XD_xUlo1_dXkkg3mvdpPFqQ/viewform',
   // Public-facing survey URL used in share/email text

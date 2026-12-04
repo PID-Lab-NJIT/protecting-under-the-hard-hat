@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Protecting Under the Hard Hat</title>
   <link rel="icon" type="image/png" href="static/assets/logos/PUTHH-Logo.png" />
-  <link rel="stylesheet" href="static/style.css?v=19" />
+  <link rel="stylesheet" href="static/style.css?v=20" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     /* ===== TAB NAVIGATION STYLES ===== */
@@ -102,6 +102,11 @@
 
     .tab-btn.active {
       color: var(--accent);
+    }
+
+    /* Dark mode: the plain red is too dark to read on the dark header */
+    body.dark-mode .tab-btn.active {
+      color: var(--accent-soft, #ff8a8a);
     }
 
     /* Special Survey Tab */
@@ -341,6 +346,11 @@
       gap: 12px;
     }
 
+    /* Dark mode: the plain red is too dark to read on the dark cards */
+    body.dark-mode .home-intro-link {
+      color: var(--accent-soft, #ff8a8a);
+    }
+
     /* ===== ABOUT SINGLE-TOPIC PANELS ===== */
     .single-card-wrap {
       max-width: 760px;
@@ -393,6 +403,101 @@
       text-transform: uppercase;
       letter-spacing: 1.5px;
       margin: 30px 0 22px;
+    }
+
+    /* ===== AWARDS & GRANTS (drawn from the spreadsheet — static/content.js) ===== */
+    .award-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto 30px;
+    }
+
+    /* Group labels centered like the ones on the team page */
+    #awardsGroups .team-row-label {
+      text-align: center;
+    }
+
+    .award-card {
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      background: var(--bg-secondary);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 16px;
+      padding: 28px 22px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Same icon tile as the Toolbox Talks cards */
+    .award-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--njit-blue);
+      background: rgba(28, 20, 117, 0.08);
+      border: 1.5px solid rgba(28, 20, 117, 0.18);
+      margin-bottom: 16px;
+    }
+
+    .award-year {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .award-card h4 {
+      font-size: 1.1rem;
+      margin: 6px 0 4px;
+      color: var(--text-primary);
+    }
+
+    .award-from {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .award-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .award-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    body.dark-mode .award-card {
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode .award-year,
+    body.dark-mode .award-link {
+      color: var(--accent-soft, #ff8a8a);
+    }
+
+    body.dark-mode .award-icon {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent-soft, #ff8a8a);
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     .bio-toggle {
@@ -721,6 +826,10 @@
       .carousel-btn.next { right: 6px; top: 134px; }
 
       .team-row .team-card {
+        width: 100%;
+      }
+
+      .award-card {
         width: 100%;
       }
 
@@ -1531,6 +1640,10 @@
       text-decoration: underline;
     }
 
+    body.dark-mode .contact-email-link {
+      color: var(--accent-soft, #ff8a8a);
+    }
+
     .copy-email-btn {
       display: inline-flex;
       align-items: center;
@@ -1713,7 +1826,12 @@
     }
 
     /* ===== FOOTER ===== */
+    /* One bottom bar: the © line on the left and one round icon per linked
+       social network on the right (drawn from the Links tab — static/content.js).
+       The page lays its sections out in a centered column, so the footer
+       needs an explicit full width before the bar can align with the cards. */
     .main-footer {
+      width: 100%;
       background: transparent;
       padding: 0;
       border: none;
@@ -1721,26 +1839,69 @@
       margin-top: auto;
     }
 
-    .footer-content {
-      max-width: 1200px;
+    .footer-bottom {
+      position: relative;
+      max-width: 900px;
       margin: 0 auto;
-    }
-
-    .footer-logo {
-      height: 52px;
-      opacity: 0.6;
-      margin-bottom: 16px;
-      transition: opacity 0.3s ease;
-    }
-
-    .footer-logo:hover {
-      opacity: 0.85;
-    }
-
-    .footer-text {
+      padding: 26px 8px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
       color: var(--text-secondary);
       font-size: 0.85rem;
-      opacity: 0.8;
+    }
+
+    .footer-bottom.no-social {
+      justify-content: center;
+    }
+
+    /* The site's own red gradient accent (same recipe as the section titles) */
+    .footer-bottom::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      border-radius: 2px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Round icon buttons in the style of the moon toggle in the nav */
+    .footer-social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-inset);
+      font-size: 1.05rem;
+      transition: transform 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+
+    .footer-social-link:hover,
+    .footer-social-link:focus-visible {
+      transform: rotate(-15deg) scale(1.08);
+      color: var(--accent-soft, var(--accent));
+    }
+
+    @media (max-width: 600px) {
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 24px;
+      }
     }
 
     /* ===== RESPONSIVE DESIGN ===== */
@@ -1984,7 +2145,7 @@
             <button data-tab="about-mission" onclick="switchTab('about-mission')">Our Mission</button>
             <button data-tab="about-goals" onclick="switchTab('about-goals')">Our Goals</button>
             <button data-tab="about-team" onclick="switchTab('about-team')">Meet the Team</button>
-            <!-- Alumni panel exists but is hidden from nav for now -->
+            <button id="navAwards" data-tab="about-awards" onclick="switchTab('about-awards')">Awards &amp; Grants</button>
           </div>
         </div>
 
@@ -2096,6 +2257,12 @@
           <p>The people behind the project.</p>
           <span class="overview-go">Explore <i class="fas fa-arrow-right"></i></span>
         </button>
+        <button class="overview-card" id="overviewAwards" onclick="switchTab('about-awards')">
+          <span class="overview-icon"><i class="fas fa-trophy"></i></span>
+          <h3>Awards &amp; Grants</h3>
+          <p>The recognition and funding behind our work.</p>
+          <span class="overview-go">Explore <i class="fas fa-arrow-right"></i></span>
+        </button>
       </div>
     </section>
 
@@ -2136,116 +2303,18 @@
       </div>
 
       <div class="team-section" style="border-top: none; margin-top: 0; padding-top: 0;">
-        <!-- Leaders row (alphabetical: Roni Barak Ventura, Chris Lalevee, Therese Edwards) -->
-        <div class="team-row">
-          <div class="team-card" onclick="openBioModal(this)" role="button" tabindex="0" title="Click to view full bio">
-            <div class="headshot-frame">
-              <img src="static/assets/headshots/RoniBarakVentura.webp" alt="Roni Barak Ventura">
-              <div class="headshot-overlay-badge"><i class="fas fa-expand"></i> Full Bio</div>
-            </div>
-            <div class="team-info">
-              <h4>Roni Barak Ventura</h4>
-              <p class="team-role">Assistant Professor</p>
-              <p class="team-bio">School of Applied Engineering and Technology, Newark College of Engineering, New Jersey Institute of Technology</p>
-              <button type="button" class="bio-btn-full" onclick="event.stopPropagation(); openBioModal(this);">
-                <span>View Full Bio</span>
-              </button>
-              <div class="bio-content" style="display:none;"><p>Dr. Roni Barak Ventura is an Assistant Professor in the School of Applied Engineering and Technology at the New Jersey Institute of Technology (NJIT). Her research focuses on designing human-centered technologies that promote health, well-being, and social good. By combining engineering, artificial intelligence, and human-computer interaction, she develops technologies that are not only effective but also relatable, trustworthy, and responsive to people's needs.</p><p>Her work spans digital health, rehabilitation engineering, and assistive technologies, including the development of telerehabilitation systems and other innovative tools to improve access to care. Through Protecting Under the Hard Hat, she works with construction industry partners to apply these engineering approaches to support construction workers and their families, creating evidence-based technologies that connect people with mental health, substance use, and wellness resources.</p><p>Dr. Barak Ventura's work is informed by both scientific research and her personal experience with depression and recovery, strengthening her commitment to reducing stigma and making it easier for people to seek help. Her broader research also uses data science and causal inference to better understand complex public health challenges and evaluate interventions and policies that improve health and well-being.</p></div>
-            </div>
-          </div>
-          <div class="team-card" onclick="openBioModal(this)" role="button" tabindex="0" title="Click to view full bio">
-            <div class="headshot-frame">
-              <img src="static/assets/headshots/ChrisLalevee.jpg" alt="Chris Lalevee">
-              <div class="headshot-overlay-badge"><i class="fas fa-expand"></i> Full Bio</div>
-            </div>
-            <div class="team-info">
-              <h4>Chris Lalevee</h4>
-              <p class="team-role">Member Assistance Coordinator</p>
-              <p class="team-bio">International Union of Operating Engineers Local 825</p>
-              <button type="button" class="bio-btn-full" onclick="event.stopPropagation(); openBioModal(this);">
-                <span>View Full Bio</span>
-              </button>
-              <div class="bio-content" style="display:none;"><p>Chris Lalevee is a Business Agent and Member Assistance Program (MAP) Coordinator for the International Union of Operating Engineers (IUOE) Local 825, representing thousands of heavy equipment operators throughout New Jersey and New York's Hudson Valley. A second-generation Operating Engineer and former crane operator, Chris transitioned from the field into union leadership, where he champions the health, safety, and well-being of construction workers.</p><p>Drawing on his own lived experience, Chris developed Local 825's confidential Member Assistance Program to connect members and their families with resources for mental health, substance use, and other personal challenges. He is also a founding member of the Alliance for Naloxone Safety in the Workplace, working with labor organizations, contractors, and industry leaders to promote overdose prevention, workplace naloxone programs, and supportive workplace policies.</p><p>A nationally recognized speaker and advocate, Chris collaborates with industry partners to integrate mental health, addiction recovery, overdose prevention, and suicide prevention into everyday construction safety, helping create workplaces where workers feel supported and empowered to seek help.</p></div>
-            </div>
-          </div>
-          <div class="team-card" onclick="openBioModal(this)" role="button" tabindex="0" title="Click to view full bio">
-            <div class="headshot-frame">
-              <img src="static/assets/headshots/ThereseEdwards.png" alt="Therese Edwards">
-              <div class="headshot-overlay-badge"><i class="fas fa-expand"></i> Full Bio</div>
-            </div>
-            <div class="team-info">
-              <h4>Therese Edwards</h4>
-              <p class="team-role">Health and Wellness Coordinator</p>
-              <p class="team-bio">International Union of Operating Engineers Local 825 Funds</p>
-              <button type="button" class="bio-btn-full" onclick="event.stopPropagation(); openBioModal(this);">
-                <span>View Full Bio</span>
-              </button>
-              <div class="bio-content" style="display:none;">Therese serves as Health and Wellness Coordinator for International Union of Operating Engineers Local 825 Funds.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="team-row-label">Student Researchers</div>
-
-        <!-- Students row (alphabetical) -->
-        <div class="team-row">
-          <div class="team-card" onclick="openBioModal(this)" role="button" tabindex="0" title="Click to view full bio">
-            <div class="headshot-frame">
-              <img src="static/assets/headshots/AndrewCouto.webp" alt="Andrew Couto">
-              <div class="headshot-overlay-badge"><i class="fas fa-expand"></i> Full Bio</div>
-            </div>
-            <div class="team-info">
-              <h4>Andrew Couto</h4>
-              <p class="team-role">Student Researcher</p>
-              <button type="button" class="bio-btn-full" onclick="event.stopPropagation(); openBioModal(this);">
-                <span>View Full Bio</span>
-              </button>
-              <div class="bio-content" style="display:none;"><p>Andrew Couto is a third-year civil engineering major at the New Jersey Institute of Technology, with minors in applied mathematics and business. On Protecting Under the Hard Hat, he designed the project's promotional materials, helped develop the worker survey, and contributes to the writing of the team's research publications. Outside the project, Andrew serves as president of NJIT's student chapter of the American Society of Civil Engineers and is a volunteer firefighter in his hometown.</p></div>
-            </div>
-          </div>
-          <div class="team-card" onclick="openBioModal(this)" role="button" tabindex="0" title="Click to view full bio">
-            <div class="headshot-frame">
-              <img src="static/assets/headshots/FrancoGiovannetti.webp" alt="Franco Giovannetti">
-              <div class="headshot-overlay-badge"><i class="fas fa-expand"></i> Full Bio</div>
-            </div>
-            <div class="team-info">
-              <h4>Franco Giovannetti</h4>
-              <p class="team-role">Student Researcher</p>
-              <button type="button" class="bio-btn-full" onclick="event.stopPropagation(); openBioModal(this);">
-                <span>View Full Bio</span>
-              </button>
-              <div class="bio-content" style="display:none;">B.Sc. Computer Science, expected 2029. Research interests: data science, health and safety, and web design.</div>
-            </div>
-          </div>
-          <div class="team-card" onclick="openBioModal(this)" role="button" tabindex="0" title="Click to view full bio">
-            <div class="headshot-frame">
-              <img src="static/assets/headshots/KrishPatel.webp" alt="Krish Patel">
-              <div class="headshot-overlay-badge"><i class="fas fa-expand"></i> Full Bio</div>
-            </div>
-            <div class="team-info">
-              <h4>Krish Patel</h4>
-              <p class="team-role">Student Researcher</p>
-              <button type="button" class="bio-btn-full" onclick="event.stopPropagation(); openBioModal(this);">
-                <span>View Full Bio</span>
-              </button>
-              <div class="bio-content" style="display:none;"><p>Krish Amitkumar Patel is an undergraduate student at the Albert Dorman Honors College (ADHC) of the New Jersey Institute of Technology (NJIT). He studies Computer Science and Applied Physics with minors in Design of the User Experience and Computational Mathematics. His career aspirations include full-stack engineering, AI engineering, and software development. He hopes to approach his education and career with an interdisciplinary mindset, combining a holistic set of skills to inform his endeavors. He is the backend engineer for this website.</p></div>
-            </div>
-          </div>
-        </div>
+        <!-- People are drawn from the Team tab of the content spreadsheet (static/content.js) -->
+        <div id="teamRows"></div>
       </div>
     </section>
 
-    <!-- ABOUT: ALUMNI (hidden from nav for now) -->
-    <section id="about-alumni" class="tab-panel" data-parent="about">
+    <!-- ABOUT: AWARDS & GRANTS (drawn from the "Awards & Grants" spreadsheet tab; hidden until it has entries) -->
+    <section id="about-awards" class="tab-panel" data-parent="about">
       <div class="section-header">
-        <h2><span class="diagonal-line">Alumni</span></h2>
-        <p>Former team members who contributed to Protecting Under the Hard Hat</p>
+        <h2><span class="diagonal-line"><i class="fas fa-trophy"></i> Awards &amp; Grants</span></h2>
+        <p>The recognition and funding that support our work</p>
       </div>
-      <div class="single-card-wrap">
-        <div class="about-card" style="text-align:center;">
-          <p>Alumni profiles coming soon.</p>
-        </div>
-      </div>
+      <div id="awardsGroups"></div>
     </section>
 
     <!-- SUPPORTERS: OVERVIEW LANDING -->
@@ -2834,10 +2903,17 @@
 
   </main>
 
-  <!-- Footer (NJIT logo + © text removed per request) -->
-  <footer class="main-footer"></footer>
+  <!-- Footer: © line + social icons, drawn from the Links tab of the content
+       spreadsheet (static/content.js). The year is filled in on load. -->
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <span>&copy; <span data-footer-year>2026</span> Protecting Under the Hard Hat. All rights reserved.</span>
+      <div class="footer-social" id="footerSocial"></div>
+    </div>
+  </footer>
 
-  <script src="static/config.js?v=6"></script>
+  <script src="static/config.js?v=7"></script>
+  <script src="static/sheet-utils.js?v=1"></script>
   <script>
     // ===== Config-driven values =====
     // Google Form (Order Materials): link + embedded iframe from PUTHH_CONFIG
@@ -3003,339 +3079,10 @@
         : 'Bio <i class="fas fa-chevron-down"></i>';
     }
 
-    // ===== Supporters (JSON-driven) =====
-    let SUPPORTERS = null;
-
-    /* Resolve a logo/photo reference into a usable URL. Accepts:
-       - full URLs (http/https) — Drive share links are converted to direct
-         image URLs so pasting "Copy link" from Drive just works
-       - repo-relative paths starting with logos/ or static/assets/
-       - bare filenames (assumed under static/assets/logos/) */
-    function resolveMediaUrl(value) {
-      const s = String(value || '').trim();
-      if (!s) return '';
-      if (/^https?:\/\//i.test(s)) {
-        const fileMatch = s.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i);
-        if (fileMatch) return 'https://drive.google.com/thumbnail?id=' + fileMatch[1] + '&sz=w400';
-        const idMatch = s.match(/[?&]id=([^&]+)/i);
-        if (idMatch && /drive\.google\.com/i.test(s)) return 'https://drive.google.com/thumbnail?id=' + idMatch[1] + '&sz=w400';
-        return s;
-      }
-      if (/^(logos|static\/assets)\//i.test(s)) return 'static/assets/' + s.replace(/^static\/assets\//i, '');
-      return 'static/assets/logos/' + s;
-    }
-
-    function supporterCardHTML(entry) {
-      const featured = entry.featured ? ' supporter-featured' : '';
-      const logoSrc = resolveMediaUrl(entry.logo);
-      const iconCls = entry.icon || 'fas fa-building';
-      const logo = logoSrc
-        ? `<img src="${logoSrc}" alt="${entry.name} logo" loading="lazy"
-             onerror="const p=this.parentElement; this.remove(); p?.querySelector('.logo-fallback-icon')?.classList.remove('hidden');">`
-        : '';
-      const link = entry.url
-        ? `<a href="${entry.url}" target="_blank" rel="noopener noreferrer">Visit website <i class="fas fa-arrow-up-right-from-square" style="font-size:.75em"></i></a>`
-        : '';
-      return `
-        <div class="supporter-card${featured}">
-          <div class="supporter-logo">
-            ${logo}
-            <i class="${iconCls} logo-fallback-icon${logoSrc ? ' hidden' : ''}" aria-hidden="true"></i>
-          </div>
-          <div class="supporter-card-text">
-            <h4>${entry.name}</h4>
-            ${link}
-          </div>
-        </div>`;
-    }
-
-    function renderSupporterGroup(gridId, entries) {
-      const grid = document.getElementById(gridId);
-      if (!grid) return;
-      grid.innerHTML = (entries || []).map(supporterCardHTML).join('');
-    }
-
-    // ===== Testimonies carousel =====
-    let carouselIndex = 0;
-    let carouselCount = 0;
-
-    function renderTestimonies(entries) {
-      const track = document.getElementById('testimonyTrack');
-      const dots = document.getElementById('testimonyDots');
-      if (!track || !dots) return;
-      carouselCount = (entries || []).length;
-      track.innerHTML = (entries || []).map(t => {
-        const photo = resolveMediaUrl(t.headshot) || 'static/assets/headshots/placeholder.svg';
-        return `
-        <div class="testimony-slide" role="group" aria-roledescription="slide">
-          <div class="headshot-frame">
-            <img src="${photo}" alt="${t.name}"
-              onerror="this.onerror=null; this.src='static/assets/headshots/placeholder.svg';">
-          </div>
-          <p class="testimony-quote">${t.quote}</p>
-          <div class="testimony-name">${t.name}</div>
-          <div class="testimony-affiliation">${t.affiliation || ''}</div>
-        </div>`;
-      }).join('');
-      dots.innerHTML = (entries || []).map((_, i) =>
-        `<button class="carousel-dot${i === 0 ? ' active' : ''}" onclick="carouselGoTo(${i})" aria-label="Go to testimony ${i + 1}"></button>`).join('');
-      carouselIndex = 0;
-      carouselUpdate();
-    }
-
-    function carouselUpdate() {
-      const track = document.getElementById('testimonyTrack');
-      if (!track) return;
-      track.style.transform = `translateX(-${carouselIndex * 100}%)`;
-      document.querySelectorAll('#testimonyDots .carousel-dot').forEach((d, i) =>
-        d.classList.toggle('active', i === carouselIndex));
-    }
-
-    function carouselMove(dir) {
-      if (!carouselCount) return;
-      carouselIndex = (carouselIndex + dir + carouselCount) % carouselCount;
-      carouselUpdate();
-    }
-
-    function carouselGoTo(i) {
-      carouselIndex = i;
-      carouselUpdate();
-    }
-
-    /* ===== Published Google Sheet pipeline (Supporters / Testimonies) =====
-       The team edits a Google Sheet (tabs: "Supporters", "Testimonies"),
-       publishes it to the web (File → Share → Publish to web → CSV), and the
-       site fetches the CSV directly. The bundled JSON always renders first;
-       the sheet only ever overlays it when it parses into usable data.
-       See docs/content-updates.md and the template files. */
-
-    const SHEET_CACHE_TTL = 10 * 60 * 1000; // 10 minutes
-
-    // Minimal RFC-4180-ish CSV parser: quoted fields, "" escapes, CRLF.
-    function parseCSV(text) {
-      const rows = [];
-      let row = [];
-      let field = '';
-      let inQuotes = false;
-      const pushField = () => { row.push(field); field = ''; };
-      const pushRow = () => {
-        pushField();
-        if (row.length > 1 || String(row[0] || '').trim() !== '') rows.push(row);
-        row = [];
-      };
-      for (let i = 0; i < text.length; i++) {
-        const c = text[i];
-        if (inQuotes) {
-          if (c === '"') {
-            if (text[i + 1] === '"') { field += '"'; i++; }
-            else inQuotes = false;
-          } else field += c;
-        } else if (c === '"') inQuotes = true;
-        else if (c === ',') pushField();
-        else if (c === '\n' || c === '\r') {
-          if (c === '\r' && text[i + 1] === '\n') i++;
-          pushRow();
-        } else field += c;
-      }
-      if (field !== '' || row.length) pushRow();
-      return rows;
-    }
-
-    // Normalized header lookup: "Entity Name" → "entityname"
-    function headerIndex(headers, name) {
-      const want = String(name).toLowerCase().replace(/[^a-z]/g, '');
-      return headers.findIndex(h => String(h).toLowerCase().replace(/[^a-z]/g, '') === want);
-    }
-
-    function parseSupportersSheet(text) {
-      const rows = parseCSV(text);
-      if (rows.length < 2) return null;
-      const headers = rows[0];
-      const iT = headerIndex(headers, 'Tab');
-      const iN = headerIndex(headers, 'Entity Name');
-      const iW = headerIndex(headers, 'Website Link');
-      const iL = headerIndex(headers, 'Logo Link');
-      if (iN < 0 || iT < 0) return null;
-      const out = { partners: [], associations: [], contractors: [], unions: [], industryAllies: [], testimonies: SUPPORTERS?.testimonies || [] };
-      for (const r of rows.slice(1)) {
-        const name = String(r[iN] || '').trim();
-        if (!name) continue;
-        const entry = {
-          name,
-          url: String(r[iW] || '').trim() || null,
-          logo: String(r[iL] || '').trim() || null,
-          featured: false,
-        };
-        // The Tab cell may list several groups ("Committed Partners,
-        // Associations") — the entry then appears in each of them.
-        const tokens = String(r[iT] || '').split(/\s*(?:[,/&+;]|\band\b|\n)\s*/i);
-        for (const token of tokens) {
-          const t = token.trim().toLowerCase();
-          if (!t) continue;
-          if (t.startsWith('association')) out.associations.push(entry);
-          else if (t.startsWith('contractor')) out.contractors.push(entry);
-          else if (t.startsWith('union')) out.unions.push(entry);
-          else if (t.startsWith('committed partner') || t.startsWith('partner')) out.partners.push(entry);
-          else if (t.startsWith('industry all')) out.industryAllies.push(entry);
-          // Unknown group names are ignored on purpose
-        }
-        // Blank Tab = staging row the team hasn't categorized yet — hidden
-      }
-      const total = out.partners.length + out.associations.length + out.contractors.length + out.unions.length + out.industryAllies.length;
-      return total ? out : null;
-    }
-
-    // First matching column among several accepted header spellings, so
-    // "Quote"/"Testimony Text", "Photo"/"Picture", "Role"/"Role/Title" all work.
-    function headerIndexAny(headers, names) {
-      for (const n of names) {
-        const i = headerIndex(headers, n);
-        if (i >= 0) return i;
-      }
-      return -1;
-    }
-
-    function parseTestimoniesSheet(text) {
-      const rows = parseCSV(text);
-      if (rows.length < 2) return null;
-      const headers = rows[0];
-      const iN = headerIndexAny(headers, ['Name']);
-      const iR = headerIndexAny(headers, ['Role', 'Role/Title']);
-      const iA = headerIndexAny(headers, ['Affiliation']);
-      const iQ = headerIndexAny(headers, ['Quote', 'Testimony Text']);
-      const iP = headerIndexAny(headers, ['Photo', 'Picture']);
-      if (iN < 0 || iQ < 0) return null;
-      const list = [];
-      for (const r of rows.slice(1)) {
-        const name = String(r[iN] || '').trim();
-        const quote = String(r[iQ] || '').trim();
-        if (!name || !quote) continue;
-        const role = String(r[iR] || '').trim();
-        const affiliation = String(r[iA] || '').trim();
-        list.push({
-          name,
-          quote,
-          affiliation: [role, affiliation].filter(Boolean).join(', '),
-          headshot: String(r[iP] || '').trim() || null,
-        });
-      }
-      return list.length ? list : null;
-    }
-
-    function readSheetCache(key) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return (Date.now() - parsed.t < SHEET_CACHE_TTL) ? parsed.data : null;
-      } catch { return null; }
-    }
-
-    function writeSheetCache(key, data) {
-      try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), data })); } catch { }
-    }
-
-    async function fetchPublishedCSV(url) {
-      const sep = url.includes('?') ? '&' : '?';
-      const res = await fetch(url + sep + 't=' + Date.now(), { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.text();
-    }
-
-    // Sheet overlay: fetch the published Supporters CSV and apply it per group.
-    // A group is replaced only when the sheet has at least one usable row for
-    // it — groups the team hasn't filled in yet keep the bundled JSON content.
-    // Stale-while-revalidate: a cached copy renders instantly, then every page
-    // load still re-checks the sheet in the background, so edits show up on
-    // the next page load instead of up to 10 minutes later.
-    async function loadSupportersFromSheet() {
-      const url = (typeof PUTHH_CONFIG !== 'undefined' && PUTHH_CONFIG.SUPPORTERS_SHEET_URL) || '';
-      if (!url) return;
-
-      const cached = readSheetCache('supportersSheet:v2');
-      if (cached) {
-        SUPPORTERS = cached;
-        renderSupporterGroups();
-      }
-      try {
-        const text = await fetchPublishedCSV(url);
-        const parsed = parseSupportersSheet(text);
-        if (!parsed) throw new Error('sheet had no usable rows');
-        const merged = { ...SUPPORTERS };
-        let applied = false;
-        for (const g of ['partners', 'associations', 'contractors', 'unions', 'industryAllies']) {
-          if ((parsed[g] || []).length) { merged[g] = parsed[g]; applied = true; }
-        }
-        if (!applied) throw new Error('sheet had no usable rows');
-        const changed = JSON.stringify(merged) !== JSON.stringify(SUPPORTERS);
-        SUPPORTERS = merged;
-        writeSheetCache('supportersSheet:v2', merged);
-        if (changed) renderSupporterGroups();
-      } catch (e) {
-        if (!cached) console.warn('Supporters sheet unavailable — keeping bundled content.', e);
-      }
-    }
-
-    // Same overlay for the testimonies tab — stale-while-revalidate like the
-    // supporters loader: cached rows render instantly, then every page load
-    // still re-checks the sheet in the background and re-renders on change.
-    async function loadTestimoniesFromSheet() {
-      const url = (typeof PUTHH_CONFIG !== 'undefined' && PUTHH_CONFIG.TESTIMONIES_SHEET_URL) || '';
-      if (!url) return;
-
-      const cached = readSheetCache('testimoniesSheet:v1');
-      if (cached) {
-        renderTestimonies(cached);
-        initTestimonyLightbox();
-      }
-      try {
-        const text = await fetchPublishedCSV(url);
-        const parsed = parseTestimoniesSheet(text);
-        if (!parsed) throw new Error('sheet had no usable rows');
-        const changed = JSON.stringify(parsed) !== JSON.stringify(cached);
-        writeSheetCache('testimoniesSheet:v1', parsed);
-        if (!cached || changed) {
-          renderTestimonies(parsed);
-          initTestimonyLightbox();
-        }
-      } catch (e) {
-        if (!cached) console.warn('Testimonies sheet unavailable — keeping bundled content.', e);
-      }
-    }
-
-    function renderSupporterGroups() {
-      // Committed Partners first everywhere; featured first, rest alphabetical.
-      // NOTE: keep supporters.json entries alphabetized by name within each
-      // group — these renderers enforce order, but the JSON should match.
-      const sortWithFeatured = (list) => {
-        const feat = (list || []).filter(x => x.featured);
-        const rest = (list || []).filter(x => !x.featured).sort((a, b) => a.name.localeCompare(b.name));
-        return [...feat, ...rest];
-      };
-      const sortAlpha = (list) => (list || []).slice().sort((a, b) => a.name.localeCompare(b.name));
-
-      const partners = sortWithFeatured(SUPPORTERS.partners);
-      renderSupporterGroup('partnersGrid', partners);
-      renderSupporterGroup('associationsGrid', sortWithFeatured(SUPPORTERS.associations));
-      renderSupporterGroup('contractorsGrid', sortAlpha(SUPPORTERS.contractors));
-      renderSupporterGroup('unionsGrid', sortWithFeatured(SUPPORTERS.unions));
-      renderSupporterGroup('industryAlliesGrid', sortAlpha(SUPPORTERS.industryAllies));
-      updateSupportersGroupVisibility();
-      initSupporterLogoLightbox();
-    }
-
-    // Groups with no entries (e.g. Industry Allies before the sheet fills in)
-    // hide their nav item, landing card, and panel entirely.
-    function updateSupportersGroupVisibility() {
-      const setEmpty = (id, empty) => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = empty ? 'none' : '';
-      };
-      const alliesEmpty = !(SUPPORTERS.industryAllies || []).length;
-      setEmpty('navIndustryAllies', alliesEmpty);
-      setEmpty('overviewIndustryAllies', alliesEmpty);
-      setEmpty('supporters-industry-allies', alliesEmpty);
-    }
+    // Supporters, Testimonies, Meet the Team, Awards & Grants and the footer
+    // links are loaded and drawn by static/content.js, which also reuses the
+    // lightbox and bio-panel functions below. Shared sheet helpers (CSV
+    // parsing, caching, fetching, URL handling) live in static/sheet-utils.js.
 
     // ===== Supporters List/Grid view toggle =====
     // One shared preference (localStorage) across the org tabs.
@@ -3362,24 +3109,7 @@
       });
     }
 
-    async function loadSupporters() {
-      try {
-        const r = await fetch('static/supporters.json', { cache: 'no-cache' });
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        SUPPORTERS = await r.json();
-      } catch (e) {
-        console.error('Failed to load supporters.json', e);
-        SUPPORTERS = { partners: [], associations: [], contractors: [], unions: [], industryAllies: [], testimonies: [] };
-      }
 
-      renderSupporterGroups();
-      renderTestimonies(SUPPORTERS.testimonies || []);
-      initTestimonyLightbox();
-
-      // Sheet overlay runs after the bundled content is on screen
-      await loadSupportersFromSheet();
-      await loadTestimoniesFromSheet();
-    }
 
     // Handle Newsletter Submit
     function handleNewsletterSubmit(event) {
@@ -3495,20 +3225,50 @@
 
       const overlay = document.getElementById('bioModalOverlay');
       if (overlay) {
+        // Remember what opened the panel, so focus can return to it on close
+        const active = document.activeElement;
+        overlay._opener = active && card.contains(active) ? active : card;
         overlay.classList.add('active');
         overlay.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        // The overlay is still visibility:hidden for the first frames of its
+        // fade-in, and a hidden button cannot take focus: retry on frames
+        // until focus lands (gives up if the panel is closed meanwhile).
+        const focusCloseBtn = (tries = 0) => {
+          if (!overlay.classList.contains('active') || tries > 20) return;
+          const closeBtn = document.getElementById('bioModalCloseBtn');
+          closeBtn?.focus({ preventScroll: true });
+          if (closeBtn && document.activeElement !== closeBtn) {
+            requestAnimationFrame(() => focusCloseBtn(tries + 1));
+          }
+        };
+        requestAnimationFrame(() => focusCloseBtn());
       }
     }
 
     function closeBioModal() {
       const overlay = document.getElementById('bioModalOverlay');
-      if (overlay) {
+      if (overlay && overlay.classList.contains('active')) {
         overlay.classList.remove('active');
         overlay.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        // Hand keyboard focus back to the card that opened the panel
+        const opener = overlay._opener;
+        overlay._opener = null;
+        if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
       }
     }
+
+    // The panel is a dialog: Tab stays on its close button instead of moving
+    // to the page behind it. (Delegated: the overlay is parsed after this script.)
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const overlay = document.getElementById('bioModalOverlay');
+      if (overlay && overlay.classList.contains('active') && overlay.contains(e.target)) {
+        e.preventDefault();
+        document.getElementById('bioModalCloseBtn')?.focus();
+      }
+    });
 
     // Modal backdrop click & Escape key listener
     document.addEventListener('click', (e) => {
@@ -3562,8 +3322,12 @@
       }
     });
 
+    // Escape closes whichever full-screen view is open: the photo zoom or
+    // the bio panel.
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeImageLightbox();
+      if (e.key !== 'Escape') return;
+      closeImageLightbox();
+      closeBioModal();
     });
 
     // Wire up each material slide image: blurred letterbox fill, hover pill,
@@ -3776,11 +3540,11 @@
       });
     }
 
-    // Initialize on load
+    // Initialize on load. (Content — supporters, testimonies, team, awards,
+    // footer links — is loaded by static/content.js, which runs after this.)
     window.addEventListener('load', () => {
       initTheme();
       updateTabIndicator();
-      loadSupporters();
       initMaterialImageLightbox();
       initTeamHeadshotBlur();
       initSupportersView();
@@ -3792,6 +3556,10 @@
     // Update indicator on resize
     window.addEventListener('resize', updateTabIndicator);
   </script>
+
+  <!-- Site content: supporters, testimonies, team, awards and footer links,
+       from the bundled backups and the published spreadsheet tabs -->
+  <script src="static/content.js?v=1"></script>
 
   <!-- FULL SCREEN BIO MODAL OVERLAY -->
   <div id="bioModalOverlay" class="bio-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">

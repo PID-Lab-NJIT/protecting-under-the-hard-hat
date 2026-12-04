@@ -2812,6 +2812,13 @@ body.dark-mode .distance-badge {
   transform: rotate(90deg);
 }
 
+/* Keyboard focus ring for the close button (focus moves to it when a panel
+   opens). Same ring as .team-card:focus-visible. */
+.bio-modal-close:focus-visible {
+  outline: 3px solid var(--accent-soft, var(--accent, #cc0000));
+  outline-offset: 3px;
+}
+
 .bio-modal-header {
   display: flex;
   align-items: center;
@@ -2897,6 +2904,26 @@ body.dark-mode .distance-badge {
   transform: translateY(-6px);
   box-shadow: 0 16px 36px rgba(28, 20, 117, 0.12);
   border-color: var(--accent, #cc0000);
+}
+
+/* Keyboard focus ring in the site's red on every system (the browser default
+   picks an OS color). Same shape as .mode-option:focus-visible. */
+.team-card:focus-visible {
+  outline: 3px solid var(--accent-soft, var(--accent, #cc0000));
+  outline-offset: 3px;
+}
+
+/* A card without a bio is not clickable, so it keeps the normal cursor and
+   does not lift, change border or zoom on hover. (Specific enough to win
+   over the .team-card:hover rules in index.html.) */
+.team-row .team-card.team-card--plain {
+  cursor: default;
+}
+
+.team-row .team-card.team-card--plain:hover {
+  transform: none;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.04);
 }
 
 .headshot-frame {
@@ -3271,7 +3298,9 @@ body.dark-mode .material-card {
   padding: 5px 12px;
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--text-secondary);
+  /* The unselected option: the lighter secondary gray was hard to read
+     on the gray pill (2.9:1); the primary text color is clear in both themes. */
+  color: var(--text-primary);
   cursor: pointer;
   transition: all 0.2s ease;
 }
