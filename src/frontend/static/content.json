@@ -1,5 +1,5 @@
 {
-  "_note": "Backup copy of the content that the published spreadsheet tabs control (Team, Awards & Grants, Links). It is what the site shows until a tab's link is added in static/config.js, and whenever a tab can't be reached. Each tab replaces its section here completely once it is linked. Column layouts: docs/content-updates.md; importable tabs: docs/templates/website-content.xlsx.",
+  "_note": "Backup copy of the content that the published spreadsheet tabs control (Team, Awards & Grants, Resources, Page Text, Links). It is what the site shows until a tab's link is added in static/config.js, and whenever a tab can't be reached. Each tab replaces its section here completely once it is linked. Column layouts: docs/content-updates.md; importable tabs: docs/templates/website-content.xlsx.",
   "team": [
     {
       "section": "",
@@ -60,8 +60,189 @@
       "link": ""
     }
   ],
+  "resources": [
+    {
+      "section": "Toolbox Talks",
+      "intro": "Free, ready-to-use suicide prevention talks and communication materials for your jobsite, toolbox meetings, and union hall.",
+      "title": "Construction Suicide Prevention Week",
+      "icon": "People",
+      "description": "Free bilingual (English & Spanish) toolbox talks covering stress, opioids, sleep, and how to reach out for help.",
+      "link": "https://constructionsuicideprevention.com/resources/toolbox-talks/"
+    },
+    {
+      "section": "",
+      "intro": "",
+      "title": "CIASP Toolbox Talks",
+      "icon": "Hard hat",
+      "description": "Downloadable STAND Up toolbox talk templates you can brand and share with your crews.",
+      "link": "https://www.preventconstructionsuicide.com/toolbox-talks"
+    },
+    {
+      "section": "",
+      "intro": "",
+      "title": "Construction CareLine Toolkit",
+      "icon": "Megaphone",
+      "description": "Ready-to-use employer communications: safety-meeting guides, posters, emails, and social posts.",
+      "link": "https://www.suicide-stops-here.org/construction-careline-communications-toolkit/"
+    }
+  ],
+  "siteText": [
+    {
+      "page": "Home",
+      "which": "About card",
+      "text": "Protecting Under the Hard Hat is a collaborative initiative between the construction industry and NJIT that connects construction workers and their families with resources for mental health, substance use, and overall well-being. Through a brief survey and resource platform, we aim to make it easier to find support and access help when it is needed. As the initiative grows, we continue to expand our resources, partnerships, and outreach to better serve the construction community."
+    },
+    {
+      "page": "Home",
+      "which": "About link",
+      "text": "Learn more about our mission and committed partners"
+    },
+    {
+      "page": "Home",
+      "which": "Mission card",
+      "text": "Protecting Under the Hard Hat connects construction workers and their families with trusted resources for mental health, substance use, and overall well-being. We are committed to expanding access to support across the construction industry so that help is available when and where it is needed."
+    },
+    {
+      "page": "Home",
+      "which": "Mission link",
+      "text": "Read more"
+    },
+    {
+      "page": "About Us",
+      "which": "Subtitle",
+      "text": "Learn about our mission, our goals, our committed partners, and the people who make this initiative possible"
+    },
+    {
+      "page": "About Us",
+      "which": "Mission card",
+      "text": "Why Protecting Under the Hard Hat exists and who we serve."
+    },
+    {
+      "page": "About Us",
+      "which": "Goals card",
+      "text": "What we aim to change across the construction industry."
+    },
+    {
+      "page": "About Us",
+      "which": "Team card",
+      "text": "The people behind the project."
+    },
+    {
+      "page": "About Us",
+      "which": "Awards card",
+      "text": "The recognition and funding behind our work."
+    },
+    {
+      "page": "Our Mission",
+      "which": "Text",
+      "text": "Protecting Under the Hard Hat is dedicated to improving access to mental health, substance use, and wellness resources for construction workers and their families. Through education, outreach, and resource navigation tools, we aim to make it easier to find support, reduce barriers to seeking help, and promote a healthier construction workforce."
+    },
+    {
+      "page": "Our Goals",
+      "which": "Text",
+      "text": "Our goals are to increase awareness of mental health and substance use challenges within the construction industry, reduce stigma surrounding help-seeking, and connect individuals with trusted resources and support services. We strive to foster a culture in which mental well-being is valued alongside physical safety and where workers know that help is available when they need it."
+    },
+    {
+      "page": "Awards & Grants",
+      "which": "Subtitle",
+      "text": "The recognition and funding that support our work"
+    },
+    {
+      "page": "Supporters",
+      "which": "Subtitle",
+      "text": "The partners, associations, contractors, unions, and voices standing behind this initiative"
+    },
+    {
+      "page": "Supporters",
+      "which": "Partners card",
+      "text": "The core partners behind the initiative."
+    },
+    {
+      "page": "Supporters",
+      "which": "Associations card",
+      "text": "Industry associations backing our mission."
+    },
+    {
+      "page": "Supporters",
+      "which": "Contractors card",
+      "text": "Contractors championing worker wellbeing."
+    },
+    {
+      "page": "Supporters",
+      "which": "Unions card",
+      "text": "Labor unions supporting their members."
+    },
+    {
+      "page": "Supporters",
+      "which": "Allies card",
+      "text": "Allied organizations amplifying our mission."
+    },
+    {
+      "page": "Supporters",
+      "which": "Testimonies card",
+      "text": "Voices from the field."
+    },
+    {
+      "page": "Committed Partners",
+      "which": "Subtitle",
+      "text": "The core partners supporting Protecting Under the Hard Hat"
+    },
+    {
+      "page": "Associations",
+      "which": "Subtitle",
+      "text": "Associations supporting Protecting Under the Hard Hat"
+    },
+    {
+      "page": "Contractors",
+      "which": "Subtitle",
+      "text": "Contractors supporting Protecting Under the Hard Hat"
+    },
+    {
+      "page": "Unions",
+      "which": "Subtitle",
+      "text": "Unions supporting Protecting Under the Hard Hat"
+    },
+    {
+      "page": "Industry Allies",
+      "which": "Subtitle",
+      "text": "Allied organizations supporting Protecting Under the Hard Hat"
+    },
+    {
+      "page": "Testimonies",
+      "which": "Subtitle",
+      "text": "Voices from the construction community"
+    },
+    {
+      "page": "Resources",
+      "which": "View Resources card",
+      "text": "Browse the full list of support resources."
+    },
+    {
+      "page": "Order Materials",
+      "which": "Subtitle",
+      "text": "We offer a variety of outreach materials to help spread awareness about mental health and wellbeing in the construction industry. From weatherproof vinyl banners to stickers and posters, we have materials to support your jobsite, union hall, or organization."
+    },
+    {
+      "page": "Order Materials",
+      "which": "Form heading",
+      "text": "Request Materials Form"
+    },
+    {
+      "page": "Order Materials",
+      "which": "Form text",
+      "text": "Fill out the form below to request materials for your jobsite, union hall, or organization. We'll review your request and get back to you with availability and shipping details."
+    },
+    {
+      "page": "Contact",
+      "which": "Subtitle",
+      "text": "We'd love to hear from you. Send us your feedback or questions."
+    }
+  ],
   "links": {
     "instagram": "",
-    "linkedin": ""
+    "linkedin": "",
+    "orderform": "https://docs.google.com/forms/d/e/1FAIpQLScNOBfKAanjziMngN4BmT3u5t5XD_xUlo1_dXkkg3mvdpPFqQ/viewform",
+    "contactemail": "info@protectingunderthehardhat.org",
+    "viewresources": "questionnaire/?resources=1"
   }
 }

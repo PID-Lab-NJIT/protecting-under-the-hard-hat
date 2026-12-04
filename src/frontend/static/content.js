@@ -1,5 +1,5 @@
-/* PUTHH site content — Supporters, Testimonies, Meet the Team, Awards & Grants
-   and the footer links.
+/* PUTHH site content — Supporters, Testimonies, Meet the Team, Awards & Grants,
+   Resources, page wording and the site's links.
 
    Every area works the same way:
    1. A bundled backup (static/supporters.json, static/content.json) renders
@@ -10,8 +10,8 @@
    The team edits the spreadsheet and the site picks the change up on the
    visitor's next page load — no developer, no deploy. Column layouts and
    editing rules: docs/content-updates.md; ready-made tabs to import:
-   docs/templates/website-content.xlsx. Shared helpers (CSV parsing, caching,
-   fetching, escaping, URL checks) are in static/sheet-utils.js. */
+   docs/templates/website-content.xlsx. Shared helpers (CSV parsing, header
+   lookup, caching, fetching, escaping, URL checks) are in static/sheet-utils.js. */
 
 let SUPPORTERS = null;
 
@@ -94,15 +94,15 @@ function carouselGoTo(i) {
 
 function parseSupportersSheet(text) {
   const rows = parseCSV(text);
-  if (rows.length < 2) return null;
-  const headers = rows[0];
-  const iT = headerIndex(headers, 'Tab');
+  const h = findHeaderRow(rows, [['Entity Name'], ['Tab', 'Show on page']]);
+  if (h < 0) return null;
+  const headers = rows[h];
+  const iT = headerIndexAny(headers, ['Tab', 'Show on page']);
   const iN = headerIndex(headers, 'Entity Name');
   const iW = headerIndex(headers, 'Website Link');
   const iL = headerIndex(headers, 'Logo Link');
-  if (iN < 0 || iT < 0) return null;
   const out = { partners: [], associations: [], contractors: [], unions: [], industryAllies: [], testimonies: SUPPORTERS?.testimonies || [] };
-  for (const r of rows.slice(1)) {
+  for (const r of rows.slice(h + 1)) {
     const name = String(r[iN] || '').trim();
     if (!name) continue;
     const entry = {
@@ -132,16 +132,16 @@ function parseSupportersSheet(text) {
 
 function parseTestimoniesSheet(text) {
   const rows = parseCSV(text);
-  if (rows.length < 2) return null;
-  const headers = rows[0];
+  const h = findHeaderRow(rows, [['Name'], ['Testimony Text', 'Quote']]);
+  if (h < 0) return null;
+  const headers = rows[h];
   const iN = headerIndexAny(headers, ['Name']);
   const iR = headerIndexAny(headers, ['Role', 'Role/Title']);
   const iA = headerIndexAny(headers, ['Affiliation']);
   const iQ = headerIndexAny(headers, ['Quote', 'Testimony Text']);
   const iP = headerIndexAny(headers, ['Photo', 'Picture']);
-  if (iN < 0 || iQ < 0) return null;
   const list = [];
-  for (const r of rows.slice(1)) {
+  for (const r of rows.slice(h + 1)) {
     const name = String(r[iN] || '').trim();
     const quote = String(r[iQ] || '').trim();
     if (!name || !quote) continue;
@@ -157,10 +157,12 @@ function parseTestimoniesSheet(text) {
   return list.length ? list : null;
 }
 
-/* ===== Simple list tabs: Team, Awards & Grants, Links =====
-   Shared shape: find the columns by their headers, skip the header row and
-   drop rows whose required column is blank — so half-finished rows can stay
-   in the sheet without appearing on the site. Rows keep their sheet order.
+/* ===== Simple list tabs: Team, Awards & Grants, Resources, Links, Page Text
+   Shared shape: find the header row (a tab may start with a title and a
+   one-line instruction), find the columns by their headers, then keep the rows
+   below it and drop rows whose required column is blank — so half-finished rows
+   can stay in the sheet without appearing on the site. Rows keep their sheet
+   order.
 
    Returns null when the header doesn't look like this tab at all (a renamed
    or missing required column), which makes the loader keep the last good
@@ -168,12 +170,13 @@ function parseTestimoniesSheet(text) {
 function readListRows(text, spec, required) {
   const rows = parseCSV(text);
   if (!rows.length) return null;
+  const h = findHeaderRow(rows, required.map(k => spec[k]));
+  if (h < 0) return null;
   const idx = {};
   for (const [key, names] of Object.entries(spec)) {
-    idx[key] = headerIndexAny(rows[0], names);
-    if (idx[key] < 0 && required.includes(key)) return null;
+    idx[key] = headerIndexAny(rows[h], names);
   }
-  return rows.slice(1)
+  return rows.slice(h + 1)
     .map(r => Object.fromEntries(Object.keys(spec).map(k => [k, idx[k] < 0 ? '' : String(r[idx[k]] || '').trim()])))
     .filter(r => required.every(k => r[k]));
 }
@@ -205,12 +208,72 @@ function parseAwardsSheet(text) {
   }, ['title']);
 }
 
-// Links — "Name" is the key the site knows (instagram, linkedin, …) and
-// "URL" is where it points. Returned as { name: url }.
+// Links — "Name" is the key the site knows (instagram, linkedin, orderForm,
+// contactEmail, viewResources) and "URL" is where it points. Returned as
+// { name: url } with lower-case names.
 function parseLinksSheet(text) {
   const rows = readListRows(text, { name: ['Name'], url: ['URL', 'Link'] }, ['name', 'url']);
   if (!rows) return null;
   return Object.fromEntries(rows.map(r => [r.name.toLowerCase(), r.url]));
+}
+
+// Resources — one row per card. "Section" names a group on the page (today
+// "Toolbox Talks"); its rows carry the section's intro once, on its first row.
+// A new section name simply makes a new group, with no code change.
+function parseResourcesSheet(text) {
+  return readListRows(text, {
+    section: ['Section'],
+    intro: ['Section intro', 'Intro'],
+    title: ['Title'],
+    icon: ['Icon'],
+    description: ['Description'],
+    link: ['Link', 'URL'],
+  }, ['title']);
+}
+
+// Page Text — one row per wording block. "Page" and "Which text" together
+// name the spot on the site; the matching elements carry
+// data-site-text="page|which text" in index.html.
+function parseSiteTextSheet(text) {
+  return readListRows(text, {
+    page: ['Page'],
+    which: ['Which text', 'Text block'],
+    text: ['Text'],
+  }, ['page', 'which']);
+}
+
+/* ===== Icons =====
+   Icon names a host can type in a sheet ("Hard hat"), mapped to the site's
+   icon set. A raw icon class (fa-heart) is accepted too; anything else falls
+   back to the icon the spot uses by default. */
+const ICONS = {
+  people: 'fa-people-arrows',
+  'hard hat': 'fa-helmet-safety',
+  megaphone: 'fa-bullhorn',
+  toolbox: 'fa-toolbox',
+  heart: 'fa-heart',
+  phone: 'fa-phone',
+  book: 'fa-book-open',
+  video: 'fa-video',
+  shield: 'fa-shield-halved',
+  clipboard: 'fa-clipboard-check',
+  flag: 'fa-flag',
+  list: 'fa-rectangle-list',
+  note: 'fa-note-sticky',
+  users: 'fa-users',
+  handshake: 'fa-handshake',
+  lightbulb: 'fa-lightbulb',
+  chat: 'fa-comments',
+  globe: 'fa-globe',
+  calendar: 'fa-calendar-days',
+  envelope: 'fa-envelope',
+};
+
+function iconClass(name, fallback) {
+  const key = String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  if (!key) return fallback;
+  if (/^fa-[a-z0-9-]+$/.test(key)) return key;
+  return ICONS[key] || fallback;
 }
 
 
@@ -310,7 +373,15 @@ function loadAwardsFromSheet() {
 }
 
 function loadLinksFromSheet() {
-  return loadPublishedSheet('contentSheet:links', sheetUrl('LINKS_SHEET_URL'), parseLinksSheet, renderSocialLinks);
+  return loadPublishedSheet('contentSheet:links', sheetUrl('LINKS_SHEET_URL'), parseLinksSheet, renderLinks);
+}
+
+function loadResourcesFromSheet() {
+  return loadPublishedSheet('contentSheet:resources', sheetUrl('RESOURCES_SHEET_URL'), parseResourcesSheet, renderResources);
+}
+
+function loadSiteTextFromSheet() {
+  return loadPublishedSheet('contentSheet:sitetext', sheetUrl('SITETEXT_SHEET_URL'), parseSiteTextSheet, applySiteText);
 }
 
 /* ===== Meet the Team ===== */
@@ -435,9 +506,135 @@ function renderSocialLinks(links) {
   if (year) year.textContent = String(new Date().getFullYear());
 }
 
+/* ===== Links tab =====
+   Names the site knows (matched without regard to case):
+     instagram, linkedin   footer icons (drawn by renderSocialLinks)
+     orderForm             Order Materials: the form button and the embedded form
+     contactEmail          Contact page: the email link and what Copy copies
+     viewResources         Resources page: the "View Resources" button
+   A blank or unusable value leaves the page as it is. */
+function renderLinks(links) {
+  renderSocialLinks(links);
+  const value = (name) => String(links?.[name] ?? '').trim();
+
+  const form = safeUrl(value('orderform'));
+  const formSrc = form ? form + (form.includes('?') ? '&' : '?') + 'embedded=true' : '';
+  const formLink = document.getElementById('materialsFormLink');
+  if (form && formLink) formLink.href = form;
+  const formFrame = document.getElementById('materialsFormFrame');
+  // assigning the same src would reload the embedded form
+  if (formSrc && formFrame && formFrame.getAttribute('src') !== formSrc) formFrame.src = formSrc;
+
+  const email = value('contactemail');
+  const emailLink = document.getElementById('contactEmailLink');
+  if (emailLink && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    emailLink.href = 'mailto:' + email;
+    emailLink.textContent = email;
+  }
+
+  const view = safeUrl(value('viewresources'), { allowRelative: true });
+  const viewLink = document.getElementById('viewResourcesLink');
+  if (view && viewLink) viewLink.setAttribute('href', view);
+}
+
+/* ===== Resources page ===== */
+// Cards are grouped by their Section in order of first appearance; a row with
+// a blank Section belongs to the section above it (rows above the first named
+// section form an untitled group). The section's intro comes from the first
+// row that has one.
+function renderResources(rows) {
+  const wrap = document.getElementById('resourceSections');
+  if (!wrap) return;
+  const sections = [];
+  let current = null;
+  for (const r of rows || []) {
+    if (r.section) {
+      current = sections.find(s => s.label === r.section);
+      if (!current) {
+        current = { label: r.section, intro: '', items: [] };
+        sections.push(current);
+      }
+    } else if (!current) {
+      current = { label: '', intro: '', items: [] };
+      sections.push(current);
+    }
+    if (r.intro && !current.intro) current.intro = r.intro;
+    current.items.push(r);
+  }
+  wrap.innerHTML = sections.map(s => `
+      <div class="toolbox-section">
+        ${s.label ? `<h3 class="toolbox-title"><i class="fas fa-toolbox"></i> ${esc(s.label)}</h3>` : ''}
+        ${s.intro ? `<p class="toolbox-intro">${esc(s.intro)}</p>` : ''}
+        <div class="toolbox-grid">${s.items.map(resourceCardHTML).join('')}</div>
+      </div>`).join('');
+}
+
+// A card with a usable link is a link with a "Visit resource" line; a card
+// without one is plain (nothing suggests a click that does nothing).
+function resourceCardHTML(r) {
+  const url = safeUrl(r.link);
+  const icon = iconClass(r.icon, 'fa-toolbox');
+  const inner = `
+          <span class="toolbox-icon"><i class="fas ${icon}"></i></span>
+          <h4>${esc(r.title)}</h4>
+          ${r.description ? `<p>${esc(r.description)}</p>` : ''}
+          ${url ? '<span class="toolbox-link">Visit resource <i class="fas fa-arrow-up-right-from-square"></i></span>' : ''}`;
+  return url
+    ? `<a class="toolbox-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${inner}
+        </a>`
+    : `<div class="toolbox-card toolbox-card--plain">${inner}
+        </div>`;
+}
+
+/* ===== Page Text ===== */
+// "Page|Which text" is matched without regard to case or extra spaces.
+function siteTextKey(page, which) {
+  return `${page}|${which}`.toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+// Puts one wording block into its element. Elements marked data-site-text-plain
+// (link and button captions) take plain text; the others take paragraphs: a
+// blank line in the sheet starts a new paragraph, added after this one.
+function setSiteText(el, text) {
+  if (el.hasAttribute('data-site-text-plain')) {
+    el.textContent = String(text).replace(/\s+/g, ' ');
+    return;
+  }
+  const blocks = String(text).split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+  let last = el;
+  (blocks.length ? blocks : ['']).forEach((block, i) => {
+    let target = el;
+    if (i > 0) {
+      target = el.cloneNode(false);
+      target.removeAttribute('data-site-text');
+      target.setAttribute('data-site-text-extra', '');
+      last.after(target);
+    }
+    target.innerHTML = esc(block).replace(/\n/g, '<br>');
+    last = target;
+  });
+  // drop paragraphs left over from a longer text applied earlier
+  while (last.nextElementSibling && last.nextElementSibling.hasAttribute('data-site-text-extra')) {
+    last.nextElementSibling.remove();
+  }
+}
+
+function applySiteText(rows) {
+  const texts = new Map();
+  for (const r of rows || []) {
+    if (r.text) texts.set(siteTextKey(r.page, r.which), r.text);
+  }
+  document.querySelectorAll('[data-site-text]').forEach(el => {
+    const [page, which] = String(el.dataset.siteText).split('|');
+    const text = texts.get(siteTextKey(page, which));
+    if (text !== undefined) setSiteText(el, text);
+  });
+}
+
 /* ===== Startup: bundled backups first, then every linked tab ===== */
-// Backup copy of Team / Awards & Grants / Links (static/content.json).
-let CONTENT = { team: [], awards: [], links: {} };
+// Backup copy of every tab (static/content.json): team, awards, links,
+// resources, siteText.
+let CONTENT = { team: [], awards: [], links: {}, resources: [], siteText: [] };
 
 async function loadBundledContent() {
   try {
@@ -462,7 +659,9 @@ async function loadBundledContent() {
   }
   renderTeam(CONTENT.team || []);
   renderAwards(CONTENT.awards || []);
-  renderSocialLinks(CONTENT.links || {});
+  renderResources(CONTENT.resources || []);
+  applySiteText(CONTENT.siteText || []);
+  renderLinks(CONTENT.links || {});
 }
 
 window.addEventListener('load', () => {
@@ -471,6 +670,8 @@ window.addEventListener('load', () => {
     loadTestimoniesFromSheet(),
     loadTeamFromSheet(),
     loadAwardsFromSheet(),
+    loadResourcesFromSheet(),
+    loadSiteTextFromSheet(),
     loadLinksFromSheet(),
   ]));
 });

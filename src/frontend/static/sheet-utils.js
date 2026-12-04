@@ -53,6 +53,22 @@ function headerIndexAny(headers, names) {
   return -1;
 }
 
+/* Find the header row of a tab. Tabs may start with a title row and a
+   one-line instruction (see the "Start Here" layout), so the header is not
+   always row 1: return the first row, within the first `scanLimit` rows, in
+   which every required column can be found (each entry of `required` lists
+   the accepted spellings of one column). Returns -1 when no row qualifies.
+   Title and instruction rows hold a single cell, so rows with one cell never
+   count as the header. */
+function findHeaderRow(rows, required, scanLimit = 12) {
+  const limit = Math.min(rows.length, scanLimit);
+  for (let i = 0; i < limit; i++) {
+    if (rows[i].length < 2) continue;
+    if (required.every(names => headerIndexAny(rows[i], names) >= 0)) return i;
+  }
+  return -1;
+}
+
 function readSheetCache(key) {
   try {
     const raw = localStorage.getItem(key);
@@ -128,7 +144,7 @@ function paragraphsHTML(text) {
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
-    SHEET_CACHE_TTL, parseCSV, headerIndex, headerIndexAny,
+    SHEET_CACHE_TTL, parseCSV, headerIndex, headerIndexAny, findHeaderRow,
     readSheetCache, writeSheetCache, fetchPublishedCSV,
     resolveMediaUrl, esc, safeUrl, paragraphsHTML,
   };

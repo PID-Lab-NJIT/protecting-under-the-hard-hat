@@ -24,7 +24,9 @@ const PUTHH_CONFIG = {
   // docs/templates/website-content.xlsx
   TEAM_SHEET_URL: '',       // columns: Section, Name, Role, Affiliation, Photo, Bio
   AWARDS_SHEET_URL: '',     // columns: Type, Year, Title, From, Description, Link
-  LINKS_SHEET_URL: '',      // columns: Name, URL
+  LINKS_SHEET_URL: '',      // columns: Name, What it is, URL
+  RESOURCES_SHEET_URL: '',  // columns: Section, Section intro, Title, Icon, Description, Link
+  SITETEXT_SHEET_URL: '',   // columns: Page, Which text, Text
   // Google Form: Order Materials (iframe appends ?embedded=true)
   GOOGLE_FORM_URL: 'https://docs.google.com/forms/d/e/1FAIpQLScNOBfKAanjziMngN4BmT3u5t5XD_xUlo1_dXkkg3mvdpPFqQ/viewform',
   // Public-facing survey URL used in share/email text

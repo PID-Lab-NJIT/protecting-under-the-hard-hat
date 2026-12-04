@@ -3550,6 +3550,17 @@ body.dark-mode .image-lightbox-container {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
 
+/* A card without a link (Resources tab, blank Link cell) is not clickable,
+   so it keeps the normal cursor and does not lift on hover. */
+.toolbox-card--plain {
+  cursor: default;
+}
+
+.toolbox-card--plain:hover {
+  transform: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
 .toolbox-icon {
   width: 52px;
   height: 52px;

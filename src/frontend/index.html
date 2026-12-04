@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Protecting Under the Hard Hat</title>
   <link rel="icon" type="image/png" href="static/assets/logos/PUTHH-Logo.png" />
-  <link rel="stylesheet" href="static/style.css?v=20" />
+  <link rel="stylesheet" href="static/style.css?v=21" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     /* ===== TAB NAVIGATION STYLES ===== */
@@ -2210,23 +2210,23 @@
       <div class="home-intro">
         <div class="about-card">
           <h3><i class="fas fa-people-group"></i> About Us</h3>
-          <p>Protecting Under the Hard Hat is a collaborative initiative between the construction industry and NJIT
+          <p data-site-text="Home|About card">Protecting Under the Hard Hat is a collaborative initiative between the construction industry and NJIT
             that connects construction workers and their families with resources for mental health, substance use,
             and overall well-being. Through a brief survey and resource platform, we aim to make it easier to find
             support and access help when it is needed. As the initiative grows, we continue to expand our resources,
             partnerships, and outreach to better serve the construction community.</p>
           <a class="home-intro-link" href="#" onclick="switchTab('supporters'); return false;">
-            Learn more about our mission and committed partners <i class="fas fa-arrow-right"></i>
+            <span data-site-text="Home|About link" data-site-text-plain>Learn more about our mission and committed partners</span> <i class="fas fa-arrow-right"></i>
           </a>
         </div>
 
         <div class="about-card">
           <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
-          <p>Protecting Under the Hard Hat connects construction workers and their families with trusted resources
+          <p data-site-text="Home|Mission card">Protecting Under the Hard Hat connects construction workers and their families with trusted resources
             for mental health, substance use, and overall well-being. We are committed to expanding access to support
             across the construction industry so that help is available when and where it is needed.</p>
           <a class="home-intro-link" href="#" onclick="switchTab('about-mission'); return false;">
-            Read more <i class="fas fa-arrow-right"></i>
+            <span data-site-text="Home|Mission link" data-site-text-plain>Read more</span> <i class="fas fa-arrow-right"></i>
           </a>
         </div>
       </div>
@@ -2236,31 +2236,31 @@
     <section id="about" class="tab-panel" data-parent="about">
       <div class="section-header">
         <h2><span class="diagonal-line">About Us</span></h2>
-        <p>Learn about our mission, our goals, our committed partners, and the people who make this initiative possible</p>
+        <p data-site-text="About Us|Subtitle">Learn about our mission, our goals, our committed partners, and the people who make this initiative possible</p>
       </div>
       <div class="overview-grid">
         <button class="overview-card" onclick="switchTab('about-mission')">
           <span class="overview-icon"><i class="fas fa-bullseye"></i></span>
           <h3>Our Mission</h3>
-          <p>Why Protecting Under the Hard Hat exists and who we serve.</p>
+          <p data-site-text="About Us|Mission card">Why Protecting Under the Hard Hat exists and who we serve.</p>
           <span class="overview-go">Explore <i class="fas fa-arrow-right"></i></span>
         </button>
         <button class="overview-card" onclick="switchTab('about-goals')">
           <span class="overview-icon"><i class="fas fa-flag-checkered"></i></span>
           <h3>Our Goals</h3>
-          <p>What we aim to change across the construction industry.</p>
+          <p data-site-text="About Us|Goals card">What we aim to change across the construction industry.</p>
           <span class="overview-go">Explore <i class="fas fa-arrow-right"></i></span>
         </button>
         <button class="overview-card" onclick="switchTab('about-team')">
           <span class="overview-icon"><i class="fas fa-users"></i></span>
           <h3>Meet the Team</h3>
-          <p>The people behind the project.</p>
+          <p data-site-text="About Us|Team card">The people behind the project.</p>
           <span class="overview-go">Explore <i class="fas fa-arrow-right"></i></span>
         </button>
         <button class="overview-card" id="overviewAwards" onclick="switchTab('about-awards')">
           <span class="overview-icon"><i class="fas fa-trophy"></i></span>
           <h3>Awards &amp; Grants</h3>
-          <p>The recognition and funding behind our work.</p>
+          <p data-site-text="About Us|Awards card">The recognition and funding behind our work.</p>
           <span class="overview-go">Explore <i class="fas fa-arrow-right"></i></span>
         </button>
       </div>
@@ -2273,7 +2273,7 @@
       </div>
       <div class="single-card-wrap">
         <div class="about-card">
-          <p>Protecting Under the Hard Hat is dedicated to improving access to mental health, substance use, and
+          <p data-site-text="Our Mission|Text">Protecting Under the Hard Hat is dedicated to improving access to mental health, substance use, and
             wellness resources for construction workers and their families. Through education, outreach, and resource
             navigation tools, we aim to make it easier to find support, reduce barriers to seeking help, and promote
             a healthier construction workforce.</p>
@@ -2288,7 +2288,7 @@
       </div>
       <div class="single-card-wrap">
         <div class="about-card">
-          <p>Our goals are to increase awareness of mental health and substance use challenges within the construction
+          <p data-site-text="Our Goals|Text">Our goals are to increase awareness of mental health and substance use challenges within the construction
             industry, reduce stigma surrounding help-seeking, and connect individuals with trusted resources and
             support services. We strive to foster a culture in which mental well-being is valued alongside physical
             safety and where workers know that help is available when they need it.</p>
@@ -2312,7 +2312,7 @@
     <section id="about-awards" class="tab-panel" data-parent="about">
       <div class="section-header">
         <h2><span class="diagonal-line"><i class="fas fa-trophy"></i> Awards &amp; Grants</span></h2>
-        <p>The recognition and funding that support our work</p>
+        <p data-site-text="Awards &amp; Grants|Subtitle">The recognition and funding that support our work</p>
       </div>
       <div id="awardsGroups"></div>
     </section>
@@ -2321,43 +2321,43 @@
     <section id="supporters" class="tab-panel" data-parent="supporters">
       <div class="section-header">
         <h2><span class="diagonal-line">Supporters</span></h2>
-        <p>The partners, associations, contractors, unions, and voices standing behind this initiative</p>
+        <p data-site-text="Supporters|Subtitle">The partners, associations, contractors, unions, and voices standing behind this initiative</p>
       </div>
       <div class="overview-grid">
         <button class="overview-card" onclick="switchTab('supporters-partners')">
           <span class="overview-icon"><i class="fas fa-handshake"></i></span>
           <h3>Committed Partners</h3>
-          <p>The core partners behind the initiative.</p>
+          <p data-site-text="Supporters|Partners card">The core partners behind the initiative.</p>
           <span class="overview-go">Explore <i class="fas fa-arrow-right"></i></span>
         </button>
         <button class="overview-card" onclick="switchTab('supporters-associations')">
           <span class="overview-icon"><i class="fas fa-building-columns"></i></span>
           <h3>Associations</h3>
-          <p>Industry associations backing our mission.</p>
+          <p data-site-text="Supporters|Associations card">Industry associations backing our mission.</p>
           <span class="overview-go">Explore <i class="fas fa-arrow-right"></i></span>
         </button>
         <button class="overview-card" onclick="switchTab('supporters-contractors')">
           <span class="overview-icon"><i class="fas fa-helmet-safety"></i></span>
           <h3>Contractors</h3>
-          <p>Contractors championing worker wellbeing.</p>
+          <p data-site-text="Supporters|Contractors card">Contractors championing worker wellbeing.</p>
           <span class="overview-go">Explore <i class="fas fa-arrow-right"></i></span>
         </button>
         <button class="overview-card" onclick="switchTab('supporters-unions')">
           <span class="overview-icon"><i class="fas fa-people-group"></i></span>
           <h3>Unions</h3>
-          <p>Labor unions supporting their members.</p>
+          <p data-site-text="Supporters|Unions card">Labor unions supporting their members.</p>
           <span class="overview-go">Explore <i class="fas fa-arrow-right"></i></span>
         </button>
         <button class="overview-card" id="overviewIndustryAllies" onclick="switchTab('supporters-industry-allies')">
           <span class="overview-icon"><i class="fas fa-handshake-angle"></i></span>
           <h3>Industry Allies</h3>
-          <p>Allied organizations amplifying our mission.</p>
+          <p data-site-text="Supporters|Allies card">Allied organizations amplifying our mission.</p>
           <span class="overview-go">Explore <i class="fas fa-arrow-right"></i></span>
         </button>
         <button class="overview-card" onclick="switchTab('supporters-testimonies')">
           <span class="overview-icon"><i class="fas fa-quote-right"></i></span>
           <h3>Testimonies</h3>
-          <p>Voices from the field.</p>
+          <p data-site-text="Supporters|Testimonies card">Voices from the field.</p>
           <span class="overview-go">Explore <i class="fas fa-arrow-right"></i></span>
         </button>
       </div>
@@ -2368,7 +2368,7 @@
     <section id="supporters-partners" class="tab-panel" data-parent="supporters">
       <div class="section-header">
         <h2><span class="diagonal-line">Committed Partners</span></h2>
-        <p>The core partners supporting Protecting Under the Hard Hat</p>
+        <p data-site-text="Committed Partners|Subtitle">The core partners supporting Protecting Under the Hard Hat</p>
         <div class="view-toggle" role="group" aria-label="Layout">
           <button type="button" class="view-btn is-active" data-view="list" aria-label="List view"><i class="fas fa-list" aria-hidden="true"></i></button>
           <button type="button" class="view-btn" data-view="grid" aria-label="Grid view"><i class="fas fa-grip" aria-hidden="true"></i></button>
@@ -2381,7 +2381,7 @@
     <section id="supporters-industry-allies" class="tab-panel" data-parent="supporters">
       <div class="section-header">
         <h2><span class="diagonal-line">Industry Allies</span></h2>
-        <p>Allied organizations supporting Protecting Under the Hard Hat</p>
+        <p data-site-text="Industry Allies|Subtitle">Allied organizations supporting Protecting Under the Hard Hat</p>
         <div class="view-toggle" role="group" aria-label="Layout">
           <button type="button" class="view-btn is-active" data-view="list" aria-label="List view"><i class="fas fa-list" aria-hidden="true"></i></button>
           <button type="button" class="view-btn" data-view="grid" aria-label="Grid view"><i class="fas fa-grip" aria-hidden="true"></i></button>
@@ -2395,7 +2395,7 @@
     <section id="supporters-associations" class="tab-panel" data-parent="supporters">
       <div class="section-header">
         <h2><span class="diagonal-line">Associations</span></h2>
-        <p>Associations supporting Protecting Under the Hard Hat</p>
+        <p data-site-text="Associations|Subtitle">Associations supporting Protecting Under the Hard Hat</p>
         <div class="view-toggle" role="group" aria-label="Layout">
           <button type="button" class="view-btn is-active" data-view="list" aria-label="List view"><i class="fas fa-list" aria-hidden="true"></i></button>
           <button type="button" class="view-btn" data-view="grid" aria-label="Grid view"><i class="fas fa-grip" aria-hidden="true"></i></button>
@@ -2408,7 +2408,7 @@
     <section id="supporters-contractors" class="tab-panel" data-parent="supporters">
       <div class="section-header">
         <h2><span class="diagonal-line">Contractors</span></h2>
-        <p>Contractors supporting Protecting Under the Hard Hat</p>
+        <p data-site-text="Contractors|Subtitle">Contractors supporting Protecting Under the Hard Hat</p>
         <div class="view-toggle" role="group" aria-label="Layout">
           <button type="button" class="view-btn is-active" data-view="list" aria-label="List view"><i class="fas fa-list" aria-hidden="true"></i></button>
           <button type="button" class="view-btn" data-view="grid" aria-label="Grid view"><i class="fas fa-grip" aria-hidden="true"></i></button>
@@ -2421,7 +2421,7 @@
     <section id="supporters-unions" class="tab-panel" data-parent="supporters">
       <div class="section-header">
         <h2><span class="diagonal-line">Unions</span></h2>
-        <p>Unions supporting Protecting Under the Hard Hat</p>
+        <p data-site-text="Unions|Subtitle">Unions supporting Protecting Under the Hard Hat</p>
         <div class="view-toggle" role="group" aria-label="Layout">
           <button type="button" class="view-btn is-active" data-view="list" aria-label="List view"><i class="fas fa-list" aria-hidden="true"></i></button>
           <button type="button" class="view-btn" data-view="grid" aria-label="Grid view"><i class="fas fa-grip" aria-hidden="true"></i></button>
@@ -2434,7 +2434,7 @@
     <section id="supporters-testimonies" class="tab-panel" data-parent="supporters">
       <div class="section-header">
         <h2><span class="diagonal-line">Testimonies</span></h2>
-        <p>Voices from the construction community</p>
+        <p data-site-text="Testimonies|Subtitle">Voices from the construction community</p>
       </div>
       <div class="carousel" id="testimonyCarousel" aria-roledescription="carousel" aria-label="Testimonies">
         <button class="carousel-btn prev" onclick="carouselMove(-1)" aria-label="Previous testimony"><i class="fas fa-chevron-left"></i></button>
@@ -2453,47 +2453,23 @@
       </div>
       <div class="single-card-wrap">
         <div class="about-card" style="text-align:center;">
-          <p>Browse the full list of support resources.</p>
-          <a class="hero-cta" href="questionnaire/?resources=1" target="_blank" rel="noopener noreferrer" style="margin-top: 24px;">
+          <p data-site-text="Resources|View Resources card">Browse the full list of support resources.</p>
+          <!-- The link comes from the "Links" tab (viewResources); this address is the fallback -->
+          <a class="hero-cta" id="viewResourcesLink" href="questionnaire/?resources=1" target="_blank" rel="noopener noreferrer" style="margin-top: 24px;">
             <i class="fas fa-hand-holding-heart"></i> View Resources
           </a>
         </div>
       </div>
 
-      <!-- TOOLBOX TALKS -->
-      <div class="toolbox-section">
-        <h3 class="toolbox-title"><i class="fas fa-toolbox"></i> Toolbox Talks</h3>
-        <p class="toolbox-intro">Free, ready-to-use suicide prevention talks and communication materials for your
-          jobsite, toolbox meetings, and union hall.</p>
-        <div class="toolbox-grid">
-          <a class="toolbox-card" href="https://constructionsuicideprevention.com/resources/toolbox-talks/" target="_blank" rel="noopener noreferrer">
-            <span class="toolbox-icon"><i class="fas fa-people-arrows"></i></span>
-            <h4>Construction Suicide Prevention Week</h4>
-            <p>Free bilingual (English &amp; Spanish) toolbox talks covering stress, opioids, sleep, and how to reach
-              out for help.</p>
-            <span class="toolbox-link">Visit resource <i class="fas fa-arrow-up-right-from-square"></i></span>
-          </a>
-          <a class="toolbox-card" href="https://www.preventconstructionsuicide.com/toolbox-talks" target="_blank" rel="noopener noreferrer">
-            <span class="toolbox-icon"><i class="fas fa-helmet-safety"></i></span>
-            <h4>CIASP Toolbox Talks</h4>
-            <p>Downloadable STAND Up toolbox talk templates you can brand and share with your crews.</p>
-            <span class="toolbox-link">Visit resource <i class="fas fa-arrow-up-right-from-square"></i></span>
-          </a>
-          <a class="toolbox-card" href="https://www.suicide-stops-here.org/construction-careline-communications-toolkit/" target="_blank" rel="noopener noreferrer">
-            <span class="toolbox-icon"><i class="fas fa-bullhorn"></i></span>
-            <h4>Construction CareLine Toolkit</h4>
-            <p>Ready-to-use employer communications: safety-meeting guides, posters, emails, and social posts.</p>
-            <span class="toolbox-link">Visit resource <i class="fas fa-arrow-up-right-from-square"></i></span>
-          </a>
-        </div>
-      </div>
+      <!-- RESOURCE SECTIONS (cards are drawn from the "Resources" tab of the content spreadsheet; static/content.js) -->
+      <div id="resourceSections"></div>
     </section>
 
     <!-- ORDER MATERIALS TAB -->
     <section id="materials" class="tab-panel">
       <div class="section-header">
         <h2><span class="diagonal-line">Order Materials</span></h2>
-        <p>We offer a variety of outreach materials to help spread awareness about mental health and wellbeing in the
+        <p data-site-text="Order Materials|Subtitle">We offer a variety of outreach materials to help spread awareness about mental health and wellbeing in the
           construction industry. From weatherproof vinyl banners to stickers and posters, we have materials to support
           your jobsite, union hall, or organization.</p>
       </div>
@@ -2740,8 +2716,8 @@
 
       <!-- GOOGLE FORM ORDER SECTION -->
       <div class="materials-form-section" style="margin-top: 40px;">
-        <h3><i class="fas fa-clipboard-list"></i> Request Materials Form</h3>
-        <p>Fill out the form below to request materials for your jobsite, union hall, or organization. We'll review your
+        <h3><i class="fas fa-clipboard-list"></i> <span data-site-text="Order Materials|Form heading" data-site-text-plain>Request Materials Form</span></h3>
+        <p data-site-text="Order Materials|Form text">Fill out the form below to request materials for your jobsite, union hall, or organization. We'll review your
           request and get back to you with availability and shipping details.</p>
         <a id="materialsFormLink" href="#" target="_blank" rel="noopener noreferrer" class="hero-cta" style="margin-top: 8px;">
           <i class="fas fa-up-right-from-square"></i> Open Form in New Tab
@@ -2837,7 +2813,7 @@
     <section id="contact" class="tab-panel">
       <div class="section-header">
         <h2><span class="diagonal-line">Contact Us</span></h2>
-        <p>We'd love to hear from you. Send us your feedback or questions.</p>
+        <p data-site-text="Contact|Subtitle">We'd love to hear from you. Send us your feedback or questions.</p>
       </div>
 
       <div class="contact-container">
@@ -2912,8 +2888,8 @@
     </div>
   </footer>
 
-  <script src="static/config.js?v=7"></script>
-  <script src="static/sheet-utils.js?v=1"></script>
+  <script src="static/config.js?v=8"></script>
+  <script src="static/sheet-utils.js?v=2"></script>
   <script>
     // ===== Config-driven values =====
     // Google Form (Order Materials): link + embedded iframe from PUTHH_CONFIG
@@ -3559,7 +3535,7 @@
 
   <!-- Site content: supporters, testimonies, team, awards and footer links,
        from the bundled backups and the published spreadsheet tabs -->
-  <script src="static/content.js?v=1"></script>
+  <script src="static/content.js?v=2"></script>
 
   <!-- FULL SCREEN BIO MODAL OVERLAY -->
   <div id="bioModalOverlay" class="bio-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
