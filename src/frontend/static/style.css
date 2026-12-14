@@ -3159,9 +3159,17 @@ body.dark-mode .material-card {
   text-align: left;
 }
 
-/* Logos open the shared fullscreen lightbox */
-.supporter-logo img {
+/* Logos open the shared fullscreen lightbox. The whole plate is the target
+   (not just the logo image inside it): a small logo leaves blank plate
+   around it, and hovering or clicking there should work too. Plates without
+   a logo (fallback icon only) stay inert. */
+.supporter-logo.is-zoomable {
   cursor: zoom-in;
+}
+
+.supporter-logo.is-zoomable:focus-visible {
+  outline: 3px solid var(--accent-soft, var(--accent, #cc0000));
+  outline-offset: 3px;
 }
 
 /* Compact pill, bottom-center of the plate (same treatment as testimonies) */

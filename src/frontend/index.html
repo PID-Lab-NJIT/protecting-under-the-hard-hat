@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Protecting Under the Hard Hat</title>
   <link rel="icon" type="image/png" href="static/assets/logos/PUTHH-Logo.png" />
-  <link rel="stylesheet" href="static/style.css?v=21" />
+  <link rel="stylesheet" href="static/style.css?v=22" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     /* ===== TAB NAVIGATION STYLES ===== */
@@ -3381,13 +3381,23 @@
         badge.innerHTML = '<i class="fas fa-expand"></i> View';
         plate.appendChild(badge);
 
-        const open = () => {
-          const card = plate.closest('.supporter-card');
-          const name = card?.querySelector('h4')?.textContent?.trim() || 'Supporter logo';
-          openImageLightbox(img.src, img.alt, name, { logoMode: true });
-        };
-        img.addEventListener('click', open);
-        badge.addEventListener('click', open);
+        const card = plate.closest('.supporter-card');
+        const name = card?.querySelector('h4')?.textContent?.trim() || 'Supporter logo';
+        const open = () => openImageLightbox(img.src, img.alt, name, { logoMode: true });
+
+        // The whole plate is the target, not just the logo image inside it: a
+        // small logo leaves blank plate around it, and a click there should
+        // work too. The badge has pointer-events: none, so its clicks land here.
+        plate.classList.add('is-zoomable');
+        plate.setAttribute('role', 'button');
+        plate.setAttribute('tabindex', '0');
+        plate.setAttribute('aria-label', `View the ${name} logo larger`);
+        plate.addEventListener('click', open);
+        plate.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          open();
+        });
       });
     }
 
