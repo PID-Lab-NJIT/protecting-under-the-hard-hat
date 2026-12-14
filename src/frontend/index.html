@@ -405,7 +405,7 @@
       margin: 30px 0 22px;
     }
 
-    /* ===== AWARDS & GRANTS (drawn from the spreadsheet — static/content.js) ===== */
+    /* ===== FUNDING (the awards; drawn from the spreadsheet — static/content.js) ===== */
     .award-row {
       display: flex;
       flex-wrap: wrap;
@@ -415,36 +415,52 @@
       margin: 0 auto 30px;
     }
 
-    /* Group labels centered like the ones on the team page */
-    #awardsGroups .team-row-label {
-      text-align: center;
-    }
-
     .award-card {
       width: 300px;
       display: flex;
       flex-direction: column;
       text-align: left;
+      color: inherit;
+      text-decoration: none;
       background: var(--bg-secondary);
       border: 1px solid rgba(0, 0, 0, 0.06);
       border-radius: 16px;
       padding: 28px 22px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    /* Same icon tile as the Toolbox Talks cards */
+    /* Icon tile, larger than the Toolbox Talks tile */
     .award-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 2.25rem;
       color: var(--njit-blue);
       background: rgba(28, 20, 117, 0.08);
       border: 1.5px solid rgba(28, 20, 117, 0.18);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    /* Picture tile: white in both themes, so any picture stays visible
+       (same as the supporter logo plates). It is wider than the icon tile,
+       because logos and badges are usually landscape. The picture is fitted,
+       never cropped or stretched. */
+    .award-icon--image {
+      width: 112px;
+      box-sizing: border-box;
+      padding: 8px;
+      background: #ffffff;
+      border-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .award-icon--image img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
     }
 
     .award-year {
@@ -474,23 +490,49 @@
       line-height: 1.55;
     }
 
-    .award-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 14px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-decoration: none;
+    /* A card with a link is the link: clicking anywhere on it opens the page.
+       On hover and keyboard focus it lifts and a "Learn more" pill floats up
+       in its top corner (the same pill as "View" on the logos). Touch screens
+       have no hover, so there the pill is always shown. A card without a link
+       stays plain: nothing suggests a click that does nothing. */
+    .award-card--link {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .award-card--link:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    .award-card--link:focus-visible {
+      outline: 3px solid var(--accent-soft, var(--accent, #cc0000));
+      outline-offset: 3px;
+    }
+
+    .award-card .award-go {
+      top: 14px;
+      right: 14px;
+      transform: translateY(6px);
+    }
+
+    .award-card--link:hover .award-go,
+    .award-card--link:focus-visible .award-go {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (hover: none) {
+      .award-card--link .award-go {
+        opacity: 1;
+      }
     }
 
     body.dark-mode .award-card {
       border-color: rgba(255, 255, 255, 0.1);
     }
 
-    body.dark-mode .award-year,
-    body.dark-mode .award-link {
+    body.dark-mode .award-year {
       color: var(--accent-soft, #ff8a8a);
     }
 
@@ -498,6 +540,14 @@
       background: rgba(255, 255, 255, 0.1);
       color: var(--accent-soft, #ff8a8a);
       border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* The picture tile stays white on purpose — and so does the icon that
+       replaces a picture that failed to load */
+    body.dark-mode .award-icon--image {
+      background: #ffffff;
+      color: var(--njit-blue);
+      border-color: rgba(255, 255, 255, 0.15);
     }
 
     .bio-toggle {
@@ -2145,7 +2195,7 @@
             <button data-tab="about-mission" onclick="switchTab('about-mission')">Our Mission</button>
             <button data-tab="about-goals" onclick="switchTab('about-goals')">Our Goals</button>
             <button data-tab="about-team" onclick="switchTab('about-team')">Meet the Team</button>
-            <button id="navAwards" data-tab="about-awards" onclick="switchTab('about-awards')">Awards &amp; Grants</button>
+            <button id="navAwards" data-tab="about-awards" onclick="switchTab('about-awards')">Funding</button>
           </div>
         </div>
 
@@ -2260,8 +2310,8 @@
         </button>
         <button class="overview-card" id="overviewAwards" onclick="switchTab('about-awards')">
           <span class="overview-icon"><i class="fas fa-trophy"></i></span>
-          <h3>Awards &amp; Grants</h3>
-          <p data-site-text="About Us|Awards card">The recognition and funding behind our work.</p>
+          <h3>Funding</h3>
+          <p data-site-text="About Us|Funding card">The recognition and funding behind our work.</p>
           <span class="overview-go">Explore <i class="fas fa-arrow-right"></i></span>
         </button>
       </div>
@@ -2309,11 +2359,11 @@
       </div>
     </section>
 
-    <!-- ABOUT: AWARDS & GRANTS (drawn from the "Awards & Grants" spreadsheet tab; hidden until it has entries) -->
+    <!-- ABOUT: FUNDING (the awards; drawn from the "Funding" spreadsheet tab; hidden until it has entries) -->
     <section id="about-awards" class="tab-panel" data-parent="about">
       <div class="section-header">
-        <h2><span class="diagonal-line"><i class="fas fa-trophy"></i> Awards &amp; Grants</span></h2>
-        <p data-site-text="Awards &amp; Grants|Subtitle">The recognition and funding that support our work</p>
+        <h2><span class="diagonal-line"><i class="fas fa-trophy"></i> Funding</span></h2>
+        <p data-site-text="Funding|Subtitle">The recognition and funding that support our work</p>
       </div>
       <div id="awardsGroups"></div>
     </section>
@@ -2889,7 +2939,7 @@
     </div>
   </footer>
 
-  <script src="static/config.js?v=8"></script>
+  <script src="static/config.js?v=9"></script>
   <script src="static/sheet-utils.js?v=2"></script>
   <script>
     // ===== Config-driven values =====
@@ -3056,7 +3106,7 @@
         : 'Bio <i class="fas fa-chevron-down"></i>';
     }
 
-    // Supporters, Testimonies, Meet the Team, Awards & Grants and the footer
+    // Supporters, Testimonies, Meet the Team, Funding and the footer
     // links are loaded and drawn by static/content.js, which also reuses the
     // lightbox and bio-panel functions below. Shared sheet helpers (CSV
     // parsing, caching, fetching, URL handling) live in static/sheet-utils.js.
@@ -3546,7 +3596,7 @@
 
   <!-- Site content: supporters, testimonies, team, awards and footer links,
        from the bundled backups and the published spreadsheet tabs -->
-  <script src="static/content.js?v=3"></script>
+  <script src="static/content.js?v=4"></script>
 
   <!-- FULL SCREEN BIO MODAL OVERLAY -->
   <div id="bioModalOverlay" class="bio-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">

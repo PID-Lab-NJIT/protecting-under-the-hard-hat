@@ -1,4 +1,4 @@
-/* PUTHH site content — Supporters, Testimonies, Meet the Team, Awards & Grants,
+/* PUTHH site content — Supporters, Testimonies, Meet the Team, Funding,
    Resources, page wording and the site's links.
 
    Every area works the same way:
@@ -157,7 +157,7 @@ function parseTestimoniesSheet(text) {
   return list.length ? list : null;
 }
 
-/* ===== Simple list tabs: Team, Awards & Grants, Resources, Links, Page Text
+/* ===== Simple list tabs: Team, Funding, Resources, Links, Page Text
    Shared shape: find the header row (a tab may start with a title and a
    one-line instruction), find the columns by their headers, then keep the rows
    below it and drop rows whose required column is blank — so half-finished rows
@@ -195,15 +195,17 @@ function parseTeamSheet(text) {
   }, ['name']);
 }
 
-// Awards & Grants — "Type" is the group label the card sits under ("Award",
-// "Grant", or any new name).
+// Funding — one row per award. The column names before the rename ("Title",
+// "From", "Description") are still accepted, so a tab published earlier keeps
+// working.
 function parseAwardsSheet(text) {
   return readListRows(text, {
-    type: ['Type'],
+    icon: ['Icon'],
+    image: ['Image Link', 'Image'],
     year: ['Year'],
-    title: ['Title'],
-    from: ['From', 'Awarded By', 'Organization', 'Issuer'],
-    description: ['Description'],
+    title: ['Award Name', 'Title'],
+    from: ['Award Organization', 'From', 'Awarded By', 'Organization', 'Issuer'],
+    description: ['About the Award', 'Description'],
     link: ['Link', 'URL'],
   }, ['title']);
 }
@@ -245,7 +247,9 @@ function parseSiteTextSheet(text) {
 /* ===== Icons =====
    Icon names a host can type in a sheet ("Hard hat"), mapped to the site's
    icon set. A raw icon class (fa-heart) is accepted too; anything else falls
-   back to the icon the spot uses by default. */
+   back to the icon the spot uses by default. The first block is the list of
+   the Resources and Order Materials tabs; the last block is the list of the
+   Funding tab. */
 const ICONS = {
   people: 'fa-people-arrows',
   'hard hat': 'fa-helmet-safety',
@@ -267,6 +271,12 @@ const ICONS = {
   globe: 'fa-globe',
   calendar: 'fa-calendar-days',
   envelope: 'fa-envelope',
+  medal: 'fa-medal',
+  trophy: 'fa-trophy',
+  funding: 'fa-hand-holding-dollar',
+  star: 'fa-star',
+  certificate: 'fa-certificate',
+  building: 'fa-building-columns',
 };
 
 function iconClass(name, fallback) {
@@ -369,7 +379,7 @@ function loadTeamFromSheet() {
 }
 
 function loadAwardsFromSheet() {
-  return loadPublishedSheet('contentSheet:awards', sheetUrl('AWARDS_SHEET_URL'), parseAwardsSheet, renderAwards);
+  return loadPublishedSheet('contentSheet:funding', sheetUrl('FUNDING_SHEET_URL'), parseAwardsSheet, renderAwards);
 }
 
 function loadLinksFromSheet() {
@@ -441,35 +451,42 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* ===== Awards & Grants ===== */
-// One card per entry. "Type" is the group label shown above the row
-// ("Award", "Grant", or any new name the sheet uses).
+/* ===== Funding (the awards) ===== */
+// One card per entry, top to bottom: the icon tile (a picture when the sheet
+// has an image link), the year, the award name, the organization and the
+// sentences. An image link always wins over the Icon column; a picture that
+// fails to load falls back to the icon. An entry with a Link makes the whole
+// card a link, with a "Learn more" pill that floats up on hover. A card
+// without one is plain (nothing suggests a click that does nothing).
 function awardCardHTML(a) {
-  const icon = /^grant/i.test(a.type || '') ? 'fa-hand-holding-dollar' : 'fa-medal';
   const link = safeUrl(a.link);
-  return `
-      <div class="award-card">
-        <span class="award-icon"><i class="fas ${icon}" aria-hidden="true"></i></span>
+  const image = resolveMediaUrl(a.image);
+  const icon = iconClass(a.icon, 'fa-medal');
+  const tile = image
+    ? `<span class="award-icon award-icon--image">
+          <img src="${esc(image)}" alt="" loading="lazy"
+            onerror="const p=this.parentElement; this.remove(); p?.querySelector('.logo-fallback-icon')?.classList.remove('hidden');">
+          <i class="fas ${icon} logo-fallback-icon hidden" aria-hidden="true"></i>
+        </span>`
+    : `<span class="award-icon"><i class="fas ${icon}" aria-hidden="true"></i></span>`;
+  const inner = `
+        ${tile}
         ${a.year ? `<span class="award-year">${esc(a.year)}</span>` : ''}
         <h4>${esc(a.title)}</h4>
         ${a.from ? `<div class="award-from">${esc(a.from)}</div>` : ''}
         ${a.description ? `<p class="award-desc">${esc(a.description)}</p>` : ''}
-        ${link ? `<a class="award-link" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>` : ''}
+        ${link ? '<span class="image-view-badge award-go">Learn more <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>' : ''}`;
+  return link
+    ? `<a class="award-card award-card--link" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${inner}
+      </a>`
+    : `<div class="award-card">${inner}
       </div>`;
 }
 
 function renderAwards(list) {
   const wrap = document.getElementById('awardsGroups');
   if (!wrap) return;
-  const groups = new Map();
-  for (const a of list || []) {
-    const label = a.type || '';
-    if (!groups.has(label)) groups.set(label, []);
-    groups.get(label).push(a);
-  }
-  wrap.innerHTML = [...groups].map(([label, items]) => `
-      ${label ? `<div class="team-row-label">${esc(label)}</div>` : ''}
-      <div class="award-row">${items.map(awardCardHTML).join('')}</div>`).join('');
+  wrap.innerHTML = `<div class="award-row">${(list || []).map(awardCardHTML).join('')}</div>`;
 
   // Nothing to show yet → hide the menu item, landing card and page, so
   // nothing leads to an empty page (same rule as an empty supporters group).

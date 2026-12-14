@@ -8,7 +8,7 @@ so an edit shows on the visitor's next page load. No developer, no deploy.
 | --- | --- | --- |
 | Page Text | The wording on every page: Home cards, Our Mission, Our Goals, the one-line subtitle under each page heading, the card texts on the About Us and Supporters pages | Connected. Needs its publish link |
 | Meet the Team | Meet the Team (under About Us) | Connected. Needs its publish link |
-| Awards & Grants | Awards & Grants (under About Us) | Connected. Needs its publish link |
+| Funding | Funding (under About Us): the awards and grants behind our work | Connected. Needs its publish link |
 | Supporters | The five Supporters pages | Connected. The team's current Supporters sheet stays in use until this tab is linked |
 | Testimonies | Testimonies | Connected. The team's current Testimonies sheet stays in use until this tab is linked |
 | Resources | The Resources page: sections and their cards (today: Toolbox Talks) | Connected. Needs its publish link |
@@ -49,7 +49,7 @@ to be typed.
    | --- | --- |
    | Page Text | `SITETEXT_SHEET_URL` |
    | Meet the Team | `TEAM_SHEET_URL` |
-   | Awards & Grants | `AWARDS_SHEET_URL` |
+   | Funding | `FUNDING_SHEET_URL` |
    | Supporters | `SUPPORTERS_SHEET_URL` (replaces the current link) |
    | Testimonies | `TESTIMONIES_SHEET_URL` (replaces the current link) |
    | Resources | `RESOURCES_SHEET_URL` |
@@ -59,8 +59,8 @@ Each tab is published once. After that, edits appear on the website on their
 own.
 
 **Until a tab's link is added, the website shows its backup copy** of that
-area (`src/frontend/static/content.json`). That is why Awards & Grants shows
-its example award and the footer icons are not visible yet.
+area (`src/frontend/static/content.json`). That is why Funding shows its
+example award.
 
 ## When do edits go live?
 
@@ -91,8 +91,8 @@ Rules for every tab:
   column by its header. The tab name, the title and the instruction line can
   change.
 - **Rows appear in the order they are in the tab.**
-- **A row with a blank required cell stays hidden** (Name, Title or Text,
-  depending on the tab), so unfinished rows can wait in the tab.
+- **A row with a blank required cell stays hidden** (Name, Title, Award Name
+  or Text, depending on the tab), so unfinished rows can wait in the tab.
 - **Cells with ▾ have a dropdown.** Lists of suggestions accept other values
   too (for example a new Section name): press **Yes** if Sheets asks. Lists of
   fixed names must be kept exactly, because the website matches them.
@@ -103,9 +103,9 @@ Rules for every tab:
   cell for a new line. A blank line starts a new paragraph.
 - **Pictures:** paste a Google Drive link shared as **"Anyone with the
   link"** (share the file, not the folder), or leave the cell blank for the
-  placeholder picture. Some cells contain a path such as
-  `static/assets/headshots/…` instead: it points to a picture stored with the
-  website. Leave it as it is, or replace it with a Drive link.
+  placeholder picture (on the Funding tab, for the icon). Some cells contain
+  a path such as `static/assets/headshots/…` instead: it points to a picture
+  stored with the website. Leave it as it is, or replace it with a Drive link.
 - **A connected tab is the source for its area.** Delete a row and it
   disappears from the website.
 
@@ -125,10 +125,10 @@ The spots the website knows:
 | Page | Which text |
 | --- | --- |
 | Home | About card, About link, Mission card, Mission link |
-| About Us | Subtitle, Mission card, Goals card, Team card, Awards card |
+| About Us | Subtitle, Mission card, Goals card, Team card, Funding card |
 | Our Mission | Text |
 | Our Goals | Text |
-| Awards & Grants | Subtitle |
+| Funding | Subtitle |
 | Supporters | Subtitle, Partners card, Associations card, Contractors card, Unions card, Allies card, Testimonies card |
 | Committed Partners, Associations, Contractors, Unions, Industry Allies, Testimonies | Subtitle |
 | Resources | View Resources card |
@@ -150,21 +150,26 @@ One row per person.
 | `Photo` | Headshot. See "Pictures" above |
 | `Bio` | Optional. A blank line starts a new paragraph. When blank, the card has no "View Full Bio" button |
 
-## Awards & Grants tab
+## Funding tab
 
-One row per award or grant. The tab starts with one example award
-(`Example Award Name`) so the format is visible. Replace it with the real
-award, or delete the row: the page (menu item, About Us card and all) is
-hidden while the tab has no rows.
+One row per award. The tab starts with one example award (`Example Award
+Name`) so the format is visible. Replace it with the real award, or delete
+the row: the page (menu item, About Us card and all) is hidden while the tab
+has no rows.
+
+Each card shows, from top to bottom: the icon (or the picture), the year,
+the award name, the organization and the sentences. A line is left out when
+its cell is blank.
 
 | Column | What goes in it |
 | --- | --- |
-| `Type` | The group the card sits under: `Award`, `Grant`, or any other name, which makes its own group |
-| `Year` | e.g. `2026` |
-| `Title` | Required. A row without a title stays hidden |
-| `From` | Who awarded or funded it |
-| `Description` | One or two sentences |
-| `Link` | Optional web page (`https://…`). Anything that is not a web link is ignored |
+| `Icon` | Optional. One of the dropdown names: `Image`, `Medal`, `Trophy`, `Funding`, `Star`, `Certificate`, `Handshake`, `Heart`, `Flag`, `Building`. Blank or unknown shows the medal |
+| `Image link` | Optional picture, shown instead of the icon. **A picture link always wins:** the card uses it whatever `Icon` says. Same rules as pictures above. If the picture can't be loaded, the icon shows instead |
+| `Year` | Optional, e.g. `2026` |
+| `Award Name` | Required. A row without a name stays hidden |
+| `Award Organization` | Who gave or funded it |
+| `About the award` | Optional. One or two sentences |
+| `Link` | Optional web page (`https://…`). **A card with a link opens that page when it is clicked anywhere.** Anything that is not a web link is ignored |
 
 ## Supporters tab
 
@@ -314,5 +319,7 @@ name ("hunterdon health") shows all of them.
   of wording editable; add a row to the Page Text tab and to the backup copy.
 - The icon names of the `Icon` columns are the keys of `ICONS` in
   `content.js`. A raw icon class (`fa-heart`) is accepted too.
+- The Funding tab also accepts the column names it had before it was renamed
+  (`Title`, `From`, `Description`), so a copy published earlier keeps working.
 - A link added to `config.js` needs a deploy of that branch. After that, the
   tab is read on every page load with no further deploys.

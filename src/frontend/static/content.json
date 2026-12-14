@@ -1,5 +1,5 @@
 {
-  "_note": "Backup copy of the content that the published spreadsheet tabs control (Team, Awards & Grants, Resources, Page Text, Links). It is what the site shows until a tab's link is added in static/config.js, and whenever a tab can't be reached. Each tab replaces its section here completely once it is linked. Column layouts: docs/content-updates.md; importable tabs: docs/templates/website-content.xlsx.",
+  "_note": "Backup copy of the content that the published spreadsheet tabs control (Team, Funding, Resources, Page Text, Links). It is what the site shows until a tab's link is added in static/config.js, and whenever a tab can't be reached. Each tab replaces its section here completely once it is linked. Column layouts: docs/content-updates.md; importable tabs: docs/templates/website-content.xlsx.",
   "team": [
     {
       "section": "",
@@ -52,10 +52,11 @@
   ],
   "awards": [
     {
-      "type": "Award",
+      "icon": "",
+      "image": "",
       "year": "2026",
       "title": "Example Award Name",
-      "from": "Presented by Example Org",
+      "from": "Example Organization",
       "description": "One or two sentences about what the award recognizes.",
       "link": ""
     }
@@ -129,7 +130,7 @@
     },
     {
       "page": "About Us",
-      "which": "Awards card",
+      "which": "Funding card",
       "text": "The recognition and funding behind our work."
     },
     {
@@ -143,7 +144,7 @@
       "text": "Our goals are to increase awareness of mental health and substance use challenges within the construction industry, reduce stigma surrounding help-seeking, and connect individuals with trusted resources and support services. We strive to foster a culture in which mental well-being is valued alongside physical safety and where workers know that help is available when they need it."
     },
     {
-      "page": "Awards & Grants",
+      "page": "Funding",
       "which": "Subtitle",
       "text": "The recognition and funding that support our work"
     },

@@ -23,7 +23,7 @@ const PUTHH_CONFIG = {
   // Tab layouts: docs/content-updates.md; importable tabs:
   // docs/templates/website-content.xlsx
   TEAM_SHEET_URL: '',       // columns: Section, Name, Role, Affiliation, Photo, Bio
-  AWARDS_SHEET_URL: '',     // columns: Type, Year, Title, From, Description, Link
+  FUNDING_SHEET_URL: '',    // columns: Icon, Image link, Year, Award Name, Award Organization, About the award, Link
   LINKS_SHEET_URL: '',      // columns: Name, What it is, URL
   RESOURCES_SHEET_URL: '',  // columns: Section, Section intro, Title, Icon, Description, Link
   SITETEXT_SHEET_URL: '',   // columns: Page, Which text, Text
