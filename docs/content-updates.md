@@ -13,7 +13,7 @@ so an edit shows on the visitor's next page load. No developer, no deploy.
 | Testimonies | Testimonies | Connected. The team's current Testimonies sheet stays in use until this tab is linked |
 | Resources | The Resources page: sections and their cards (today: Toolbox Talks) | Connected. Needs its publish link |
 | Order Materials | The material cards, their sizes and photos | **Not connected yet** (a later update). Edits have no effect for now |
-| Links | Footer icons (Instagram, LinkedIn), the order form, the contact email, the View Resources button | Connected. Needs its publish link |
+| Links | Footer icons (Instagram, LinkedIn), the order form, the contact email, the View Resources button and the "Take the Survey" buttons | Connected. Needs its publish link |
 | Survey Resources | The national resource list shown in the survey, in English, Spanish and Portuguese | **Not connected yet** (a later update). Edits have no effect for now |
 
 The "Start Here" tab in the spreadsheet repeats these rules, has a column for
@@ -225,9 +225,11 @@ One row per link. `Name` is a fixed list: the website matches it exactly.
 | `orderForm` | Order Materials: the form button and the embedded form | Keeps the current form |
 | `contactEmail` | Contact page: the email shown, and what the Copy button copies | Keeps the current email |
 | `viewResources` | Resources page: the "View Resources" button | Keeps the current address |
+| `survey` | The "Take the Survey" buttons (menu and Home page) | Keeps the current address |
 
-`URL` must be a full web address (`https://…`), except `viewResources`, which
-may also be an address inside the site (`questionnaire/?resources=1`).
+`URL` must be a full web address (`https://…`), except `viewResources` and
+`survey`, which may also be an address inside the site
+(`questionnaire/?resources=1`, `questionnaire/`).
 `contactEmail` must be an email address.
 
 ## Order Materials tab (not connected yet)

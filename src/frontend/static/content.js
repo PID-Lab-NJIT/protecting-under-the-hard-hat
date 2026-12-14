@@ -512,6 +512,7 @@ function renderSocialLinks(links) {
      orderForm             Order Materials: the form button and the embedded form
      contactEmail          Contact page: the email link and what Copy copies
      viewResources         Resources page: the "View Resources" button
+     survey                the "Take the Survey" buttons (menu and Home page)
    A blank or unusable value leaves the page as it is. */
 function renderLinks(links) {
   renderSocialLinks(links);
@@ -535,6 +536,11 @@ function renderLinks(links) {
   const view = safeUrl(value('viewresources'), { allowRelative: true });
   const viewLink = document.getElementById('viewResourcesLink');
   if (view && viewLink) viewLink.setAttribute('href', view);
+
+  // both "Take the Survey" buttons (marked data-survey-link in index.html);
+  // an address inside the site is allowed, as for viewResources
+  const survey = safeUrl(value('survey'), { allowRelative: true });
+  if (survey) document.querySelectorAll('[data-survey-link]').forEach(a => a.setAttribute('href', survey));
 }
 
 /* ===== Resources page ===== */

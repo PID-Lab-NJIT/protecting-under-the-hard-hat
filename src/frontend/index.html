@@ -2176,7 +2176,8 @@
         <div class="nav-item">
           <button class="tab-btn" data-tab="contact" onclick="switchTab('contact')">Contact</button>
         </div>
-        <a href="questionnaire/" target="_blank" rel="noopener noreferrer" class="tab-btn survey-tab" style="text-decoration: none;">
+        <!-- The address comes from the "Links" tab (survey); this one is the fallback -->
+        <a href="questionnaire/" data-survey-link target="_blank" rel="noopener noreferrer" class="tab-btn survey-tab" style="text-decoration: none;">
           <i class="fas fa-clipboard-check"></i> Take Survey
         </a>
         <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -2200,7 +2201,7 @@
         
         <h1 class="hero-title">Protecting Under the Hard Hat</h1>
         
-        <a href="questionnaire/" target="_blank" rel="noopener noreferrer" class="hero-cta">
+        <a href="questionnaire/" data-survey-link target="_blank" rel="noopener noreferrer" class="hero-cta">
           <i class="fas fa-clipboard-check"></i>
           Take the Survey
         </a>
@@ -3535,7 +3536,7 @@
 
   <!-- Site content: supporters, testimonies, team, awards and footer links,
        from the bundled backups and the published spreadsheet tabs -->
-  <script src="static/content.js?v=2"></script>
+  <script src="static/content.js?v=3"></script>
 
   <!-- FULL SCREEN BIO MODAL OVERLAY -->
   <div id="bioModalOverlay" class="bio-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">

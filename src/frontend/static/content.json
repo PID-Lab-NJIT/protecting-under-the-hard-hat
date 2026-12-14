@@ -239,10 +239,11 @@
     }
   ],
   "links": {
-    "instagram": "",
-    "linkedin": "",
+    "instagram": "https://www.instagram.com/protectingunderthehardhat",
+    "linkedin": "https://www.linkedin.com/company/protecting-under-the-hard-hat/",
     "orderform": "https://docs.google.com/forms/d/e/1FAIpQLScNOBfKAanjziMngN4BmT3u5t5XD_xUlo1_dXkkg3mvdpPFqQ/viewform",
     "contactemail": "info@protectingunderthehardhat.org",
-    "viewresources": "questionnaire/?resources=1"
+    "viewresources": "questionnaire/?resources=1",
+    "survey": "questionnaire/"
   }
 }
