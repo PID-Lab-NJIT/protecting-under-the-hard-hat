@@ -1,5 +1,10 @@
 /* PUTHH site configuration — single source of truth for external URLs.
    Loaded BEFORE script.js on every page. */
+/* The content spreadsheet, published to the web as CSV. Each tab's link below is this
+   one plus the tab's number. If the spreadsheet is ever published again, only this
+   line (and the tab numbers) changes. */
+const CONTENT_SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTWwepwue2xxcvRIHPH8QvEH8La0q9acEIZsGXPXtPCOJzlmeI87JcLXPy2ewCwTkC8kHmxAj1XHAXn/pub?output=csv';
+
 const PUTHH_CONFIG = {
   // AWS Lambda: survey submission
   SURVEY_ENDPOINT: 'https://nn6mnazknqfj6su7x5cm4svs640nmglc.lambda-url.us-east-2.on.aws/survey',
@@ -7,26 +12,22 @@ const PUTHH_CONFIG = {
   LOCAL_RESOURCES_ENDPOINT: 'https://xo4yg2k32agti3frvpgix5sp5m0vemso.lambda-url.us-east-2.on.aws/local-resources',
   // AWS Lambda: contact form (POST {name, email, message}; see src/backend/send_email/docs/spec.md)
   CONTACT_ENDPOINT: 'https://oc7tejhk2alopqzimzczp4hxlu0dynqb.lambda-url.us-east-2.on.aws/',
-  // Google Sheets "Published to the web" CSV links (File → Share → Publish to web → CSV).
-  // While empty, the site uses the bundled supporters.json / inline testimonies.
-  // SUPPORTERS_SHEET_URL is the CSV form of the published "Supporters Info" sheet
-  // (columns: ID, Tab, Entity Name, Website Link, Logo Link; Tab = Committed
-  // Partners / Associations / Contractors / Unions / Industry Allies).
-  SUPPORTERS_SHEET_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQnKJvyvFe2oZZJRgEZ9XgfbaTNOajtAst94TI0BxUU-FAEbHuT6wwGHekOmX0iVQ/pub?output=csv',
-  // CSV form of the published Testimonies sheet
-  // (columns: Name, Role/Title, Testimony Text, Picture). While empty,
-  // the site shows the bundled testimonies from supporters.json.
-  TESTIMONIES_SHEET_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQkx0H_i2QM8-j_UgGopKgzF1R9azO48U3c8NI-i7MwFIWTH5JasuODne9Skq6T0vNkCGCM7MzMzfYP/pub?output=csv',
-  // Content spreadsheet tabs, published the same way (one CSV link per tab).
-  // While a link is empty, the site shows that tab's backup copy from
-  // static/content.json; once a link is set, the tab is the source of truth.
-  // Tab layouts: docs/content-updates.md; importable tabs:
-  // docs/templates/website-content.xlsx
-  TEAM_SHEET_URL: '',       // columns: Section, Name, Role, Affiliation, Photo, Bio
-  FUNDING_SHEET_URL: '',    // columns: Icon, Image link, Year, Award Name, Award Organization, About the award, Link
-  LINKS_SHEET_URL: '',      // columns: Name, What it is, URL
-  RESOURCES_SHEET_URL: '',  // columns: Section, Section intro, Title, Icon, Description, Link
-  SITETEXT_SHEET_URL: '',   // columns: Page, Which text, Text
+  // The content spreadsheet, published to the web as CSV
+  // (File → Share → Publish to web → Link → Entire document → CSV).
+  // One link per tab: the published link plus the tab's number (&gid=…), which is
+  // the number at the end of the address bar when that tab is open.
+  // The site reads every linked tab on each page load. While a link is empty, the
+  // site shows that tab's built-in copy (static/supporters.json, static/content.json).
+  // Tab layouts: docs/content-updates.md
+  SUPPORTERS_SHEET_URL: CONTENT_SHEET_CSV + '&gid=388002787',    // "Supporters": ID, Show on page, Entity Name, Website Link, Logo Link
+  TESTIMONIES_SHEET_URL: CONTENT_SHEET_CSV + '&gid=1887167776',  // "Testimonies": Name, Role/Title, Testimony Text, Picture
+  TEAM_SHEET_URL: CONTENT_SHEET_CSV + '&gid=683075859',          // "Meet the Team": Section, Name, Role, Affiliation, Photo, Bio
+  FUNDING_SHEET_URL: CONTENT_SHEET_CSV + '&gid=409996646',       // "Funding": Icon, Image link, Year, Award Name, Award Organization, About the award, Link
+  LINKS_SHEET_URL: CONTENT_SHEET_CSV + '&gid=1441889108',        // "Links": Name, What it is, URL
+  RESOURCES_SHEET_URL: CONTENT_SHEET_CSV + '&gid=1888883986',    // "Resources": Section, Section intro, Title, Icon, Description, Link
+  SITETEXT_SHEET_URL: CONTENT_SHEET_CSV + '&gid=1120409627',     // "Page Text": Page, Which text, Text
+  // In the spreadsheet but not read by the site yet: Order Materials, Survey
+  // Resources, Survey Questions, Survey Choices.
   // Google Form: Order Materials (iframe appends ?embedded=true)
   GOOGLE_FORM_URL: 'https://docs.google.com/forms/d/e/1FAIpQLScNOBfKAanjziMngN4BmT3u5t5XD_xUlo1_dXkkg3mvdpPFqQ/viewform',
   // Public-facing survey URL used in share/email text

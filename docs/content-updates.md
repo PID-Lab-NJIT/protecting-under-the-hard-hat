@@ -6,15 +6,22 @@ so an edit shows on the visitor's next page load. No developer, no deploy.
 
 | Tab | Controls on the website | Status |
 | --- | --- | --- |
-| Page Text | The wording on every page: Home cards, Our Mission, Our Goals, the one-line subtitle under each page heading, the card texts on the About Us and Supporters pages | Connected. Needs its publish link |
-| Meet the Team | Meet the Team (under About Us) | Connected. Needs its publish link |
-| Funding | Funding (under About Us): the awards and grants behind our work | Connected. Needs its publish link |
-| Supporters | The five Supporters pages | Connected. The team's current Supporters sheet stays in use until this tab is linked |
-| Testimonies | Testimonies | Connected. The team's current Testimonies sheet stays in use until this tab is linked |
-| Resources | The Resources page: sections and their cards (today: Toolbox Talks) | Connected. Needs its publish link |
+| Page Text | The wording on every page: Home cards, Our Mission, Our Goals, the one-line subtitle under each page heading, the card texts on the About Us and Supporters pages | Connected |
+| Meet the Team | Meet the Team (under About Us) | Connected |
+| Funding | Funding (under About Us): the awards and grants behind our work | Connected |
+| Supporters | The five Supporters pages | Connected. The live site keeps the team's old Supporters sheet until the demo branch is promoted |
+| Testimonies | Testimonies | Connected. The live site keeps the team's old Testimonies sheet until the demo branch is promoted |
+| Resources | The Resources page: sections and their cards (today: Toolbox Talks) | Connected |
 | Order Materials | The material cards, their sizes and photos | **Not connected yet** (a later update). Edits have no effect for now |
-| Links | Footer icons (Instagram, LinkedIn), the order form, the contact email, the View Resources button and the "Take the Survey" buttons | Connected. Needs its publish link |
+| Links | Footer icons (Instagram, LinkedIn), the order form, the contact email, the View Resources button and the "Take the Survey" buttons | Connected |
 | Survey Resources | The national resource list shown in the survey, in English, Spanish and Portuguese | **Not connected yet** (a later update). Edits have no effect for now |
+| Survey Questions | The survey's questions: their order, their text in three languages, and the skip rules | **Not connected yet** (a later update). Edits have no effect for now |
+| Survey Choices | Every answer of the survey: its text in three languages, and what each answer points to in the results | **Not connected yet** (a later update). Edits have no effect for now |
+
+The links of the connected tabs are in `src/frontend/static/config.js` on the
+`dev` branch, so the **demo site already reads this spreadsheet**. The live
+site reads it too once that branch is promoted; until then it keeps the team's
+old Supporters and Testimonies sheets for those two areas.
 
 The "Start Here" tab in the spreadsheet repeats these rules, has a column for
 pasting each tab's publish link, and has notes for every tab.
@@ -35,23 +42,36 @@ to be typed.
    (this guide lists them under each tab), and set it to **Show warning**
    (suggested lists) or **Reject input** (fixed names). The website works with
    or without the dropdowns.
-3. Optional, one minute per tab: **lock the header row.** Select row 4, then
+3. **Let two columns hold several values (once).** After the import, a
+   Sheets dropdown takes one value, so a cell with two or more (Supporters
+   `Show on page`, Survey Resources `Topics`) gets a red "Invalid" mark. The
+   website reads such cells all the same, but for the dropdown to offer
+   several: select the column's cells (for example `Supporters!B5:B204`) →
+   **Data → Data validation** → click the rule → **Advanced options →
+   Display style: Chip** → tick **Allow multiple selections** → **Done**. Do
+   it once per column. (Google shows that box only for dropdowns displayed
+   as chips.) On a phone, a dropdown still takes one value at a time.
+4. Optional, one minute per tab: **lock the header row.** Select row 4, then
    **Data → Protect sheets and ranges → Set permissions → Only you**.
-4. Share the spreadsheet with the people who edit it.
-5. For each tab marked "Connected" above: **File → Share → Publish to web**,
-   pick the **tab**, choose **Comma-separated values (.csv)**, click
-   **Publish**, and copy the link.
-6. Paste each link in the Start Here tab and send the links to whoever
-   maintains the website. Each goes into one slot in
-   `src/frontend/static/config.js`:
+5. Share the spreadsheet with the people who edit it.
+6. **Publish the spreadsheet:** **File → Share → Publish to web → Link**, keep
+   **Entire document**, choose **Comma-separated values (.csv)**, leave
+   **Automatically republish when changes are made** ticked, click
+   **Publish**, and copy the link. (Publishing tab by tab works too; it is
+   only more clicks.) Publishing the entire document makes every tab public,
+   so this spreadsheet must hold website content only, never anything private.
+7. Send the link to whoever maintains the website. Each tab's own link is that
+   link plus the tab's number: `…&gid=<number>`, the number at the end of the
+   address bar when the tab is open. The seven connected tabs already have
+   their links in `src/frontend/static/config.js`:
 
    | Tab | Slot |
    | --- | --- |
    | Page Text | `SITETEXT_SHEET_URL` |
    | Meet the Team | `TEAM_SHEET_URL` |
    | Funding | `FUNDING_SHEET_URL` |
-   | Supporters | `SUPPORTERS_SHEET_URL` (replaces the current link) |
-   | Testimonies | `TESTIMONIES_SHEET_URL` (replaces the current link) |
+   | Supporters | `SUPPORTERS_SHEET_URL` |
+   | Testimonies | `TESTIMONIES_SHEET_URL` |
    | Resources | `RESOURCES_SHEET_URL` |
    | Links | `LINKS_SHEET_URL` |
 
@@ -59,8 +79,9 @@ Each tab is published once. After that, edits appear on the website on their
 own.
 
 **Until a tab's link is added, the website shows its backup copy** of that
-area (`src/frontend/static/content.json`). That is why Funding shows its
-example award.
+area (`src/frontend/static/content.json`). The Funding tab currently holds
+one example award, and that example is what the page shows; replace it with a
+real award, or empty the tab to hide the page.
 
 ## When do edits go live?
 
@@ -186,6 +207,9 @@ One row per organization.
 - **A row only appears once `Show on page` is filled in.** Rows with a name but
   no page are a staging area and stay hidden.
 - Keep one row per organization, even when it shows on two pages.
+- **Several pages in one cell:** type them separated by commas, or tick
+  **Allow multiple selections** for this column once (setup step 3) and pick
+  them in the dropdown. Either way the website reads them.
 - Groups work independently: a group updates as soon as it has at least one
   row. Groups with no rows keep the content bundled with the website.
 - The team's current sheet uses `Tab` as the name of this column. The website
@@ -263,7 +287,8 @@ are final, so the tab can be filled in ahead of time. One row per resource.
   training sites), `Topics` (any of `depression`, `alcohol`, `substances`,
   `abuse`, `gambling`, `firearm_access`, separated by commas), `Note line`,
   `Description`, and up to five buttons: a call button, two text buttons and
-  two website buttons.
+  two website buttons. A resource with several topics lists them separated by
+  commas; for the dropdown to offer several, see setup step 3.
 - **Each button has its own columns:** the text shown on the button, and the
   number or link it goes to (text buttons can also carry a pre-filled
   message). Leave a button-text cell blank for an automatic label such as
@@ -272,6 +297,48 @@ are final, so the tab can be filled in ahead of time. One row per resource.
   Leave a cell blank to fall back to English.
 - `Note line` and other cells often hold values such as `24/7`. Keep them as
   plain text so Sheets does not turn them into a date.
+
+## Survey Questions and Survey Choices tabs (not connected yet)
+
+Edits here have no effect until a later update connects these tabs. They start
+as an exact copy of the survey as it runs today, in three languages.
+
+**Survey Questions: one row per question.** The row order is the survey order.
+
+| Column | What goes in it |
+| --- | --- |
+| `#`, `Question ID` | Fixed. Never change them: together they name the column of this question's answers in the responses file |
+| `Type ▾` | `Single choice` or `Multiple choice` |
+| `Must answer ▾` | `Yes` or `No` |
+| `Question (English) *`, `(Spanish)`, `(Portuguese)` | The question text. A blank translation shows the English text; a blank English question hides the question |
+| `Ask only if · question ▾`, `· answer ▾`, `· value` | The skip rule: ask this question only when that question's answer `is` or `is not` that `Answer ID`. Blank = always ask |
+| `Or also if · question ▾`, `· answer ▾`, `· value` | A second way for the question to be asked (or). Leave blank when not needed |
+
+**Survey Choices: one row per answer.** The answers of a question show in the
+order of their rows.
+
+| Column | What goes in it |
+| --- | --- |
+| `Question ID ▾ *` | The question this answer belongs to |
+| `Answer ID *` | Fixed. It is what gets stored when someone picks this answer. Never change it |
+| `Answer (English) *`, `(Spanish)`, `(Portuguese)` | The answer text. A blank translation shows the English text; a blank English answer hides the answer |
+| `None of these ▾` | `Yes` for answers like "None of the above": picking one clears the other answers of the question |
+| `Points to ▾`, `Also points to ▾` | The topic or topics the answer points to. They decide which resources are recommended |
+| `Removes topic ▾` | A topic this answer switches off |
+| `Urgency ▾` | Blank, `Moderate` or `Urgent`. The highest one picked sets the results heading |
+| `Why text`, `(Spanish)`, `(Portuguese)` | Shown under "Why are we showing you these resources?" when the answer is picked |
+| `Group why text`, `(Spanish)`, `(Portuguese)` | The same, for a group of answers that say the same thing |
+
+Rules that keep the survey and its data safe:
+
+- **Reorder by moving rows.** Never renumber `#` afterwards: the numbers are
+  names for the data, not positions, and changing them splits the answers of a
+  question across two columns.
+- **A question with a skip rule must come after the question it depends on.**
+- **Empty rows are ignored**, wherever they are. A new question shows only once
+  it has its English text and at least one answer with text.
+- **Changing wording never touches the data**, because answers are stored as
+  IDs, never as text.
 
 ## Survey's local resources sheet
 
@@ -303,11 +370,20 @@ name ("hunterdon health") shows all of them.
 - **The backup copy is a snapshot.** Once the tabs have been edited for a
   while, ask the website maintainer to refresh `content.json` from the
   spreadsheet, so an outage would not show old content.
-- Changes can take a few minutes to appear. Google caches published files.
+- Changes usually appear within a minute or two; allow up to about five
+  minutes, because Google keeps its published copy that long. If a change
+  stays away longer, the publish dialog has a **Republish now** button.
+- **Publishing the entire document publishes every tab.** Keep private
+  material out of this spreadsheet.
 
 ## For the website maintainer
 
 - `src/frontend/static/content.js` reads every tab and draws the page.
+- `CONTENT_SHEET_CSV`, at the top of `src/frontend/static/config.js`, is the
+  published link of the spreadsheet. Each tab's link is that plus
+  `&gid=<tab number>`; the number of a tab is the `gid` in the address bar
+  when the tab is open in Google Sheets. An empty slot switches a tab off: the
+  site shows its backup copy for that area.
 - `src/frontend/static/sheet-utils.js` holds the shared helpers: CSV parsing,
   header lookup (`findHeaderRow` finds the header row in the first rows of a
   tab, which is why tabs can start with a title and an instruction line),
