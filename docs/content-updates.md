@@ -124,7 +124,8 @@ Rules for every tab:
   cell for a new line. A blank line starts a new paragraph.
 - **Pictures:** paste a Google Drive link shared as **"Anyone with the
   link"** (share the file, not the folder), or leave the cell blank for the
-  placeholder picture (on the Funding tab, for the icon). Some cells contain
+  placeholder picture (on the Funding and Resources tabs, the icon shows
+  instead). Some cells contain
   a path such as `static/assets/headshots/…` instead: it points to a picture
   stored with the website. Leave it as it is, or replace it with a Drive link.
 - **A connected tab is the source for its area.** Delete a row and it
@@ -239,9 +240,13 @@ One row per card.
 | `Section` | The group the card sits under, shown as a title on the page. Type it on the section's **first row** and leave it blank on the rows that follow. **A new name makes a new group**, with no other change needed |
 | `Section intro` | The sentence under the section title. Fill it on the section's first row only. Optional |
 | `Title` | Required. The card's heading. A row without a title stays hidden |
-| `Icon` | One of the dropdown names (`People`, `Hard hat`, `Megaphone`, `Toolbox`, `Heart`, `Phone`, `Book`, `Video`, `Shield`, `Clipboard`, `Flag`, `List`, `Note`, `Users`, `Handshake`, `Lightbulb`, `Chat`, `Globe`, `Calendar`, `Envelope`). Blank or unknown shows the toolbox icon |
+| `Icon` | Optional. `Image`, or one of the dropdown names (`People`, `Hard hat`, `Megaphone`, `Toolbox`, `Heart`, `Phone`, `Book`, `Video`, `Shield`, `Clipboard`, `Flag`, `List`, `Note`, `Users`, `Handshake`, `Lightbulb`, `Chat`, `Globe`, `Calendar`, `Envelope`). Blank or unknown shows the toolbox icon. **A picture link in the next column always shows the picture** |
+| `Image link` | Optional picture, shown instead of the icon (a logo, for example). Blank keeps the icon. If the picture cannot be loaded, the icon shows instead. Same rules as pictures above: a Google Drive link shared as "Anyone with the link", or a path such as `static/assets/…` |
 | `Description` | One or two sentences |
 | `Link` | Optional web page (`https://…`). **A card with no link is shown as a plain card**, without the "Visit resource" line. Anything that is not a web link is ignored |
+
+In a row that has pictures, a card without one gets a tile of the same size
+with its icon, so the titles line up.
 
 ## Links tab
 

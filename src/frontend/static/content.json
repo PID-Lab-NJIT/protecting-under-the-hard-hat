@@ -67,6 +67,7 @@
       "intro": "Free, ready-to-use suicide prevention talks and communication materials for your jobsite, toolbox meetings, and union hall.",
       "title": "Construction Suicide Prevention Week",
       "icon": "People",
+      "image": "",
       "description": "Free bilingual (English & Spanish) toolbox talks covering stress, opioids, sleep, and how to reach out for help.",
       "link": "https://constructionsuicideprevention.com/resources/toolbox-talks/"
     },
@@ -75,6 +76,7 @@
       "intro": "",
       "title": "CIASP Toolbox Talks",
       "icon": "Hard hat",
+      "image": "",
       "description": "Downloadable STAND Up toolbox talk templates you can brand and share with your crews.",
       "link": "https://www.preventconstructionsuicide.com/toolbox-talks"
     },
@@ -83,6 +85,7 @@
       "intro": "",
       "title": "Construction CareLine Toolkit",
       "icon": "Megaphone",
+      "image": "",
       "description": "Ready-to-use employer communications: safety-meeting guides, posters, emails, and social posts.",
       "link": "https://www.suicide-stops-here.org/construction-careline-communications-toolkit/"
     }

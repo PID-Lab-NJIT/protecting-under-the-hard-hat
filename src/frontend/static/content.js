@@ -228,6 +228,7 @@ function parseResourcesSheet(text) {
     intro: ['Section intro', 'Intro'],
     title: ['Title'],
     icon: ['Icon'],
+    image: ['Image link', 'Image'],
     description: ['Description'],
     link: ['Link', 'URL'],
   }, ['title']);
@@ -584,21 +585,34 @@ function renderResources(rows) {
     if (r.intro && !current.intro) current.intro = r.intro;
     current.items.push(r);
   }
+  // A row with at least one picture gets wide tiles on all its cards, so the
+  // titles line up whether a card shows a logo or an icon.
   wrap.innerHTML = sections.map(s => `
       <div class="toolbox-section">
         ${s.label ? `<h3 class="toolbox-title"><i class="fas fa-toolbox"></i> ${esc(s.label)}</h3>` : ''}
         ${s.intro ? `<p class="toolbox-intro">${esc(s.intro)}</p>` : ''}
-        <div class="toolbox-grid">${s.items.map(resourceCardHTML).join('')}</div>
+        <div class="toolbox-grid${s.items.some(r => resolveMediaUrl(r.image)) ? ' toolbox-grid--pictures' : ''}">${s.items.map(resourceCardHTML).join('')}</div>
       </div>`).join('');
 }
 
 // A card with a usable link is a link with a "Visit resource" line; a card
 // without one is plain (nothing suggests a click that does nothing).
+// The tile shows the card's picture when the tab has one (a filled "Image
+// link" wins, whatever the Icon cell says); otherwise the icon, as before.
+// If the picture fails to load, the icon takes its place.
 function resourceCardHTML(r) {
   const url = safeUrl(r.link);
+  const image = resolveMediaUrl(r.image);
   const icon = iconClass(r.icon, 'fa-toolbox');
+  const tile = image
+    ? `<span class="toolbox-icon toolbox-icon--image">
+                <img src="${esc(image)}" alt="" loading="lazy"
+                  onerror="const p=this.parentElement; this.remove(); p?.querySelector('.logo-fallback-icon')?.classList.remove('hidden');">
+                <i class="fas ${icon} logo-fallback-icon hidden" aria-hidden="true"></i>
+              </span>`
+    : `<span class="toolbox-icon"><i class="fas ${icon}"></i></span>`;
   const inner = `
-          <span class="toolbox-icon"><i class="fas ${icon}"></i></span>
+          ${tile}
           <h4>${esc(r.title)}</h4>
           ${r.description ? `<p>${esc(r.description)}</p>` : ''}
           ${url ? '<span class="toolbox-link">Visit resource <i class="fas fa-arrow-up-right-from-square"></i></span>' : ''}`;

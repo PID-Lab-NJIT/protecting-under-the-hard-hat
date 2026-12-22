@@ -3582,6 +3582,35 @@ body.dark-mode .image-lightbox-container {
   border: 1.5px solid rgba(28, 20, 117, 0.18);
 }
 
+/* Picture tile (a logo from the Resources tab): white in both themes, so any
+   logo stays visible, like the supporter logo plates and the Funding tiles.
+   It is wider than the icon tile, because logos are usually landscape. The
+   picture is fitted, never cropped or stretched. */
+.toolbox-icon--image {
+  width: 112px;
+  height: 80px;
+  border-radius: 20px;
+  box-sizing: border-box;
+  padding: 8px;
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.toolbox-icon--image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* In a row that has pictures, a card without one gets a tile of the same
+   size (tinted, with its icon), so the titles line up. */
+.toolbox-grid--pictures .toolbox-icon:not(.toolbox-icon--image) {
+  width: 112px;
+  height: 80px;
+  border-radius: 20px;
+  font-size: 1.6rem;
+}
+
 .toolbox-card h4 {
   font-size: 1.02rem;
   font-weight: 700;
@@ -3609,6 +3638,11 @@ body.dark-mode .toolbox-icon {
   background: rgba(255, 255, 255, 0.1);
   color: var(--accent-soft, #ff8a8a);
   border-color: rgba(255, 255, 255, 0.22);
+}
+
+body.dark-mode .toolbox-icon--image {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
 }
 
 body.dark-mode .toolbox-link {
