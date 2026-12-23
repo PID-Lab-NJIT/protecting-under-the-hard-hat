@@ -675,6 +675,9 @@ class DynamicSurvey {
 
     this.dom.root.innerHTML = this.questions.map(q => this.tplQuestion(q)).join('');
     this.hydrateFromStorage();
+    // An answer kept from an earlier visit whose ID the question no longer has (an answer was
+    // renamed or removed in the spreadsheet) is dropped now, like an answer to a missing question.
+    this.dropUnknownAnswers();
     // Answers kept from an earlier visit that belong to questions not on this path (or to
     // questions the survey no longer has) are dropped now, not at the first new answer.
     this.pruneHiddenAnswers();
@@ -1094,6 +1097,22 @@ class DynamicSurvey {
     this.pruneHiddenAnswers();
     try { localStorage.setItem(this.storageKeys.answers, JSON.stringify(this.answers)); } catch { }
   }
+  /* Saved answers that name an answer the question no longer offers are dropped. */
+  dropUnknownAnswers() {
+    let changed = false;
+    this.questions.forEach(q => {
+      const value = this.answers[q.id];
+      if (value === undefined) return;
+      const offered = new Set((q.options || []).map(o => String(o.id)));
+      const kept = q.type === 'single'
+        ? (offered.has(String(value)) ? value : null)
+        : (Array.isArray(value) ? value.filter(v => offered.has(String(v))) : null);
+      if (kept === null || (Array.isArray(kept) && !kept.length)) { delete this.answers[q.id]; changed = true; }
+      else if (Array.isArray(kept) && kept.length !== value.length) { this.answers[q.id] = kept; changed = true; }
+    });
+    if (changed) { try { localStorage.setItem(this.storageKeys.answers, JSON.stringify(this.answers)); } catch { } }
+  }
+
   pruneHiddenAnswers() {
     const visible = new Set(this.getVisibleIds());
     let changed = false;

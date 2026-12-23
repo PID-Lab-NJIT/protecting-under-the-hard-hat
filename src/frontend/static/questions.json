@@ -17,15 +17,15 @@
       "branch": "Everyone",
       "options": [
         {
-          "id": "1",
+          "id": "mental_health",
           "label": "Mental Health"
         },
         {
-          "id": "2",
+          "id": "substance_use",
           "label": "Substance Use"
         },
         {
-          "id": "3",
+          "id": "gambling",
           "label": "Gambling"
         }
       ],
@@ -33,17 +33,17 @@
         "es": {
           "text": "¿Para qué tema le gustaría recibir una evaluación?",
           "options": {
-            "1": "Salud mental",
-            "2": "Consumo de sustancias",
-            "3": "Juego de azar"
+            "mental_health": "Salud mental",
+            "substance_use": "Consumo de sustancias",
+            "gambling": "Juego de azar"
           }
         },
         "pt": {
           "text": "Para qual tema você gostaria de receber uma avaliação?",
           "options": {
-            "1": "Saúde mental",
-            "2": "Uso de substâncias",
-            "3": "Jogos de azar"
+            "mental_health": "Saúde mental",
+            "substance_use": "Uso de substâncias",
+            "gambling": "Jogos de azar"
           }
         }
       }
@@ -552,7 +552,7 @@
       "showIf": {
         "questionId": "branch_Q",
         "anyOf": [
-          "1"
+          "mental_health"
         ]
       },
       "options": [
@@ -620,7 +620,7 @@
       "showIf": {
         "questionId": "branch_Q",
         "anyOf": [
-          "1"
+          "mental_health"
         ]
       },
       "options": [
@@ -688,7 +688,7 @@
       "showIf": {
         "questionId": "branch_Q",
         "anyOf": [
-          "1"
+          "mental_health"
         ]
       },
       "options": [
@@ -756,7 +756,7 @@
       "showIf": {
         "questionId": "branch_Q",
         "anyOf": [
-          "1"
+          "mental_health"
         ]
       },
       "options": [
@@ -824,7 +824,7 @@
       "showIf": {
         "questionId": "branch_Q",
         "anyOf": [
-          "1"
+          "mental_health"
         ]
       },
       "options": [
@@ -892,7 +892,7 @@
       "showIf": {
         "questionId": "branch_Q",
         "anyOf": [
-          "1"
+          "mental_health"
         ]
       },
       "options": [
@@ -960,7 +960,7 @@
       "showIf": {
         "questionId": "branch_Q",
         "anyOf": [
-          "1"
+          "mental_health"
         ]
       },
       "options": [
@@ -1028,7 +1028,7 @@
       "showIf": {
         "questionId": "branch_Q",
         "anyOf": [
-          "1"
+          "mental_health"
         ]
       },
       "options": [
@@ -1096,7 +1096,7 @@
       "showIf": {
         "questionId": "branch_Q",
         "anyOf": [
-          "1"
+          "mental_health"
         ]
       },
       "options": [
@@ -1164,7 +1164,7 @@
       "showIf": {
         "questionId": "branch_Q",
         "anyOf": [
-          "1"
+          "mental_health"
         ]
       },
       "options": [
@@ -1232,7 +1232,7 @@
       "showIf": {
         "questionId": "branch_Q",
         "anyOf": [
-          "2"
+          "substance_use"
         ]
       },
       "options": [
@@ -1274,7 +1274,7 @@
           {
             "questionId": "branch_Q",
             "anyOf": [
-              "2"
+              "substance_use"
             ]
           },
           {
@@ -1350,7 +1350,7 @@
           {
             "questionId": "branch_Q",
             "anyOf": [
-              "2"
+              "substance_use"
             ]
           },
           {
@@ -1402,7 +1402,7 @@
           {
             "questionId": "branch_Q",
             "anyOf": [
-              "2"
+              "substance_use"
             ]
           },
           {
@@ -1486,7 +1486,7 @@
           {
             "questionId": "branch_Q",
             "anyOf": [
-              "2"
+              "substance_use"
             ]
           },
           {
@@ -1592,7 +1592,7 @@
       "showIf": {
         "questionId": "branch_Q",
         "anyOf": [
-          "2"
+          "substance_use"
         ]
       },
       "options": [
@@ -1646,7 +1646,7 @@
           {
             "questionId": "branch_Q",
             "anyOf": [
-              "2"
+              "substance_use"
             ]
           },
           {
@@ -1715,7 +1715,7 @@
           {
             "questionId": "branch_Q",
             "anyOf": [
-              "2"
+              "substance_use"
             ]
           },
           {
@@ -1770,7 +1770,7 @@
           {
             "questionId": "branch_Q",
             "anyOf": [
-              "2"
+              "substance_use"
             ]
           },
           {
@@ -1821,7 +1821,7 @@
           {
             "questionId": "branch_Q",
             "anyOf": [
-              "2"
+              "substance_use"
             ]
           },
           {
@@ -1885,7 +1885,7 @@
       "showIf": {
         "questionId": "branch_Q",
         "anyOf": [
-          "3"
+          "gambling"
         ]
       },
       "options": [
@@ -1927,7 +1927,7 @@
           {
             "questionId": "branch_Q",
             "anyOf": [
-              "3"
+              "gambling"
             ]
           },
           {
@@ -1979,7 +1979,7 @@
           {
             "questionId": "branch_Q",
             "anyOf": [
-              "3"
+              "gambling"
             ]
           },
           {
@@ -2031,7 +2031,7 @@
           {
             "questionId": "branch_Q",
             "anyOf": [
-              "3"
+              "gambling"
             ]
           },
           {
@@ -2083,7 +2083,7 @@
           {
             "questionId": "branch_Q",
             "anyOf": [
-              "3"
+              "gambling"
             ]
           },
           {

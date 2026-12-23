@@ -369,6 +369,10 @@ Rules that keep the survey and its data safe:
   per screen (`score_K-10`, `score_AUDIT-C`, `score_JAMA`, `score_BBGS`,
   `score_Firearm`; empty when the person was not asked that screen) and one
   column, `matchedScreens`, naming the screens that matched.
+- **A renamed Answer ID** changes what is stored from then on; answers given before
+  keep the old ID in the responses file. (The three branch answers were renamed
+  this way, to `mental_health`, `substance_use` and `gambling`.) A visitor who was
+  mid-survey with the old ID is asked that question again.
 - **The four tabs are read as one set.** When one of them cannot be read, the
   survey runs on the last complete set that visitor's browser received, and
   when there is none, on the copy kept with the website. A visitor who was on
