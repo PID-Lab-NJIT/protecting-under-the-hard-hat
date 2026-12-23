@@ -2573,16 +2573,32 @@ class DynamicSurvey {
      screen matched, each opened by the reason lines of its screens. A section holds the national
      resources of the topic (crisis lines first) and the team's resources flagged for it. Every
      resource appears once on the page: the national card, which is translated, stands in for its
-     copy in the team's list. A matched topic that has no resource at all is left out. */
+     copy in the team's list, wherever on the page that copy is flagged. A matched topic that has
+     no resource at all is left out. */
   resultSections() {
     const norm = v => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     const number = href => /^(tel|sms):/i.test(String(href || '')) ? norm(String(href).replace(/[^\d]/g, '')) : '';
     const byRisk = (a, b) => (a.risk || 999) - (b.risk || 999);
-    const nationalTitles = new Set(), nationalNumbers = new Set(), localTitles = new Set();
     const local = this._localList?.list || [];
-    const sections = [];
-    this.computeScores().filter(s => s.matched).forEach(screen => {
-      const topic = screen.topic.toLowerCase();
+    const matched = this.computeScores().filter(s => s.matched);
+    const topicOf = screen => String(screen.topic || screen.id).toLowerCase();
+
+    // the national cards that will be on the page, each in the first matched section it belongs to
+    const nationalOnPage = [], nationalTitles = new Set();
+    matched.forEach(screen => {
+      (RESOURCES_DB || []).filter(card => (card.tags || []).some(tag => String(tag).toLowerCase() === topicOf(screen))).sort(byRisk).forEach(card => {
+        if (nationalTitles.has(norm(card.title))) return;
+        nationalTitles.add(norm(card.title));
+        nationalOnPage.push({ topic: topicOf(screen), card });
+      });
+    });
+    const nationalNumbers = new Set(nationalOnPage.flatMap(({ card }) => (card.actions || []).map(a => number(a.href)).filter(Boolean)));
+    // a row of the team's list stands back for a national card on the page: same name or same number
+    const standsBack = row => nationalTitles.has(norm(this.localHeader(row))) || this.localLinks(row).some(a => nationalNumbers.has(number(a.href)));
+
+    const sections = [], localTitles = new Set();
+    matched.forEach(screen => {
+      const topic = topicOf(screen);
       let section = sections.find(x => x.key === topic);
       if (!section) {
         section = { key: topic, title: this.st(`topic.${screen.topic || screen.id}`, screen.name || screen.id), reasons: [], national: [], local: [] };
@@ -2590,20 +2606,12 @@ class DynamicSurvey {
       }
       const reason = this.st(`reason.${screen.id}`, '', { score: screen.score, line: screen.line });
       if (reason) section.reasons.push(reason);
-
-      (RESOURCES_DB || []).filter(card => (card.tags || []).some(tag => String(tag).toLowerCase() === topic)).sort(byRisk).forEach(card => {
-        const title = norm(card.title);
-        if (nationalTitles.has(title)) return;                      // already on the page, in an earlier section
-        nationalTitles.add(title);
-        (card.actions || []).forEach(a => { const n = number(a.href); if (n) nationalNumbers.add(n); });
-        section.national.push(card);
-      });
+      nationalOnPage.filter(x => x.topic === topic).forEach(({ card }) => section.national.push(card));
       if (!screen.listColumn) return;
       local.forEach(row => {
         if (!this.truthy(this.field(row, screen.listColumn))) return;
         const title = norm(this.localHeader(row));
-        const links = this.localLinks(row);
-        if (localTitles.has(title) || nationalTitles.has(title) || links.some(a => nationalNumbers.has(number(a.href)))) return;
+        if (localTitles.has(title) || standsBack(row)) return;
         localTitles.add(title);
         section.local.push(row);
       });

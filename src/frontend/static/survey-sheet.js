@@ -184,9 +184,11 @@ function surveyFromTabs(tabs, base = {}) {
 
   const data = shown.map(q => {
     const conds = [];
+    // a branch is spelled as the branch question's answer spells it, whatever the letter case in the tab
+    const branchAnswers = branchQuestion ? options.get(branchQuestion.id).filter(o => o.label.toLowerCase() === q.branch.toLowerCase()) : [];
+    const branch = q.branch === EVERYONE || !branchAnswers.length ? q.branch : branchAnswers[0].label;
     if (branchQuestion && q !== branchQuestion && q.branch !== EVERYONE) {
-      const answers = options.get(branchQuestion.id).filter(o => o.label.toLowerCase() === q.branch.toLowerCase()).map(o => o.id);
-      conds.push({ questionId: branchQuestion.id, anyOf: answers });
+      conds.push({ questionId: branchQuestion.id, anyOf: branchAnswers.map(o => o.id) });
     }
     const rule = condition(q.rules.map(r => [r.q, r.not, r.values]));
     if (rule) conds.push(rule);
@@ -198,7 +200,7 @@ function surveyFromTabs(tabs, base = {}) {
       if (!isBlank(text) || Object.keys(labels).length) i18n[lang] = { ...(isBlank(text) ? {} : { text }), ...(Object.keys(labels).length ? { options: labels } : {}) };
     });
     return {
-      questionNumber: q.questionNumber, id: q.id, text: q.text, type: q.type, required: q.required, branch: q.branch,
+      questionNumber: q.questionNumber, id: q.id, text: q.text, type: q.type, required: q.required, branch,
       ...(conds.length ? { showIf: conds.length > 1 ? { and: conds } : conds[0] } : {}),
       ...(opts.some(o => o.exclusive) ? { exclusiveOptionIds: opts.filter(o => o.exclusive).map(o => o.id) } : {}),
       options: opts.map(o => ({ id: o.id, label: o.label, ...(o.exclusive ? { exclusive: true } : {}), ...(o.screen ? { screen: o.screen, points: o.points } : {}) })),

@@ -26,8 +26,9 @@ site reads it too once that branch is promoted; until then it keeps the team's
 old Supporters and Testimonies sheets for those two areas, and it runs the
 survey as it ran before the four survey tabs were connected.
 
-The "Start Here" tab in the spreadsheet repeats these rules, has a column for
-pasting each tab's publish link, and has notes for every tab.
+The "Start Here" tab in the spreadsheet is a short page: the tabs in use and
+what each one changes, and the basic rules of editing. Each tab carries its own
+rules on its second line and in the notes of its header cells.
 
 ---
 
@@ -65,7 +66,7 @@ to be typed.
    so this spreadsheet must hold website content only, never anything private.
 7. Send the link to whoever maintains the website. Each tab's own link is that
    link plus the tab's number: `…&gid=<number>`, the number at the end of the
-   address bar when the tab is open. The seven connected tabs already have
+   address bar when the tab is open. The eleven connected tabs already have
    their links in `src/frontend/static/config.js`:
 
    | Tab | Slot |
@@ -77,6 +78,10 @@ to be typed.
    | Testimonies | `TESTIMONIES_SHEET_URL` |
    | Resources | `RESOURCES_SHEET_URL` |
    | Links | `LINKS_SHEET_URL` |
+   | Survey Questions | `SURVEY_QUESTIONS_SHEET_URL` |
+   | Survey Choices | `SURVEY_CHOICES_SHEET_URL` |
+   | Survey Scoring | `SURVEY_SCORING_SHEET_URL` |
+   | Survey Text | `SURVEY_TEXT_SHEET_URL` |
 
 Each tab is published once. After that, edits appear on the website on their
 own.
