@@ -29,17 +29,29 @@
     "es": "Todos los recursos",
     "pt": "Todos os recursos"
   },
-  "reason.K-10": {
-    "where": "Results page: the line above the mental-health resources ({score} and {line} are filled in)",
-    "en": "Your mental-health score was {score} (line {line}), so we show these resources.",
-    "es": "Su puntaje de salud mental fue {score} (línea {line}), por eso mostramos estos recursos.",
-    "pt": "Sua pontuação de saúde mental foi {score} (linha {line}), por isso mostramos estes recursos."
+  "reason.K-10.mild": {
+    "where": "Results page: the line above the mental-health resources when the K-10 score is 20 to 24 (the score itself is not shown)",
+    "en": "Your answers about mental health suggest these resources could help.",
+    "es": "Sus respuestas sobre su salud mental sugieren que estos recursos podrían ayudar.",
+    "pt": "Suas respostas sobre sua saúde mental sugerem que estes recursos podem ajudar."
+  },
+  "reason.K-10.moderate": {
+    "where": "Results page: the line above the mental-health resources when the K-10 score is 25 to 29 (the score itself is not shown)",
+    "en": "Your answers about mental health suggest these resources could help. Talking to someone can help.",
+    "es": "Sus respuestas sobre su salud mental sugieren que estos recursos podrían ayudar. Hablar con alguien puede ayudar.",
+    "pt": "Suas respostas sobre sua saúde mental sugerem que estes recursos podem ajudar. Conversar com alguém pode ajudar."
+  },
+  "reason.K-10.severe": {
+    "where": "Results page: the line above the mental-health resources when the K-10 score is 30 or more (the score itself is not shown)",
+    "en": "Your answers about mental health suggest these resources could help. Talking to someone can help, and the crisis lines at the top of this list are available right now.",
+    "es": "Sus respuestas sobre su salud mental sugieren que estos recursos podrían ayudar. Hablar con alguien puede ayudar, y las líneas de crisis al inicio de esta lista están disponibles ahora mismo.",
+    "pt": "Suas respostas sobre sua saúde mental sugerem que estes recursos podem ajudar. Conversar com alguém pode ajudar, e as linhas de crise no início desta lista estão disponíveis agora mesmo."
   },
   "reason.AUDIT-C": {
-    "where": "Results page: the line above the alcohol resources",
-    "en": "Your alcohol score was {score} (line {line}), so we show these resources.",
-    "es": "Su puntaje de alcohol fue {score} (línea {line}), por eso mostramos estos recursos.",
-    "pt": "Sua pontuação de álcool foi {score} (linha {line}), por isso mostramos estes recursos."
+    "where": "Results page: the line above the alcohol resources (the score itself is not shown)",
+    "en": "Your answers about alcohol suggest these resources could help.",
+    "es": "Sus respuestas sobre el alcohol sugieren que estos recursos podrían ayudar.",
+    "pt": "Suas respostas sobre o álcool sugerem que estes recursos podem ajudar."
   },
   "reason.JAMA": {
     "where": "Results page: the line above the drug-use resources",

@@ -357,8 +357,8 @@ Rules that keep the survey and its data safe:
 
 - **Wording** (a question, an answer, a text of the results page) shows on the
   visitor's next visit, in the languages that were edited.
-- **Points and lines** change who matches which screen from the visitor's next
-  visit on.
+- **Points and bands** change who matches which screen from the visitor's
+  next visit on.
 - **Who gets a question, and the skip rules**, change the path people walk. A
   visitor who had started the survey and comes back after such a change starts
   afresh, unless the change leaves their path as it was.
@@ -384,35 +384,44 @@ Rules that keep the survey and its data safe:
 
 ## Survey Scoring tab
 
-One row per screen. The survey adds up the `Points` of the answers a person
-picked. At the line or above, the screen matches and its resources show on
-the results page, with a line such as "Your mental-health score was 24 (line
-20), so we show these resources." People who match nothing see the thank-you
-text and a button that opens the full list.
+One row per **score band**. The survey adds up the `Points` of the answers a
+person picked for each screen. Every row whose range holds that score then
+applies: its resources show on the results page, opened by its sentence. A
+screen with one line is one row with no `Up to`. People who match nothing see
+the thank-you text and a button that opens the full list.
+
+The K-10 has three bands, the ones usually cited for clinical screening:
+`mild` from 20 to 24, `moderate` from 25 to 29, and `severe` from 30 up. The
+other screens have one row each: AUDIT-C from 3, JAMA from 1, BBGS from 1,
+and Firearm from 1.
 
 | Column | What goes in it |
 | --- | --- |
-| `Screen ▾ *` | The name used in the Survey Choices tab: `K-10`, `AUDIT-C`, `JAMA`, `BBGS`, `Firearm` |
-| `Full name` | The screen's full name |
-| `Given in branch ▾` | The branch whose people are asked the questions of this screen (`Everyone` for the firearm question) |
-| `Counted answers` | Which answers add up to the score, in words |
-| `Highest possible` | The highest score a person can get |
-| `Line (matched at or above) *` | At this score or above the screen matches and its resources show. Below it, they do not |
-| `National topic ▾` | Which national resources (the Survey Resources tab) belong to this screen |
-| `Column in the team's list` | The column of the team's Resources sheet (the list the survey gets with the ZIP code) that marks resources for this screen. Rows with `TRUE` there show when the screen matches |
-| `Note` | Where the line comes from, and what the team should know |
+| `Screen ▾ *` | The name used in the Survey Choices tab: `K-10`, `AUDIT-C`, `JAMA`, `BBGS`, `Firearm`. A screen with bands has several rows, all with the same name |
+| `Category` | A short name for the band, for the team (`mild`, `moderate`, `severe`). It is not shown to anyone |
+| `Full name`, `Given in branch ▾`, `Counted answers`, `Highest possible` | What the screen is. Fill them on the first row of a screen; the rows after it leave them blank |
+| `From (score at or above) *` | The score at which the band matches |
+| `Up to (blank = no limit)` | The highest score of the band. Blank means no upper limit |
+| `National topic ▾` | Which national resources (the Survey Resources tab) belong to this band |
+| `Column in the team's list` | The column of the team's Resources sheet (the list the survey gets with the ZIP code) that marks resources for this band. Rows with `TRUE` there show when the band matches |
+| `Sentence ▾` | The row of the Survey Text tab that opens this band's section. Blank means the text named `reason.<Screen>`, when there is one |
+| `Note` | Where the scores come from, and what the team should know |
 
-To move a line, change one number in `Line (matched at or above)`. The
-starting lines are K-10 `20` (bands commonly cited: 20 to 24 mild, 25 to 29
-moderate, 30 and more severe), AUDIT-C `3`, JAMA `1`, BBGS `1` and Firearm
-`1`. The AUDIT-C points and line are starting values for the team to review,
+To move a band, change its `From` and `Up to`. To use another set of K-10
+bands (for example the population bands 16 to 21, 22 to 29 and 30 and more),
+change the same two numbers on each row. Rows may overlap: a general row from
+20 and an extra row from 30 both apply to a score of 35.
+
+The AUDIT-C points and line are starting values for the team to review,
 because the survey's alcohol questions are not the published AUDIT-C ones.
+
+**Nobody sees a score.** The results are chosen by score, but the page only
+gives feedback: no sentence shows a number. The scores are still stored with
+every submission (see "How a survey edit shows up").
 
 ## Survey Text tab
 
-One row per piece of wording on the results page, in three languages. The
-website fills in `{score}` and `{line}` with the numbers of the person who
-took the survey.
+One row per piece of wording on the results page, in three languages.
 
 | Column | What goes in it |
 | --- | --- |
@@ -424,8 +433,14 @@ took the survey.
 The rows hold the thank-you text for people who matched nothing
 (`results.noMatchLead`, `results.noMatchClose`) and its button
 (`results.seeAll`), the headings (`results.matchedTitle`, `results.allTitle`
-and one `topic.…` per topic), and the reason line of each screen
-(`reason.…`).
+and one `topic.…` per topic), and the sentence of each band: one per K-10
+band (`reason.K-10.mild`, `reason.K-10.moderate`, `reason.K-10.severe`) and
+one for each other screen (`reason.AUDIT-C`, `reason.JAMA`, `reason.BBGS`,
+`reason.Firearm`).
+
+The website can fill `{score}` and `{line}` into a text. None of the texts
+uses them, on purpose: a score can upset someone, and the survey is not a
+diagnosis.
 
 ## Survey's local resources sheet
 

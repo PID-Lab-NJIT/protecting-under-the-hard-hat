@@ -100,23 +100,40 @@ function surveyFromTabs(tabs, base = {}) {
     byId.set(id, q);
   });
 
-  // ---- Survey Scoring: one row per screen
+  // ---- Survey Scoring: one row per score band. A screen with one line has one row; a screen with
+  // bands has several, and every row whose range holds the person's score applies.
   const SCORING = 'Survey Scoring';
-  const scoring = [];
-  const screenIds = new Set();
-  read(tabs.scoring, [['Screen'], ['Line (matched at or above)']], SCORING).forEach(rec => {
+  const FROM = ['From (score at or above)', 'Line (matched at or above)'];   // the column now, and before bands
+  const bandRows = read(tabs.scoring, [['Screen'], FROM], SCORING);
+  const screensOf = new Map();                           // the rows of each screen, and what the screen is
+  bandRows.forEach(rec => {
     const row = rec.__row, id = rec['Screen'];
+    const fromCell = rec[FROM[0]] !== undefined ? rec[FROM[0]] : rec[FROM[1]];
     if (isBlank(id)) return;
-    if (isBlank(rec['Line (matched at or above)'])) return console.warn(`${SCORING}, row ${row}: the screen "${id}" has no line yet, so it cannot match.`);
-    const line = Number(rec['Line (matched at or above)']);
-    if (!Number.isInteger(line) || line < 0) return bad(SCORING, row, `the line "${rec['Line (matched at or above)']}" is not a whole number from 0 up`);
-    if (screenIds.has(id)) return bad(SCORING, row, `the screen "${id}" is listed twice`);
-    screenIds.add(id);
-    scoring.push({
-      id, name: rec['Full name'] || id, branch: rec['Given in branch'] || EVERYONE, counted: rec['Counted answers'] || '',
-      max: isBlank(rec['Highest possible']) ? null : Number(rec['Highest possible']), line,
-      topic: (rec['National topic'] || '').trim(), listColumn: (rec["Column in the team's list"] || '').trim(), note: rec['Note'] || ''
-    });
+    if (isBlank(fromCell)) return console.warn(`${SCORING}, row ${row}: the screen "${id}" has no "From" score yet, so this row cannot match.`);
+    const from = Number(fromCell);
+    if (!Number.isInteger(from) || from < 0) return bad(SCORING, row, `the score "${fromCell}" is not a whole number from 0 up`);
+    const upToCell = rec['Up to (blank = no limit)'];
+    const upTo = isBlank(upToCell) ? null : Number(upToCell);
+    if (upTo !== null && (!Number.isInteger(upTo) || upTo < from)) return bad(SCORING, row, `"Up to" ("${upToCell}") is not a whole number at or above the score "${fromCell}"`);
+    if (!screensOf.has(id)) screensOf.set(id, { rows: [], name: id, branch: EVERYONE, counted: '', max: null });
+    const screen = screensOf.get(id);
+    screen.rows.push(rec);
+    // what a screen is may be written on any of its rows; the first row that says it counts
+    if (screen.name === id && !isBlank(rec['Full name'])) screen.name = rec['Full name'];
+    if (screen.branch === EVERYONE && !isBlank(rec['Given in branch'])) screen.branch = rec['Given in branch'];
+    if (!screen.counted && !isBlank(rec['Counted answers'])) screen.counted = rec['Counted answers'];
+    if (screen.max === null && !isBlank(rec['Highest possible'])) screen.max = Number(rec['Highest possible']);
+  });
+  const scoring = bandRows.filter(rec => screensOf.get(rec['Screen'])?.rows.includes(rec)).map(rec => {
+    const screen = screensOf.get(rec['Screen']);
+    return {
+      id: rec['Screen'], category: (rec['Category'] || '').trim(), name: screen.name, branch: screen.branch, counted: screen.counted, max: screen.max,
+      from: Number(rec[FROM[0]] !== undefined ? rec[FROM[0]] : rec[FROM[1]]), upTo: isBlank(rec['Up to (blank = no limit)']) ? null : Number(rec['Up to (blank = no limit)']),
+      topic: (rec['National topic'] || '').trim(), listColumn: (rec["Column in the team's list"] || '').trim(),
+      text: (rec['Sentence'] || '').trim() || `reason.${rec['Screen']}`,     // a blank Sentence means the text named reason.<Screen>
+      note: rec['Note'] || ''
+    };
   });
 
   // ---- Survey Choices: one row per answer, grouped under its question in row order
@@ -137,7 +154,7 @@ function surveyFromTabs(tabs, base = {}) {
     if (!isBlank(counted)) {
       value = isBlank(points) ? 0 : Number(points);
       if (!Number.isFinite(value) || value < 0) return bad(CHOICES, row, `the Points "${points}" of the answer "${aid}" are not a number from 0 up`);
-      if (!screenIds.has(counted)) {
+      if (!screensOf.has(counted)) {
         console.warn(`${CHOICES}, row ${row}: the answer "${aid}" counts for the screen "${counted}", which the ${SCORING} tab does not list yet; it adds nothing for now.`);
         counted = ''; value = null;
       }
@@ -216,6 +233,9 @@ function surveyFromTabs(tabs, base = {}) {
     if (texts[rec['Text ID']]) return bad(TEXT, rec.__row, `the Text ID "${rec['Text ID']}" is used twice`);
     texts[rec['Text ID']] = { where: rec['Where it shows'] || '', en: rec['English'], es: rec['Spanish'] || '', pt: rec['Portuguese'] || '' };
   });
+  scoring.forEach(band => {
+    if (!texts[band.text]) console.warn(`${TEXT}: there is no row yet for the sentence "${band.text}" (${band.id}${band.category ? `, ${band.category}` : ''}); its section opens without a line.`);
+  });
 
   if (problems.length) throw new Error(`The survey tabs of the spreadsheet have ${problems.length} problem(s):\n${problems.join('\n')}`);
   return {
@@ -268,8 +288,20 @@ function visibleQuestionIds(questions, answers) {
 /* The score of every screen, in the order of the Survey Scoring tab. The points of the picked
    answers add up; at the line or above the screen matches. `score` is null when none of the
    screen's questions was answered, so an unasked screen never reads as a score of 0. */
+/* The score of every screen for the answers given so far: one entry per screen, even when the
+   screen has several bands. `score` is null when none of the screen's questions were answered;
+   `bands` holds the rows of the Survey Scoring tab whose From..Up to holds the score, in the
+   tab's order; `line` is the lowest From of the screen. */
 function screenScores(questions, scoring, answers) {
-  return (Array.isArray(scoring) ? scoring : []).map(screen => {
+  const rows = Array.isArray(scoring) ? scoring : [];
+  const screens = [];
+  rows.forEach(row => {
+    if (!screens.some(s => s.id === row.id)) screens.push({ id: row.id, name: row.name || row.id, line: Infinity, max: null, score: null, matched: false, bands: [] });
+    const screen = screens.find(s => s.id === row.id);
+    screen.line = Math.min(screen.line, Number(row.from) || 0);
+    if (row.max !== null && row.max !== undefined) screen.max = row.max;
+  });
+  screens.forEach(screen => {
     let score = 0, answered = false;
     (questions || []).forEach(q => {
       const picked = answers[q.id];
@@ -280,12 +312,15 @@ function screenScores(questions, scoring, answers) {
         if (ids.includes(o.id)) score += Number(o.points) || 0;
       });
     });
-    return {
-      id: screen.id, name: screen.name || screen.id, line: Number(screen.line) || 0,
-      score: answered ? score : null, matched: answered && score >= (Number(screen.line) || 0),
-      topic: String(screen.topic || '').trim(), listColumn: String(screen.listColumn || '').trim()
-    };
+    screen.score = answered ? score : null;
+    if (answered) {
+      screen.bands = rows.filter(row => row.id === screen.id && score >= (Number(row.from) || 0) && (row.upTo === null || row.upTo === undefined || score <= Number(row.upTo)));
+      screen.matched = screen.bands.length > 0;
+    }
+    screen.topic = screen.bands[0] ? String(screen.bands[0].topic || '').trim() : '';
+    screen.listColumn = screen.bands[0] ? String(screen.bands[0].listColumn || '').trim() : '';
   });
+  return screens;
 }
 
 /* One line of the Survey Text tab in the chosen language (English when a translation is
