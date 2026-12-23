@@ -901,53 +901,52 @@ button.chip {
   font-family: inherit;
 }
 
-/* Why Section Styles */
-.why-section {
-  text-align: left;
-  margin-bottom: 20px;
-  padding: 0 10px;
-}
-
-.why-link {
-  font-size: 0.9rem;
-  color: var(--accent);
-  text-decoration: underline;
-  cursor: pointer;
-  font-weight: 700;
-}
-
-.why-content {
-  margin-top: 12px;
-  padding: 14px;
+/* Results page of the survey: the closing text for people who matched nothing, and one
+   section per topic whose screen matched (its reason lines, its heading, its resources) */
+.results-ending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 22px;
   background: var(--bg-primary);
-  border-radius: 12px;
+  border-radius: 14px;
   box-shadow: var(--shadow-inset);
-  font-size: 0.95rem;
-  line-height: 1.5;
 }
 
-.why-lead {
+.results-lead {
+  font-size: 1.05rem;
   font-weight: 700;
-  margin-bottom: 12px;
   color: var(--text-primary);
+  line-height: 1.5;
+  margin: 0;
 }
 
-.why-group {
-  margin-bottom: 10px;
-}
-
-.why-group:last-child {
-  margin-bottom: 0;
-}
-
-.why-group strong {
-  display: block;
-  margin-bottom: 4px;
-}
-
-.why-group ul {
-  margin-left: 18px;
+.results-close {
+  font-size: 0.9rem;
   color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.results-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.results-reason {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 18px 2px 0;
+}
+
+.results-topic {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 2px;
 }
 
 /* Footer Branding */
@@ -2710,39 +2709,6 @@ body.dark-mode .distance-badge {
 }
 
 /* ===== FIREARM CRISIS BANNER ===== */
-.firearm-crisis-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  background: linear-gradient(135deg, rgba(204, 0, 0, 0.08), rgba(204, 0, 0, 0.03));
-  border: 2px solid rgba(204, 0, 0, 0.3);
-  border-radius: 12px;
-  padding: 20px 24px;
-  margin-bottom: 24px;
-  border-left: 5px solid #cc0000;
-}
-
-.firearm-crisis-banner i {
-  font-size: 1.8rem;
-  color: #cc0000;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.firearm-crisis-banner strong {
-  display: block;
-  font-size: 1.05rem;
-  color: var(--text-primary);
-  margin-bottom: 6px;
-}
-
-.firearm-crisis-banner p {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  margin: 0;
-}
-
 /* ===== FULL-SCREEN BIO MODAL OVERLAY ===== */
 .bio-modal-overlay {
   position: fixed;

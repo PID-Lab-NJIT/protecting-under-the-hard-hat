@@ -1,6 +1,6 @@
 {
   "title": "Protecting Under the Hard Hat",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "settings": {
     "autoAdvanceSingle": true,
     "requireNextOnMultiple": true,
@@ -9,673 +9,41 @@
   },
   "questions": [
     {
-      "questionNumber": 1,
-      "id": "k10_1",
-      "text": "In the past 30 days, how often did you feel tired out for no good reason?",
-      "type": "single",
+      "questionNumber": 34,
+      "id": "branch_Q",
+      "text": "What would you like to be screened for?",
+      "type": "multiple",
       "required": true,
+      "branch": "Everyone",
       "options": [
         {
           "id": "1",
-          "label": "Never"
+          "label": "Mental Health"
         },
         {
           "id": "2",
-          "label": "Rarely",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
+          "label": "Substance Use"
         },
         {
           "id": "3",
-          "label": "Sometimes",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "4",
-          "label": "Usually",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms",
-          "urgency": "moderate"
-        },
-        {
-          "id": "5",
-          "label": "Always",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms",
-          "urgency": "moderate"
+          "label": "Gambling"
         }
       ],
       "i18n": {
         "es": {
-          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió cansado sin ninguna buena razón?",
+          "text": "¿Para qué tema le gustaría recibir una evaluación?",
           "options": {
-            "1": "Nunca",
-            "2": "Pocas veces",
-            "3": "A veces",
-            "4": "Casi siempre",
-            "5": "Siempre"
+            "1": "Salud mental",
+            "2": "Consumo de sustancias",
+            "3": "Juego de azar"
           }
         },
         "pt": {
-          "text": "Nos últimos 30 dias, com que frequência você se sentiu cansado sem um bom motivo?",
+          "text": "Para qual tema você gostaria de receber uma avaliação?",
           "options": {
-            "1": "Nunca",
-            "2": "Poucas vezes",
-            "3": "Às vezes",
-            "4": "Quase sempre",
-            "5": "Sempre"
-          }
-        }
-      }
-    },
-    {
-      "questionNumber": 2,
-      "id": "k10_2",
-      "text": "In the past 30 days, how often did you feel nervous?",
-      "type": "single",
-      "required": true,
-      "options": [
-        {
-          "id": "1",
-          "label": "Never"
-        },
-        {
-          "id": "2",
-          "label": "Rarely",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "3",
-          "label": "Sometimes",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "4",
-          "label": "Usually",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "5",
-          "label": "Always",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        }
-      ],
-      "i18n": {
-        "es": {
-          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió nervioso?",
-          "options": {
-            "1": "Nunca",
-            "2": "Pocas veces",
-            "3": "A veces",
-            "4": "Casi siempre",
-            "5": "Siempre"
-          }
-        },
-        "pt": {
-          "text": "Nos últimos 30 dias, com que frequência você se sentiu nervoso?",
-          "options": {
-            "1": "Nunca",
-            "2": "Poucas vezes",
-            "3": "Às vezes",
-            "4": "Quase sempre",
-            "5": "Sempre"
-          }
-        }
-      }
-    },
-    {
-      "questionNumber": 3,
-      "id": "k10_3",
-      "text": "In the past 30 days, how often did you feel so nervous that nothing could calm you down?",
-      "type": "single",
-      "required": true,
-      "options": [
-        {
-          "id": "1",
-          "label": "Never"
-        },
-        {
-          "id": "2",
-          "label": "Rarely",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "3",
-          "label": "Sometimes",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "4",
-          "label": "Usually",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "5",
-          "label": "Always",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        }
-      ],
-      "i18n": {
-        "es": {
-          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió tan nervioso que nada podía calmarlo?",
-          "options": {
-            "1": "Nunca",
-            "2": "Pocas veces",
-            "3": "A veces",
-            "4": "Casi siempre",
-            "5": "Siempre"
-          }
-        },
-        "pt": {
-          "text": "Nos últimos 30 dias, com que frequência você se sentiu tão nervoso que nada conseguia acalmá-lo?",
-          "options": {
-            "1": "Nunca",
-            "2": "Poucas vezes",
-            "3": "Às vezes",
-            "4": "Quase sempre",
-            "5": "Sempre"
-          }
-        }
-      }
-    },
-    {
-      "questionNumber": 4,
-      "id": "k10_4",
-      "text": "In the past 30 days, how often did you feel hopeless?",
-      "type": "single",
-      "required": true,
-      "options": [
-        {
-          "id": "1",
-          "label": "Never"
-        },
-        {
-          "id": "2",
-          "label": "Rarely",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "3",
-          "label": "Sometimes",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "4",
-          "label": "Usually",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "5",
-          "label": "Always",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        }
-      ],
-      "i18n": {
-        "es": {
-          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió sin esperanza?",
-          "options": {
-            "1": "Nunca",
-            "2": "Pocas veces",
-            "3": "A veces",
-            "4": "Casi siempre",
-            "5": "Siempre"
-          }
-        },
-        "pt": {
-          "text": "Nos últimos 30 dias, com que frequência você se sentiu sem esperança?",
-          "options": {
-            "1": "Nunca",
-            "2": "Poucas vezes",
-            "3": "Às vezes",
-            "4": "Quase sempre",
-            "5": "Sempre"
-          }
-        }
-      }
-    },
-    {
-      "questionNumber": 5,
-      "id": "k10_5",
-      "text": "In the past 30 days, how often did you feel restless or fidgety?",
-      "type": "single",
-      "required": true,
-      "options": [
-        {
-          "id": "1",
-          "label": "Never"
-        },
-        {
-          "id": "2",
-          "label": "Rarely",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "3",
-          "label": "Sometimes",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "4",
-          "label": "Usually",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "5",
-          "label": "Always",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        }
-      ],
-      "i18n": {
-        "es": {
-          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió inquieto o impaciente?",
-          "options": {
-            "1": "Nunca",
-            "2": "Pocas veces",
-            "3": "A veces",
-            "4": "Casi siempre",
-            "5": "Siempre"
-          }
-        },
-        "pt": {
-          "text": "Nos últimos 30 dias, com que frequência você se sentiu inquieto ou agitado?",
-          "options": {
-            "1": "Nunca",
-            "2": "Poucas vezes",
-            "3": "Às vezes",
-            "4": "Quase sempre",
-            "5": "Sempre"
-          }
-        }
-      }
-    },
-    {
-      "questionNumber": 6,
-      "id": "k10_6",
-      "text": "In the past 30 days, how often did you feel so restless you could not sit still?",
-      "type": "single",
-      "required": true,
-      "options": [
-        {
-          "id": "1",
-          "label": "Never"
-        },
-        {
-          "id": "2",
-          "label": "Rarely",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "3",
-          "label": "Sometimes",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "4",
-          "label": "Usually",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "5",
-          "label": "Always",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        }
-      ],
-      "i18n": {
-        "es": {
-          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió tan inquieto que no podía quedarse quieto?",
-          "options": {
-            "1": "Nunca",
-            "2": "Pocas veces",
-            "3": "A veces",
-            "4": "Casi siempre",
-            "5": "Siempre"
-          }
-        },
-        "pt": {
-          "text": "Nos últimos 30 dias, com que frequência você se sentiu tão inquieto que não conseguia ficar parado?",
-          "options": {
-            "1": "Nunca",
-            "2": "Poucas vezes",
-            "3": "Às vezes",
-            "4": "Quase sempre",
-            "5": "Sempre"
-          }
-        }
-      }
-    },
-    {
-      "questionNumber": 7,
-      "id": "k10_7",
-      "text": "In the past 30 days, how often did you feel depressed?",
-      "type": "single",
-      "required": true,
-      "options": [
-        {
-          "id": "1",
-          "label": "Never"
-        },
-        {
-          "id": "2",
-          "label": "Rarely",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "3",
-          "label": "Sometimes",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "4",
-          "label": "Usually",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "5",
-          "label": "Always",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        }
-      ],
-      "i18n": {
-        "es": {
-          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió deprimido?",
-          "options": {
-            "1": "Nunca",
-            "2": "Pocas veces",
-            "3": "A veces",
-            "4": "Casi siempre",
-            "5": "Siempre"
-          }
-        },
-        "pt": {
-          "text": "Nos últimos 30 dias, com que frequência você se sentiu deprimido?",
-          "options": {
-            "1": "Nunca",
-            "2": "Poucas vezes",
-            "3": "Às vezes",
-            "4": "Quase sempre",
-            "5": "Sempre"
-          }
-        }
-      }
-    },
-    {
-      "questionNumber": 8,
-      "id": "k10_8",
-      "text": "In the past 30 days, how often did you feel that everything was an effort?",
-      "type": "single",
-      "required": true,
-      "options": [
-        {
-          "id": "1",
-          "label": "Never"
-        },
-        {
-          "id": "2",
-          "label": "Rarely",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "3",
-          "label": "Sometimes",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "4",
-          "label": "Usually",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "5",
-          "label": "Always",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        }
-      ],
-      "i18n": {
-        "es": {
-          "text": "En los últimos 30 días, ¿con qué frecuencia sintió que todo le costaba mucho esfuerzo?",
-          "options": {
-            "1": "Nunca",
-            "2": "Pocas veces",
-            "3": "A veces",
-            "4": "Casi siempre",
-            "5": "Siempre"
-          }
-        },
-        "pt": {
-          "text": "Nos últimos 30 dias, com que frequência você sentiu que tudo exigia muito esforço?",
-          "options": {
-            "1": "Nunca",
-            "2": "Poucas vezes",
-            "3": "Às vezes",
-            "4": "Quase sempre",
-            "5": "Sempre"
-          }
-        }
-      }
-    },
-    {
-      "questionNumber": 9,
-      "id": "k10_9",
-      "text": "In the past 30 days, how often did you feel so sad that nothing could cheer you up?",
-      "type": "single",
-      "required": true,
-      "options": [
-        {
-          "id": "1",
-          "label": "Never"
-        },
-        {
-          "id": "2",
-          "label": "Rarely",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "3",
-          "label": "Sometimes",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "4",
-          "label": "Usually",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "5",
-          "label": "Always",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        }
-      ],
-      "i18n": {
-        "es": {
-          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió tan triste que nada podía animarlo?",
-          "options": {
-            "1": "Nunca",
-            "2": "Pocas veces",
-            "3": "A veces",
-            "4": "Casi siempre",
-            "5": "Siempre"
-          }
-        },
-        "pt": {
-          "text": "Nos últimos 30 dias, com que frequência você se sentiu tão triste que nada conseguia animá-lo?",
-          "options": {
-            "1": "Nunca",
-            "2": "Poucas vezes",
-            "3": "Às vezes",
-            "4": "Quase sempre",
-            "5": "Sempre"
-          }
-        }
-      }
-    },
-    {
-      "questionNumber": 10,
-      "id": "k10_10",
-      "text": "In the past 30 days, how often did you feel worthless?",
-      "type": "single",
-      "required": true,
-      "options": [
-        {
-          "id": "1",
-          "label": "Never"
-        },
-        {
-          "id": "2",
-          "label": "Rarely",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "3",
-          "label": "Sometimes",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "4",
-          "label": "Usually",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        },
-        {
-          "id": "5",
-          "label": "Always",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Frequent distress symptoms"
-        }
-      ],
-      "i18n": {
-        "es": {
-          "text": "En los últimos 30 días, ¿con qué frecuencia sintió que no valía nada?",
-          "options": {
-            "1": "Nunca",
-            "2": "Pocas veces",
-            "3": "A veces",
-            "4": "Casi siempre",
-            "5": "Siempre"
-          }
-        },
-        "pt": {
-          "text": "Nos últimos 30 dias, com que frequência você sentiu que não valia nada?",
-          "options": {
-            "1": "Nunca",
-            "2": "Poucas vezes",
-            "3": "Às vezes",
-            "4": "Quase sempre",
-            "5": "Sempre"
+            "1": "Saúde mental",
+            "2": "Uso de substâncias",
+            "3": "Jogos de azar"
           }
         }
       }
@@ -686,55 +54,38 @@
       "text": "Which best describes you today? (Select all that apply)",
       "type": "multiple",
       "required": true,
-      "options": [
-        {
-          "id": "mh_current",
-          "label": "Experiencing mental health challenges",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Current mental health challenges",
-          "urgency": "moderate"
-        },
-        {
-          "id": "su_current",
-          "label": "Experiencing substance use challenges",
-          "indicates": [
-            "alcohol",
-            "substances"
-          ],
-          "reason": "Current substance use challenges",
-          "urgency": "urgent"
-        },
-        {
-          "id": "mh_recovery",
-          "label": "In recovery from a mental health condition",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Maintaining mental health recovery"
-        },
-        {
-          "id": "su_recovery",
-          "label": "In recovery from substance use",
-          "indicates": [
-            "alcohol",
-            "substances"
-          ],
-          "reason": "Maintaining substance use recovery"
-        },
-        {
-          "id": "none",
-          "label": "None of the above"
-        },
-        {
-          "id": "pnots",
-          "label": "Prefer not to say"
-        }
-      ],
+      "branch": "Everyone",
       "exclusiveOptionIds": [
         "none",
         "pnots"
+      ],
+      "options": [
+        {
+          "id": "mh_current",
+          "label": "Experiencing mental health challenges"
+        },
+        {
+          "id": "su_current",
+          "label": "Experiencing substance use challenges"
+        },
+        {
+          "id": "mh_recovery",
+          "label": "In recovery from a mental health condition"
+        },
+        {
+          "id": "su_recovery",
+          "label": "In recovery from substance use"
+        },
+        {
+          "id": "none",
+          "label": "None of the above",
+          "exclusive": true
+        },
+        {
+          "id": "pnots",
+          "label": "Prefer not to say",
+          "exclusive": true
+        }
       ],
       "i18n": {
         "es": {
@@ -767,100 +118,60 @@
       "text": "In the past 30 days, which of the following did you generally feel? (Select all that apply)",
       "type": "multiple",
       "required": false,
+      "branch": "Everyone",
+      "exclusiveOptionIds": [
+        "none"
+      ],
       "options": [
         {
           "id": "nervous",
-          "label": "Nervous",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Feeling nervous recently"
+          "label": "Nervous"
         },
         {
           "id": "anxious",
-          "label": "Anxious",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Feeling anxious recently"
+          "label": "Anxious"
         },
         {
           "id": "hopeless",
-          "label": "Hopeless",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Feeling hopeless recently",
-          "urgency": "moderate"
+          "label": "Hopeless"
         },
         {
           "id": "hopeful",
-          "label": "Hopeful",
-          "reason": "Feeling hopeful recently"
+          "label": "Hopeful"
         },
         {
           "id": "lonely",
-          "label": "Lonely",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Feeling lonely recently"
+          "label": "Lonely"
         },
         {
           "id": "restless",
-          "label": "Restless",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Feeling restless recently"
+          "label": "Restless"
         },
         {
           "id": "fidgety",
-          "label": "Fidgety",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Feeling fidgety recently"
+          "label": "Fidgety"
         },
         {
           "id": "happy",
-          "label": "Happy",
-          "reason": "Feeling happy recently"
+          "label": "Happy"
         },
         {
           "id": "sad",
-          "label": "Sad",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Feeling sad recently"
+          "label": "Sad"
         },
         {
           "id": "depressed",
-          "label": "Depressed",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Feeling depressed recently",
-          "urgency": "moderate"
+          "label": "Depressed"
         },
         {
           "id": "worthless",
-          "label": "Worthless",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Feeling worthless recently",
-          "urgency": "moderate"
+          "label": "Worthless"
         },
         {
           "id": "none",
           "label": "None of the above",
           "exclusive": true
         }
-      ],
-      "exclusiveOptionIds": [
-        "none"
       ],
       "i18n": {
         "es": {
@@ -905,47 +216,32 @@
       "text": "In the past 30 days, which of the following have you experienced? (Select all that apply)",
       "type": "multiple",
       "required": false,
+      "branch": "Everyone",
+      "exclusiveOptionIds": [
+        "none"
+      ],
       "options": [
         {
           "id": "restlessness",
-          "label": "Restlessness",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Experiencing restlessness recently"
+          "label": "Restlessness"
         },
         {
           "id": "irritability",
-          "label": "Irritability",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Experiencing irritability recently"
+          "label": "Irritability"
         },
         {
           "id": "trouble_concentrating",
-          "label": "Trouble concentrating",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Trouble concentrating recently"
+          "label": "Trouble concentrating"
         },
         {
           "id": "trouble_sleeping",
-          "label": "Trouble sleeping",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Trouble sleeping recently"
+          "label": "Trouble sleeping"
         },
         {
           "id": "none",
           "label": "None of the above",
           "exclusive": true
         }
-      ],
-      "exclusiveOptionIds": [
-        "none"
       ],
       "i18n": {
         "es": {
@@ -976,6 +272,27 @@
       "text": "In the past 30 days, how have you addressed these experiences? (Select all that apply)",
       "type": "multiple",
       "required": false,
+      "branch": "Everyone",
+      "showIf": {
+        "or": [
+          {
+            "not": {
+              "questionId": "t2",
+              "anyOf": [
+                "none"
+              ]
+            }
+          },
+          {
+            "not": {
+              "questionId": "t3",
+              "anyOf": [
+                "none"
+              ]
+            }
+          }
+        ]
+      },
       "options": [
         {
           "id": "contacted_dr",
@@ -998,18 +315,6 @@
           "label": "Used my own coping methods (e.g., exercise, reading)"
         }
       ],
-      "showIf": {
-        "or": [
-          {
-            "questionId": "t2",
-            "notEquals": "none"
-          },
-          {
-            "questionId": "t3",
-            "notEquals": "none"
-          }
-        ]
-      },
       "i18n": {
         "es": {
           "text": "En los últimos 30 días, ¿cómo ha manejado estas experiencias? (Seleccione todas las que apliquen)",
@@ -1039,79 +344,48 @@
       "text": "In the past 30 days, which physical symptoms have you experienced? (Select all that apply)",
       "type": "multiple",
       "required": false,
+      "branch": "Everyone",
+      "exclusiveOptionIds": [
+        "none"
+      ],
       "options": [
         {
           "id": "increased_hr",
-          "label": "Increased heart rate",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Physical stress symptoms"
+          "label": "Increased heart rate"
         },
         {
           "id": "rapid_breathing",
-          "label": "Rapid breathing",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Physical stress symptoms"
+          "label": "Rapid breathing"
         },
         {
           "id": "muscle_tension",
-          "label": "Muscle tension",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Physical stress symptoms"
+          "label": "Muscle tension"
         },
         {
           "id": "sweating",
-          "label": "Sweating",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Physical stress symptoms"
+          "label": "Sweating"
         },
         {
           "id": "dry_mouth",
-          "label": "Dry mouth",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Physical stress symptoms"
+          "label": "Dry mouth"
         },
         {
           "id": "headache",
-          "label": "Headache",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Physical stress symptoms"
+          "label": "Headache"
         },
         {
           "id": "stomachache",
-          "label": "Stomachache",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Physical stress symptoms"
+          "label": "Stomachache"
         },
         {
           "id": "dizziness",
-          "label": "Dizziness",
-          "indicates": [
-            "depression"
-          ],
-          "groupReason": "Physical stress symptoms"
+          "label": "Dizziness"
         },
         {
           "id": "none",
           "label": "None of the above",
           "exclusive": true
         }
-      ],
-      "exclusiveOptionIds": [
-        "none"
       ],
       "i18n": {
         "es": {
@@ -1150,6 +424,15 @@
       "text": "In the past 30 days, how have you addressed these physical symptoms? (Select all that apply)",
       "type": "multiple",
       "required": false,
+      "branch": "Everyone",
+      "showIf": {
+        "not": {
+          "questionId": "t5",
+          "anyOf": [
+            "none"
+          ]
+        }
+      },
       "options": [
         {
           "id": "contacted_dr",
@@ -1172,10 +455,6 @@
           "label": "Used my own coping methods (e.g., exercise, reading)"
         }
       ],
-      "showIf": {
-        "questionId": "t5",
-        "notEquals": "none"
-      },
       "i18n": {
         "es": {
           "text": "En los últimos 30 días, ¿cómo ha manejado estos síntomas físicos? (Seleccione todas las que apliquen)",
@@ -1205,6 +484,7 @@
       "text": "What do you do for yourself? (Select all that apply)",
       "type": "multiple",
       "required": false,
+      "branch": "Everyone",
       "options": [
         {
           "id": "walk",
@@ -1216,19 +496,11 @@
         },
         {
           "id": "drink",
-          "label": "Have a drink",
-          "indicates": [
-            "alcohol"
-          ],
-          "reason": "Drinking as a personal activity"
+          "label": "Have a drink"
         },
         {
           "id": "substances",
-          "label": "Use other substances",
-          "indicates": [
-            "substances"
-          ],
-          "reason": "Using substances as a personal activity"
+          "label": "Use other substances"
         },
         {
           "id": "meditate",
@@ -1271,26 +543,706 @@
       }
     },
     {
+      "questionNumber": 1,
+      "id": "k10_1",
+      "text": "In the past 30 days, how often did you feel tired out for no good reason?",
+      "type": "single",
+      "required": true,
+      "branch": "Mental Health",
+      "showIf": {
+        "questionId": "branch_Q",
+        "anyOf": [
+          "1"
+        ]
+      },
+      "options": [
+        {
+          "id": "1",
+          "label": "Never",
+          "screen": "K-10",
+          "points": 0
+        },
+        {
+          "id": "2",
+          "label": "Rarely",
+          "screen": "K-10",
+          "points": 1
+        },
+        {
+          "id": "3",
+          "label": "Sometimes",
+          "screen": "K-10",
+          "points": 2
+        },
+        {
+          "id": "4",
+          "label": "Usually",
+          "screen": "K-10",
+          "points": 3
+        },
+        {
+          "id": "5",
+          "label": "Always",
+          "screen": "K-10",
+          "points": 4
+        }
+      ],
+      "i18n": {
+        "es": {
+          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió cansado sin ninguna buena razón?",
+          "options": {
+            "1": "Nunca",
+            "2": "Pocas veces",
+            "3": "A veces",
+            "4": "Casi siempre",
+            "5": "Siempre"
+          }
+        },
+        "pt": {
+          "text": "Nos últimos 30 dias, com que frequência você se sentiu cansado sem um bom motivo?",
+          "options": {
+            "1": "Nunca",
+            "2": "Poucas vezes",
+            "3": "Às vezes",
+            "4": "Quase sempre",
+            "5": "Sempre"
+          }
+        }
+      }
+    },
+    {
+      "questionNumber": 2,
+      "id": "k10_2",
+      "text": "In the past 30 days, how often did you feel nervous?",
+      "type": "single",
+      "required": true,
+      "branch": "Mental Health",
+      "showIf": {
+        "questionId": "branch_Q",
+        "anyOf": [
+          "1"
+        ]
+      },
+      "options": [
+        {
+          "id": "1",
+          "label": "Never",
+          "screen": "K-10",
+          "points": 0
+        },
+        {
+          "id": "2",
+          "label": "Rarely",
+          "screen": "K-10",
+          "points": 1
+        },
+        {
+          "id": "3",
+          "label": "Sometimes",
+          "screen": "K-10",
+          "points": 2
+        },
+        {
+          "id": "4",
+          "label": "Usually",
+          "screen": "K-10",
+          "points": 3
+        },
+        {
+          "id": "5",
+          "label": "Always",
+          "screen": "K-10",
+          "points": 4
+        }
+      ],
+      "i18n": {
+        "es": {
+          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió nervioso?",
+          "options": {
+            "1": "Nunca",
+            "2": "Pocas veces",
+            "3": "A veces",
+            "4": "Casi siempre",
+            "5": "Siempre"
+          }
+        },
+        "pt": {
+          "text": "Nos últimos 30 dias, com que frequência você se sentiu nervoso?",
+          "options": {
+            "1": "Nunca",
+            "2": "Poucas vezes",
+            "3": "Às vezes",
+            "4": "Quase sempre",
+            "5": "Sempre"
+          }
+        }
+      }
+    },
+    {
+      "questionNumber": 3,
+      "id": "k10_3",
+      "text": "In the past 30 days, how often did you feel so nervous that nothing could calm you down?",
+      "type": "single",
+      "required": true,
+      "branch": "Mental Health",
+      "showIf": {
+        "questionId": "branch_Q",
+        "anyOf": [
+          "1"
+        ]
+      },
+      "options": [
+        {
+          "id": "1",
+          "label": "Never",
+          "screen": "K-10",
+          "points": 0
+        },
+        {
+          "id": "2",
+          "label": "Rarely",
+          "screen": "K-10",
+          "points": 1
+        },
+        {
+          "id": "3",
+          "label": "Sometimes",
+          "screen": "K-10",
+          "points": 2
+        },
+        {
+          "id": "4",
+          "label": "Usually",
+          "screen": "K-10",
+          "points": 3
+        },
+        {
+          "id": "5",
+          "label": "Always",
+          "screen": "K-10",
+          "points": 4
+        }
+      ],
+      "i18n": {
+        "es": {
+          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió tan nervioso que nada podía calmarlo?",
+          "options": {
+            "1": "Nunca",
+            "2": "Pocas veces",
+            "3": "A veces",
+            "4": "Casi siempre",
+            "5": "Siempre"
+          }
+        },
+        "pt": {
+          "text": "Nos últimos 30 dias, com que frequência você se sentiu tão nervoso que nada conseguia acalmá-lo?",
+          "options": {
+            "1": "Nunca",
+            "2": "Poucas vezes",
+            "3": "Às vezes",
+            "4": "Quase sempre",
+            "5": "Sempre"
+          }
+        }
+      }
+    },
+    {
+      "questionNumber": 4,
+      "id": "k10_4",
+      "text": "In the past 30 days, how often did you feel hopeless?",
+      "type": "single",
+      "required": true,
+      "branch": "Mental Health",
+      "showIf": {
+        "questionId": "branch_Q",
+        "anyOf": [
+          "1"
+        ]
+      },
+      "options": [
+        {
+          "id": "1",
+          "label": "Never",
+          "screen": "K-10",
+          "points": 0
+        },
+        {
+          "id": "2",
+          "label": "Rarely",
+          "screen": "K-10",
+          "points": 1
+        },
+        {
+          "id": "3",
+          "label": "Sometimes",
+          "screen": "K-10",
+          "points": 2
+        },
+        {
+          "id": "4",
+          "label": "Usually",
+          "screen": "K-10",
+          "points": 3
+        },
+        {
+          "id": "5",
+          "label": "Always",
+          "screen": "K-10",
+          "points": 4
+        }
+      ],
+      "i18n": {
+        "es": {
+          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió sin esperanza?",
+          "options": {
+            "1": "Nunca",
+            "2": "Pocas veces",
+            "3": "A veces",
+            "4": "Casi siempre",
+            "5": "Siempre"
+          }
+        },
+        "pt": {
+          "text": "Nos últimos 30 dias, com que frequência você se sentiu sem esperança?",
+          "options": {
+            "1": "Nunca",
+            "2": "Poucas vezes",
+            "3": "Às vezes",
+            "4": "Quase sempre",
+            "5": "Sempre"
+          }
+        }
+      }
+    },
+    {
+      "questionNumber": 5,
+      "id": "k10_5",
+      "text": "In the past 30 days, how often did you feel restless or fidgety?",
+      "type": "single",
+      "required": true,
+      "branch": "Mental Health",
+      "showIf": {
+        "questionId": "branch_Q",
+        "anyOf": [
+          "1"
+        ]
+      },
+      "options": [
+        {
+          "id": "1",
+          "label": "Never",
+          "screen": "K-10",
+          "points": 0
+        },
+        {
+          "id": "2",
+          "label": "Rarely",
+          "screen": "K-10",
+          "points": 1
+        },
+        {
+          "id": "3",
+          "label": "Sometimes",
+          "screen": "K-10",
+          "points": 2
+        },
+        {
+          "id": "4",
+          "label": "Usually",
+          "screen": "K-10",
+          "points": 3
+        },
+        {
+          "id": "5",
+          "label": "Always",
+          "screen": "K-10",
+          "points": 4
+        }
+      ],
+      "i18n": {
+        "es": {
+          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió inquieto o impaciente?",
+          "options": {
+            "1": "Nunca",
+            "2": "Pocas veces",
+            "3": "A veces",
+            "4": "Casi siempre",
+            "5": "Siempre"
+          }
+        },
+        "pt": {
+          "text": "Nos últimos 30 dias, com que frequência você se sentiu inquieto ou agitado?",
+          "options": {
+            "1": "Nunca",
+            "2": "Poucas vezes",
+            "3": "Às vezes",
+            "4": "Quase sempre",
+            "5": "Sempre"
+          }
+        }
+      }
+    },
+    {
+      "questionNumber": 6,
+      "id": "k10_6",
+      "text": "In the past 30 days, how often did you feel so restless you could not sit still?",
+      "type": "single",
+      "required": true,
+      "branch": "Mental Health",
+      "showIf": {
+        "questionId": "branch_Q",
+        "anyOf": [
+          "1"
+        ]
+      },
+      "options": [
+        {
+          "id": "1",
+          "label": "Never",
+          "screen": "K-10",
+          "points": 0
+        },
+        {
+          "id": "2",
+          "label": "Rarely",
+          "screen": "K-10",
+          "points": 1
+        },
+        {
+          "id": "3",
+          "label": "Sometimes",
+          "screen": "K-10",
+          "points": 2
+        },
+        {
+          "id": "4",
+          "label": "Usually",
+          "screen": "K-10",
+          "points": 3
+        },
+        {
+          "id": "5",
+          "label": "Always",
+          "screen": "K-10",
+          "points": 4
+        }
+      ],
+      "i18n": {
+        "es": {
+          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió tan inquieto que no podía quedarse quieto?",
+          "options": {
+            "1": "Nunca",
+            "2": "Pocas veces",
+            "3": "A veces",
+            "4": "Casi siempre",
+            "5": "Siempre"
+          }
+        },
+        "pt": {
+          "text": "Nos últimos 30 dias, com que frequência você se sentiu tão inquieto que não conseguia ficar parado?",
+          "options": {
+            "1": "Nunca",
+            "2": "Poucas vezes",
+            "3": "Às vezes",
+            "4": "Quase sempre",
+            "5": "Sempre"
+          }
+        }
+      }
+    },
+    {
+      "questionNumber": 7,
+      "id": "k10_7",
+      "text": "In the past 30 days, how often did you feel depressed?",
+      "type": "single",
+      "required": true,
+      "branch": "Mental Health",
+      "showIf": {
+        "questionId": "branch_Q",
+        "anyOf": [
+          "1"
+        ]
+      },
+      "options": [
+        {
+          "id": "1",
+          "label": "Never",
+          "screen": "K-10",
+          "points": 0
+        },
+        {
+          "id": "2",
+          "label": "Rarely",
+          "screen": "K-10",
+          "points": 1
+        },
+        {
+          "id": "3",
+          "label": "Sometimes",
+          "screen": "K-10",
+          "points": 2
+        },
+        {
+          "id": "4",
+          "label": "Usually",
+          "screen": "K-10",
+          "points": 3
+        },
+        {
+          "id": "5",
+          "label": "Always",
+          "screen": "K-10",
+          "points": 4
+        }
+      ],
+      "i18n": {
+        "es": {
+          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió deprimido?",
+          "options": {
+            "1": "Nunca",
+            "2": "Pocas veces",
+            "3": "A veces",
+            "4": "Casi siempre",
+            "5": "Siempre"
+          }
+        },
+        "pt": {
+          "text": "Nos últimos 30 dias, com que frequência você se sentiu deprimido?",
+          "options": {
+            "1": "Nunca",
+            "2": "Poucas vezes",
+            "3": "Às vezes",
+            "4": "Quase sempre",
+            "5": "Sempre"
+          }
+        }
+      }
+    },
+    {
+      "questionNumber": 8,
+      "id": "k10_8",
+      "text": "In the past 30 days, how often did you feel that everything was an effort?",
+      "type": "single",
+      "required": true,
+      "branch": "Mental Health",
+      "showIf": {
+        "questionId": "branch_Q",
+        "anyOf": [
+          "1"
+        ]
+      },
+      "options": [
+        {
+          "id": "1",
+          "label": "Never",
+          "screen": "K-10",
+          "points": 0
+        },
+        {
+          "id": "2",
+          "label": "Rarely",
+          "screen": "K-10",
+          "points": 1
+        },
+        {
+          "id": "3",
+          "label": "Sometimes",
+          "screen": "K-10",
+          "points": 2
+        },
+        {
+          "id": "4",
+          "label": "Usually",
+          "screen": "K-10",
+          "points": 3
+        },
+        {
+          "id": "5",
+          "label": "Always",
+          "screen": "K-10",
+          "points": 4
+        }
+      ],
+      "i18n": {
+        "es": {
+          "text": "En los últimos 30 días, ¿con qué frecuencia sintió que todo le costaba mucho esfuerzo?",
+          "options": {
+            "1": "Nunca",
+            "2": "Pocas veces",
+            "3": "A veces",
+            "4": "Casi siempre",
+            "5": "Siempre"
+          }
+        },
+        "pt": {
+          "text": "Nos últimos 30 dias, com que frequência você sentiu que tudo exigia muito esforço?",
+          "options": {
+            "1": "Nunca",
+            "2": "Poucas vezes",
+            "3": "Às vezes",
+            "4": "Quase sempre",
+            "5": "Sempre"
+          }
+        }
+      }
+    },
+    {
+      "questionNumber": 9,
+      "id": "k10_9",
+      "text": "In the past 30 days, how often did you feel so sad that nothing could cheer you up?",
+      "type": "single",
+      "required": true,
+      "branch": "Mental Health",
+      "showIf": {
+        "questionId": "branch_Q",
+        "anyOf": [
+          "1"
+        ]
+      },
+      "options": [
+        {
+          "id": "1",
+          "label": "Never",
+          "screen": "K-10",
+          "points": 0
+        },
+        {
+          "id": "2",
+          "label": "Rarely",
+          "screen": "K-10",
+          "points": 1
+        },
+        {
+          "id": "3",
+          "label": "Sometimes",
+          "screen": "K-10",
+          "points": 2
+        },
+        {
+          "id": "4",
+          "label": "Usually",
+          "screen": "K-10",
+          "points": 3
+        },
+        {
+          "id": "5",
+          "label": "Always",
+          "screen": "K-10",
+          "points": 4
+        }
+      ],
+      "i18n": {
+        "es": {
+          "text": "En los últimos 30 días, ¿con qué frecuencia se sintió tan triste que nada podía animarlo?",
+          "options": {
+            "1": "Nunca",
+            "2": "Pocas veces",
+            "3": "A veces",
+            "4": "Casi siempre",
+            "5": "Siempre"
+          }
+        },
+        "pt": {
+          "text": "Nos últimos 30 dias, com que frequência você se sentiu tão triste que nada conseguia animá-lo?",
+          "options": {
+            "1": "Nunca",
+            "2": "Poucas vezes",
+            "3": "Às vezes",
+            "4": "Quase sempre",
+            "5": "Sempre"
+          }
+        }
+      }
+    },
+    {
+      "questionNumber": 10,
+      "id": "k10_10",
+      "text": "In the past 30 days, how often did you feel worthless?",
+      "type": "single",
+      "required": true,
+      "branch": "Mental Health",
+      "showIf": {
+        "questionId": "branch_Q",
+        "anyOf": [
+          "1"
+        ]
+      },
+      "options": [
+        {
+          "id": "1",
+          "label": "Never",
+          "screen": "K-10",
+          "points": 0
+        },
+        {
+          "id": "2",
+          "label": "Rarely",
+          "screen": "K-10",
+          "points": 1
+        },
+        {
+          "id": "3",
+          "label": "Sometimes",
+          "screen": "K-10",
+          "points": 2
+        },
+        {
+          "id": "4",
+          "label": "Usually",
+          "screen": "K-10",
+          "points": 3
+        },
+        {
+          "id": "5",
+          "label": "Always",
+          "screen": "K-10",
+          "points": 4
+        }
+      ],
+      "i18n": {
+        "es": {
+          "text": "En los últimos 30 días, ¿con qué frecuencia sintió que no valía nada?",
+          "options": {
+            "1": "Nunca",
+            "2": "Pocas veces",
+            "3": "A veces",
+            "4": "Casi siempre",
+            "5": "Siempre"
+          }
+        },
+        "pt": {
+          "text": "Nos últimos 30 dias, com que frequência você sentiu que não valia nada?",
+          "options": {
+            "1": "Nunca",
+            "2": "Poucas vezes",
+            "3": "Às vezes",
+            "4": "Quase sempre",
+            "5": "Sempre"
+          }
+        }
+      }
+    },
+    {
       "questionNumber": 18,
       "id": "t7",
       "text": "In the past 30 days, have you consumed alcohol?",
       "type": "single",
       "required": true,
+      "branch": "Substance Use",
+      "showIf": {
+        "questionId": "branch_Q",
+        "anyOf": [
+          "2"
+        ]
+      },
       "options": [
         {
           "id": "yes",
-          "label": "Yes",
-          "indicates": [
-            "alcohol"
-          ],
-          "reason": "Recent alcohol consumption"
+          "label": "Yes"
         },
         {
           "id": "no",
-          "label": "No",
-          "indicatesRemove": [
-            "alcohol"
-          ]
+          "label": "No"
         }
       ],
       "i18n": {
@@ -1313,53 +1265,54 @@
     {
       "questionNumber": 19,
       "id": "t8",
-      "showIf": {
-        "questionId": "t7",
-        "equals": "yes"
-      },
       "text": "In the past 30 days, how often did you drink alcohol?",
       "type": "single",
       "required": true,
+      "branch": "Substance Use",
+      "showIf": {
+        "and": [
+          {
+            "questionId": "branch_Q",
+            "anyOf": [
+              "2"
+            ]
+          },
+          {
+            "questionId": "t7",
+            "equals": "yes"
+          }
+        ]
+      },
       "options": [
         {
           "id": "daily",
           "label": "Daily",
-          "indicates": [
-            "alcohol"
-          ],
-          "groupReason": "Alcohol consumption frequency"
+          "screen": "AUDIT-C",
+          "points": 4
         },
         {
           "id": "weekly",
           "label": "Weekly",
-          "indicates": [
-            "alcohol"
-          ],
-          "groupReason": "Alcohol consumption frequency"
+          "screen": "AUDIT-C",
+          "points": 3
         },
         {
           "id": "monthly",
           "label": "Monthly",
-          "indicates": [
-            "alcohol"
-          ],
-          "groupReason": "Alcohol consumption frequency"
+          "screen": "AUDIT-C",
+          "points": 1
         },
         {
           "id": "socially",
           "label": "Socially (Less than three times a month)",
-          "indicates": [
-            "alcohol"
-          ],
-          "groupReason": "Alcohol consumption frequency"
+          "screen": "AUDIT-C",
+          "points": 1
         },
         {
           "id": "rarely",
           "label": "Rarely",
-          "indicates": [
-            "alcohol"
-          ],
-          "groupReason": "Alcohol consumption frequency"
+          "screen": "AUDIT-C",
+          "points": 0
         }
       ],
       "i18n": {
@@ -1388,25 +1341,36 @@
     {
       "questionNumber": 20,
       "id": "t9",
-      "showIf": {
-        "questionId": "t7",
-        "equals": "yes"
-      },
       "text": "In the past 30 days, was alcohol one of your coping methods?",
       "type": "single",
       "required": true,
+      "branch": "Substance Use",
+      "showIf": {
+        "and": [
+          {
+            "questionId": "branch_Q",
+            "anyOf": [
+              "2"
+            ]
+          },
+          {
+            "questionId": "t7",
+            "equals": "yes"
+          }
+        ]
+      },
       "options": [
         {
           "id": "yes",
           "label": "Yes",
-          "indicates": [
-            "alcohol"
-          ],
-          "reason": "Using alcohol as a coping method"
+          "screen": "AUDIT-C",
+          "points": 2
         },
         {
           "id": "no",
-          "label": "No"
+          "label": "No",
+          "screen": "AUDIT-C",
+          "points": 0
         }
       ],
       "i18n": {
@@ -1429,84 +1393,83 @@
     {
       "questionNumber": 21,
       "id": "notes2",
-      "showIf": {
-        "questionId": "t7",
-        "equals": "yes"
-      },
       "text": "In the past 30 days, on how many days did you drink more than one alcoholic beverage?",
       "type": "single",
       "required": true,
+      "branch": "Substance Use",
+      "showIf": {
+        "and": [
+          {
+            "questionId": "branch_Q",
+            "anyOf": [
+              "2"
+            ]
+          },
+          {
+            "questionId": "t7",
+            "equals": "yes"
+          }
+        ]
+      },
       "options": [
         {
           "id": "1-2",
           "label": "1–2 days",
-          "indicates": [
-            "alcohol"
-          ],
-          "groupReason": "Multi-day alcohol consumption"
+          "screen": "AUDIT-C",
+          "points": 1
         },
         {
           "id": "3-5",
           "label": "3–5 days",
-          "indicates": [
-            "alcohol"
-          ],
-          "groupReason": "Multi-day alcohol consumption"
+          "screen": "AUDIT-C",
+          "points": 2
         },
         {
           "id": "6-9",
           "label": "6–9 days",
-          "indicates": [
-            "alcohol"
-          ],
-          "groupReason": "Multi-day alcohol consumption"
+          "screen": "AUDIT-C",
+          "points": 3
         },
         {
           "id": "10-19",
           "label": "10–19 days",
-          "indicates": [
-            "alcohol"
-          ],
-          "groupReason": "Multi-day alcohol consumption"
+          "screen": "AUDIT-C",
+          "points": 4
         },
         {
           "id": "20-29",
           "label": "20–29 days",
-          "indicates": [
-            "alcohol"
-          ],
-          "groupReason": "Multi-day alcohol consumption"
+          "screen": "AUDIT-C",
+          "points": 4
         },
         {
           "id": "30",
           "label": "All 30 days",
-          "indicates": [
-            "alcohol"
-          ],
-          "groupReason": "Multi-day alcohol consumption"
+          "screen": "AUDIT-C",
+          "points": 4
         }
       ],
       "i18n": {
         "es": {
           "text": "En los últimos 30 días, ¿en cuántos días bebió más de una bebida alcohólica?",
           "options": {
+            "30": "Los 30 días",
             "1-2": "1–2 días",
             "3-5": "3–5 días",
             "6-9": "6–9 días",
             "10-19": "10–19 días",
-            "20-29": "20–29 días",
-            "30": "Los 30 días"
+            "20-29": "20–29 días"
           }
         },
         "pt": {
           "text": "Nos últimos 30 dias, em quantos dias você bebeu mais de uma bebida alcoólica?",
           "options": {
+            "30": "Todos os 30 dias",
             "1-2": "1–2 dias",
             "3-5": "3–5 dias",
             "6-9": "6–9 dias",
             "10-19": "10–19 dias",
-            "20-29": "20–29 dias",
-            "30": "Todos os 30 dias"
+            "20-29": "20–29 dias"
           }
         }
       }
@@ -1514,111 +1477,72 @@
     {
       "questionNumber": 22,
       "id": "alcohol_reasons",
-      "showIf": {
-        "questionId": "t7",
-        "equals": "yes"
-      },
       "text": "What are some reasons you drink alcohol? (Select all that apply)",
       "type": "multiple",
       "required": false,
+      "branch": "Substance Use",
+      "showIf": {
+        "and": [
+          {
+            "questionId": "branch_Q",
+            "anyOf": [
+              "2"
+            ]
+          },
+          {
+            "questionId": "t7",
+            "equals": "yes"
+          }
+        ]
+      },
       "options": [
         {
           "id": "forget_worries",
-          "label": "To forget your worries",
-          "indicates": [
-            "alcohol"
-          ],
-          "reason": "Drinking to forget worries"
+          "label": "To forget your worries"
         },
         {
           "id": "enjoy_party",
-          "label": "Because it helps you enjoy a party",
-          "indicates": [
-            "alcohol"
-          ],
-          "reason": "Drinking to enjoy social events"
+          "label": "Because it helps you enjoy a party"
         },
         {
           "id": "cope_mood",
-          "label": "Because it helps you when you feel depressed or nervous",
-          "indicates": [
-            "alcohol",
-            "depression"
-          ],
-          "reason": "Drinking to cope with mood"
+          "label": "Because it helps you when you feel depressed or nervous"
         },
         {
           "id": "sociable",
-          "label": "To be sociable",
-          "indicates": [
-            "alcohol"
-          ],
-          "reason": "Drinking to be sociable"
+          "label": "To be sociable"
         },
         {
           "id": "taste",
-          "label": "I like the taste",
-          "indicates": [
-            "alcohol"
-          ],
-          "reason": "Drinking because of taste preference"
+          "label": "I like the taste"
         },
         {
           "id": "get_drunk",
-          "label": "I enjoy the feeling of being drunk",
-          "indicates": [
-            "alcohol"
-          ],
-          "reason": "Drinking to get drunk",
-          "urgency": "moderate"
+          "label": "I enjoy the feeling of being drunk"
         },
         {
           "id": "like_the_feeling",
-          "label": "Because you like the feeling",
-          "indicates": [
-            "alcohol"
-          ],
-          "reason": "Drinking because of the feeling"
+          "label": "Because you like the feeling"
         },
         {
           "id": "social_avoidance",
-          "label": "So that others won't kid you about not drinking",
-          "indicates": [
-            "alcohol"
-          ],
-          "reason": "Drinking to avoid social ridicule"
+          "label": "So that others won't kid you about not drinking"
         },
         {
           "id": "confidence",
-          "label": "Because you feel more self-confident and sure of yourself",
-          "indicates": [
-            "alcohol"
-          ],
-          "reason": "Drinking for confidence"
+          "label": "Because you feel more self-confident and sure of yourself"
         },
         {
           "id": "relax",
-          "label": "To relax or relieve stress",
-          "indicates": [
-            "alcohol"
-          ],
-          "reason": "Drinking to relax"
+          "label": "To relax or relieve stress"
         },
         {
           "id": "celebrate",
-          "label": "To celebrate",
-          "indicates": [
-            "alcohol"
-          ],
-          "reason": "Drinking to celebrate"
+          "label": "To celebrate"
         },
         {
           "id": "boredom",
-          "label": "Out of boredom",
-          "indicates": [
-            "alcohol"
-          ],
-          "reason": "Drinking due to boredom"
+          "label": "Out of boredom"
         }
       ],
       "i18n": {
@@ -1664,32 +1588,25 @@
       "text": "In the past 30 days, excluding alcohol, have you used any substances or medications?",
       "type": "single",
       "required": true,
+      "branch": "Substance Use",
+      "showIf": {
+        "questionId": "branch_Q",
+        "anyOf": [
+          "2"
+        ]
+      },
       "options": [
         {
           "id": "prescribed",
-          "label": "Prescribed",
-          "indicates": [
-            "substances"
-          ],
-          "reason": "Prescribed drug use"
+          "label": "Prescribed"
         },
         {
           "id": "non_prescribed",
-          "label": "Non-prescribed",
-          "indicates": [
-            "substances"
-          ],
-          "reason": "Non-prescribed drug use",
-          "urgency": "urgent"
+          "label": "Non-prescribed"
         },
         {
           "id": "both",
-          "label": "Both prescribed and non-prescribed",
-          "indicates": [
-            "substances"
-          ],
-          "reason": "Prescribed and non-prescribed drug use",
-          "urgency": "urgent"
+          "label": "Both prescribed and non-prescribed"
         },
         {
           "id": "none",
@@ -1723,57 +1640,46 @@
       "text": "In the past 30 days, how often did you use drugs?",
       "type": "single",
       "required": true,
+      "branch": "Substance Use",
+      "showIf": {
+        "and": [
+          {
+            "questionId": "branch_Q",
+            "anyOf": [
+              "2"
+            ]
+          },
+          {
+            "questionId": "t10",
+            "anyOf": [
+              "non_prescribed",
+              "both"
+            ]
+          }
+        ]
+      },
       "options": [
         {
           "id": "daily",
-          "label": "Daily",
-          "indicates": [
-            "substances"
-          ],
-          "reason": "Daily drug use",
-          "urgency": "urgent"
+          "label": "Daily"
         },
         {
           "id": "weekly",
-          "label": "Weekly",
-          "indicates": [
-            "substances"
-          ],
-          "reason": "Weekly drug use",
-          "urgency": "moderate"
+          "label": "Weekly"
         },
         {
           "id": "rarely",
-          "label": "Rarely",
-          "indicates": [
-            "substances"
-          ],
-          "reason": "Rare drug use"
+          "label": "Rarely"
         },
         {
           "id": "socially",
-          "label": "Socially (Less than three times a month)",
-          "indicates": [
-            "substances"
-          ],
-          "reason": "Social drug use"
+          "label": "Socially (Less than three times a month)"
         },
         {
           "id": "prescribed",
-          "label": "Only as prescribed",
-          "indicates": [
-            "substances"
-          ],
-          "reason": "Drug use as prescribed"
+          "label": "Only as prescribed"
         }
       ],
-      "showIf": {
-        "questionId": "t10",
-        "anyOf": [
-          "non_prescribed",
-          "both"
-        ]
-      },
       "i18n": {
         "es": {
           "text": "En los últimos 30 días, ¿con qué frecuencia usó drogas?",
@@ -1803,27 +1709,38 @@
       "text": "How many times in the past year have you used an illegal drug or used a prescription medication for nonmedical reasons?",
       "type": "single",
       "required": true,
+      "branch": "Substance Use",
+      "showIf": {
+        "and": [
+          {
+            "questionId": "branch_Q",
+            "anyOf": [
+              "2"
+            ]
+          },
+          {
+            "questionId": "t10",
+            "anyOf": [
+              "non_prescribed",
+              "both"
+            ]
+          }
+        ]
+      },
       "options": [
         {
           "id": "0",
-          "label": "0 times"
+          "label": "0 times",
+          "screen": "JAMA",
+          "points": 0
         },
         {
           "id": "1",
           "label": "1 or more times",
-          "indicates": [
-            "substances"
-          ],
-          "reason": "Past-year illegal or non-medical drug use"
+          "screen": "JAMA",
+          "points": 1
         }
       ],
-      "showIf": {
-        "questionId": "t10",
-        "anyOf": [
-          "non_prescribed",
-          "both"
-        ]
-      },
       "i18n": {
         "es": {
           "text": "¿Cuántas veces en el último año usó una droga ilegal o un medicamento recetado por razones no médicas?",
@@ -1847,31 +1764,34 @@
       "text": "How often do you take your medication?",
       "type": "single",
       "required": true,
+      "branch": "Substance Use",
+      "showIf": {
+        "and": [
+          {
+            "questionId": "branch_Q",
+            "anyOf": [
+              "2"
+            ]
+          },
+          {
+            "questionId": "t10",
+            "anyOf": [
+              "prescribed",
+              "both"
+            ]
+          }
+        ]
+      },
       "options": [
         {
           "id": "daily",
-          "label": "Daily",
-          "indicates": [
-            "substances"
-          ],
-          "reason": "Daily medication use"
+          "label": "Daily"
         },
         {
           "id": "as_prescribed",
-          "label": "As prescribed",
-          "indicates": [
-            "substances"
-          ],
-          "reason": "As-prescribed medication use"
+          "label": "As prescribed"
         }
       ],
-      "showIf": {
-        "questionId": "t10",
-        "anyOf": [
-          "prescribed",
-          "both"
-        ]
-      },
       "i18n": {
         "es": {
           "text": "¿Con qué frecuencia toma su medicamento?",
@@ -1895,48 +1815,43 @@
       "text": "If Daily, what do you use it for? (Select all that apply)",
       "type": "multiple",
       "required": false,
+      "branch": "Substance Use",
+      "showIf": {
+        "and": [
+          {
+            "questionId": "branch_Q",
+            "anyOf": [
+              "2"
+            ]
+          },
+          {
+            "questionId": "notes_q4",
+            "equals": "daily"
+          }
+        ]
+      },
       "options": [
         {
           "id": "pain",
-          "label": "Pain",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Taking medication for pain"
+          "label": "Pain"
         },
         {
           "id": "anxiety",
-          "label": "Anxiety",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Taking medication for anxiety"
+          "label": "Anxiety"
         },
         {
           "id": "depression",
-          "label": "Depression",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Taking medication for depression"
+          "label": "Depression"
         },
         {
           "id": "sleep",
-          "label": "Sleep",
-          "indicates": [
-            "depression"
-          ],
-          "reason": "Taking medication for sleep"
+          "label": "Sleep"
         },
         {
           "id": "other",
           "label": "Other"
         }
       ],
-      "showIf": {
-        "questionId": "notes_q4",
-        "equals": "daily"
-      },
       "i18n": {
         "es": {
           "text": "Si es todos los días, ¿para qué lo usa? (Seleccione todas las que apliquen)",
@@ -1966,6 +1881,13 @@
       "text": "In the past 12 months, have you gambled (e.g., lottery, sports betting, casino)?",
       "type": "single",
       "required": true,
+      "branch": "Gambling",
+      "showIf": {
+        "questionId": "branch_Q",
+        "anyOf": [
+          "3"
+        ]
+      },
       "options": [
         {
           "id": "yes",
@@ -1999,24 +1921,35 @@
       "text": "During the past 12 months, have you become restless, irritable, or anxious when trying to stop or cut down on gambling?",
       "type": "single",
       "required": true,
+      "branch": "Gambling",
+      "showIf": {
+        "and": [
+          {
+            "questionId": "branch_Q",
+            "anyOf": [
+              "3"
+            ]
+          },
+          {
+            "questionId": "g0",
+            "equals": "yes"
+          }
+        ]
+      },
       "options": [
         {
           "id": "yes",
           "label": "Yes",
-          "indicates": [
-            "gambling"
-          ],
-          "reason": "Restless or anxious when reducing gambling"
+          "screen": "BBGS",
+          "points": 1
         },
         {
           "id": "no",
-          "label": "No"
+          "label": "No",
+          "screen": "BBGS",
+          "points": 0
         }
       ],
-      "showIf": {
-        "questionId": "g0",
-        "equals": "yes"
-      },
       "i18n": {
         "es": {
           "text": "Durante los últimos 12 meses, ¿se ha sentido inquieto, irritable o ansioso al intentar dejar de apostar o apostar menos?",
@@ -2040,24 +1973,35 @@
       "text": "During the past 12 months, have you tried to keep your family or friends from knowing how much you gambled?",
       "type": "single",
       "required": true,
+      "branch": "Gambling",
+      "showIf": {
+        "and": [
+          {
+            "questionId": "branch_Q",
+            "anyOf": [
+              "3"
+            ]
+          },
+          {
+            "questionId": "g0",
+            "equals": "yes"
+          }
+        ]
+      },
       "options": [
         {
           "id": "yes",
           "label": "Yes",
-          "indicates": [
-            "gambling"
-          ],
-          "reason": "Hiding gambling from family or friends"
+          "screen": "BBGS",
+          "points": 1
         },
         {
           "id": "no",
-          "label": "No"
+          "label": "No",
+          "screen": "BBGS",
+          "points": 0
         }
       ],
-      "showIf": {
-        "questionId": "g0",
-        "equals": "yes"
-      },
       "i18n": {
         "es": {
           "text": "Durante los últimos 12 meses, ¿ha intentado ocultar a su familia o amigos cuánto apostaba?",
@@ -2081,24 +2025,35 @@
       "text": "During the past 12 months, did you have financial trouble as a result of your gambling that you had to get help with living expenses from family, friends, or welfare?",
       "type": "single",
       "required": true,
+      "branch": "Gambling",
+      "showIf": {
+        "and": [
+          {
+            "questionId": "branch_Q",
+            "anyOf": [
+              "3"
+            ]
+          },
+          {
+            "questionId": "g0",
+            "equals": "yes"
+          }
+        ]
+      },
       "options": [
         {
           "id": "yes",
           "label": "Yes",
-          "indicates": [
-            "gambling"
-          ],
-          "reason": "Financial trouble from gambling"
+          "screen": "BBGS",
+          "points": 1
         },
         {
           "id": "no",
-          "label": "No"
+          "label": "No",
+          "screen": "BBGS",
+          "points": 0
         }
       ],
-      "showIf": {
-        "questionId": "g0",
-        "equals": "yes"
-      },
       "i18n": {
         "es": {
           "text": "Durante los últimos 12 meses, ¿tuvo problemas económicos por las apuestas y necesitó ayuda de familiares, amigos o asistencia social para sus gastos?",
@@ -2122,48 +2077,53 @@
       "text": "How would you describe your relationship with gambling right now?",
       "type": "single",
       "required": true,
+      "branch": "Gambling",
+      "showIf": {
+        "and": [
+          {
+            "questionId": "branch_Q",
+            "anyOf": [
+              "3"
+            ]
+          },
+          {
+            "questionId": "g0",
+            "equals": "yes"
+          }
+        ]
+      },
       "options": [
         {
           "id": "no_thoughts",
-          "label": "I never think about my gambling."
+          "label": "I never think about my gambling.",
+          "screen": "BBGS",
+          "points": 0
         },
         {
           "id": "think_less",
           "label": "Sometimes I think about gambling less.",
-          "indicates": [
-            "gambling"
-          ],
-          "reason": "Thinking about gambling less"
+          "screen": "BBGS",
+          "points": 1
         },
         {
           "id": "decided_less",
           "label": "I have decided to gamble less.",
-          "indicates": [
-            "gambling"
-          ],
-          "reason": "Decided to gamble less"
+          "screen": "BBGS",
+          "points": 1
         },
         {
           "id": "cutting_back",
           "label": "I am already trying to cut back on my gambling.",
-          "indicates": [
-            "gambling"
-          ],
-          "reason": "Actively cutting back on gambling"
+          "screen": "BBGS",
+          "points": 1
         },
         {
           "id": "changed",
           "label": "I changed my gambling. I now do not gamble, or gamble less than before.",
-          "indicates": [
-            "gambling"
-          ],
-          "reason": "Changed gambling behavior"
+          "screen": "BBGS",
+          "points": 1
         }
       ],
-      "showIf": {
-        "questionId": "g0",
-        "equals": "yes"
-      },
       "i18n": {
         "es": {
           "text": "¿Cómo describiría su relación con las apuestas en este momento?",
@@ -2193,21 +2153,25 @@
       "text": "Do you have access to a firearm?",
       "type": "single",
       "required": true,
+      "branch": "Everyone",
       "options": [
         {
           "id": "yes",
           "label": "Yes",
-          "indicates": [
-            "firearm_access"
-          ]
+          "screen": "Firearm",
+          "points": 1
         },
         {
           "id": "no",
-          "label": "No"
+          "label": "No",
+          "screen": "Firearm",
+          "points": 0
         },
         {
           "id": "prefer_not",
-          "label": "I prefer not to answer"
+          "label": "I prefer not to answer",
+          "screen": "Firearm",
+          "points": 0
         }
       ],
       "i18n": {

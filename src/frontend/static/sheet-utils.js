@@ -69,12 +69,13 @@ function findHeaderRow(rows, required, scanLimit = 12) {
   return -1;
 }
 
-function readSheetCache(key) {
+/* `maxAgeMs` Infinity accepts a copy of any age (a last resort when the tab cannot be fetched). */
+function readSheetCache(key, maxAgeMs = SHEET_CACHE_TTL) {
   try {
     const raw = localStorage.getItem(key);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    return (Date.now() - parsed.t < SHEET_CACHE_TTL) ? parsed.data : null;
+    return (Date.now() - parsed.t < maxAgeMs) ? parsed.data : null;
   } catch { return null; }
 }
 

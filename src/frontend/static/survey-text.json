@@ -1,0 +1,92 @@
+{
+  "results.noMatchLead": {
+    "where": "Results page, when no screen matched: the first lines",
+    "en": "Thank you for taking the survey. Based on your answers, no specific resources were matched.",
+    "es": "Gracias por responder la encuesta. Según sus respuestas, no se encontraron recursos específicos.",
+    "pt": "Obrigado por responder à pesquisa. Com base nas suas respostas, nenhum recurso específico foi encontrado."
+  },
+  "results.seeAll": {
+    "where": "Results page, when no screen matched: the button that opens the full list",
+    "en": "See all of our resources",
+    "es": "Ver todos nuestros recursos",
+    "pt": "Ver todos os nossos recursos"
+  },
+  "results.noMatchClose": {
+    "where": "Results page, when no screen matched: the last lines",
+    "en": "Protecting Under the Hard Hat's purpose is to get resources in people's hands to both help and educate. Please share our site with friends and coworkers.",
+    "es": "El propósito de Protecting Under the Hard Hat es poner recursos en las manos de las personas, tanto para ayudar como para educar. Por favor, comparta nuestro sitio con amigos y compañeros de trabajo.",
+    "pt": "O propósito do Protecting Under the Hard Hat é colocar recursos nas mãos das pessoas, tanto para ajudar quanto para educar. Por favor, compartilhe nosso site com amigos e colegas de trabalho."
+  },
+  "results.matchedTitle": {
+    "where": "Results page, when one or more screens matched: the heading above the resources",
+    "en": "Resources for you",
+    "es": "Recursos para usted",
+    "pt": "Recursos para você"
+  },
+  "results.allTitle": {
+    "where": "Results page, when the full list is opened: the heading above it",
+    "en": "All resources",
+    "es": "Todos los recursos",
+    "pt": "Todos os recursos"
+  },
+  "reason.K-10": {
+    "where": "Results page: the line above the mental-health resources ({score} and {line} are filled in)",
+    "en": "Your mental-health score was {score} (line {line}), so we show these resources.",
+    "es": "Su puntaje de salud mental fue {score} (línea {line}), por eso mostramos estos recursos.",
+    "pt": "Sua pontuação de saúde mental foi {score} (linha {line}), por isso mostramos estes recursos."
+  },
+  "reason.AUDIT-C": {
+    "where": "Results page: the line above the alcohol resources",
+    "en": "Your alcohol score was {score} (line {line}), so we show these resources.",
+    "es": "Su puntaje de alcohol fue {score} (línea {line}), por eso mostramos estos recursos.",
+    "pt": "Sua pontuação de álcool foi {score} (linha {line}), por isso mostramos estes recursos."
+  },
+  "reason.JAMA": {
+    "where": "Results page: the line above the drug-use resources",
+    "en": "Your answers about drug use suggest these resources could help.",
+    "es": "Sus respuestas sobre el consumo de drogas sugieren que estos recursos podrían ayudar.",
+    "pt": "Suas respostas sobre o uso de drogas sugerem que estes recursos podem ajudar."
+  },
+  "reason.BBGS": {
+    "where": "Results page: the line above the gambling resources",
+    "en": "Your answers about gambling suggest these resources could help.",
+    "es": "Sus respuestas sobre el juego de azar sugieren que estos recursos podrían ayudar.",
+    "pt": "Suas respostas sobre jogos de azar sugerem que estes recursos podem ajudar."
+  },
+  "reason.Firearm": {
+    "where": "Results page: the line above the gun-safety resources",
+    "en": "Because you have access to a firearm, we also show resources for storing it safely.",
+    "es": "Como tiene acceso a un arma de fuego, también mostramos recursos para guardarla de forma segura.",
+    "pt": "Como você tem acesso a uma arma de fogo, também mostramos recursos para guardá-la com segurança."
+  },
+  "topic.depression": {
+    "where": "Results page: the heading of the mental-health resources",
+    "en": "Mental health",
+    "es": "Salud mental",
+    "pt": "Saúde mental"
+  },
+  "topic.alcohol": {
+    "where": "Results page: the heading of the alcohol resources",
+    "en": "Alcohol",
+    "es": "Alcohol",
+    "pt": "Álcool"
+  },
+  "topic.substances": {
+    "where": "Results page: the heading of the drug-use resources",
+    "en": "Drugs",
+    "es": "Drogas",
+    "pt": "Drogas"
+  },
+  "topic.gambling": {
+    "where": "Results page: the heading of the gambling resources",
+    "en": "Gambling",
+    "es": "Juego de azar",
+    "pt": "Jogos de azar"
+  },
+  "topic.firearm_access": {
+    "where": "Results page: the heading of the gun-safety resources",
+    "en": "Firearm safety",
+    "es": "Seguridad con armas de fuego",
+    "pt": "Segurança com armas de fogo"
+  }
+}

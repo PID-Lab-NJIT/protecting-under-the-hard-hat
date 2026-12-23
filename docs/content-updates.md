@@ -15,13 +15,16 @@ so an edit shows on the visitor's next page load. No developer, no deploy.
 | Order Materials | The material cards, their sizes and photos | **Not connected yet** (a later update). Edits have no effect for now |
 | Links | Footer icons (Instagram, LinkedIn), the order form, the contact email, the View Resources button and the "Take the Survey" buttons | Connected |
 | Survey Resources | The national resource list shown in the survey, in English, Spanish and Portuguese | **Not connected yet** (a later update). Edits have no effect for now |
-| Survey Questions | The survey's questions: their order, their text in three languages, and the skip rules | **Not connected yet** (a later update). Edits have no effect for now |
-| Survey Choices | Every answer of the survey: its text in three languages, and what each answer points to in the results | **Not connected yet** (a later update). Edits have no effect for now |
+| Survey Questions | The survey's questions: their order, their text in three languages, who gets each question, and the skip rules | Connected on the demo site. The live site gets it when the demo branch is promoted |
+| Survey Choices | Every answer of the survey: its text in three languages, and the points it adds to a screen | Connected on the demo site. The live site gets it when the demo branch is promoted |
+| Survey Scoring | One row per screen: the score at which it matches, and the resources it shows | Connected on the demo site. The live site gets it when the demo branch is promoted |
+| Survey Text | The wording of the results page, in three languages | Connected on the demo site. The live site gets it when the demo branch is promoted |
 
 The links of the connected tabs are in `src/frontend/static/config.js` on the
 `dev` branch, so the **demo site already reads this spreadsheet**. The live
 site reads it too once that branch is promoted; until then it keeps the team's
-old Supporters and Testimonies sheets for those two areas.
+old Supporters and Testimonies sheets for those two areas, and it runs the
+survey as it ran before the four survey tabs were connected.
 
 The "Start Here" tab in the spreadsheet repeats these rules, has a column for
 pasting each tab's publish link, and has notes for every tab.
@@ -303,10 +306,11 @@ are final, so the tab can be filled in ahead of time. One row per resource.
 - `Note line` and other cells often hold values such as `24/7`. Keep them as
   plain text so Sheets does not turn them into a date.
 
-## Survey Questions and Survey Choices tabs (not connected yet)
+## Survey Questions and Survey Choices tabs
 
-Edits here have no effect until a later update connects these tabs. They start
-as an exact copy of the survey as it runs today, in three languages.
+These tabs hold the survey: the questions in three languages, in their order,
+with the answers that count toward a screen. The survey reads them every time
+someone opens it, together with the Survey Scoring and Survey Text tabs.
 
 **Survey Questions: one row per question.** The row order is the survey order.
 
@@ -315,8 +319,9 @@ as an exact copy of the survey as it runs today, in three languages.
 | `#`, `Question ID` | Fixed. Never change them: together they name the column of this question's answers in the responses file |
 | `Type ▾` | `Single choice` or `Multiple choice` |
 | `Must answer ▾` | `Yes` or `No` |
+| `Who gets it ▾` | `Everyone`, or the branch the question is for: `Mental Health`, `Substance Use`, `Gambling`. The first row is the branch question, and its three answers are the branches |
 | `Question (English) *`, `(Spanish)`, `(Portuguese)` | The question text. A blank translation shows the English text; a blank English question hides the question |
-| `Ask only if · question ▾`, `· answer ▾`, `· value` | The skip rule: ask this question only when that question's answer `is` or `is not` that `Answer ID`. Blank = always ask |
+| `Ask only if · question ▾`, `· answer ▾`, `· value` | A rule inside a branch: ask this question only when that question's answer `is` or `is not` that `Answer ID`. Blank = always ask |
 | `Or also if · question ▾`, `· answer ▾`, `· value` | A second way for the question to be asked (or). Leave blank when not needed |
 
 **Survey Choices: one row per answer.** The answers of a question show in the
@@ -328,22 +333,90 @@ order of their rows.
 | `Answer ID *` | Fixed. It is what gets stored when someone picks this answer. Never change it |
 | `Answer (English) *`, `(Spanish)`, `(Portuguese)` | The answer text. A blank translation shows the English text; a blank English answer hides the answer |
 | `None of these ▾` | `Yes` for answers like "None of the above": picking one clears the other answers of the question |
-| `Points to ▾`, `Also points to ▾` | The topic or topics the answer points to. They decide which resources are recommended |
-| `Removes topic ▾` | A topic this answer switches off |
-| `Urgency ▾` | Blank, `Moderate` or `Urgent`. The highest one picked sets the results heading |
-| `Why text`, `(Spanish)`, `(Portuguese)` | Shown under "Why are we showing you these resources?" when the answer is picked |
-| `Group why text`, `(Spanish)`, `(Portuguese)` | The same, for a group of answers that say the same thing |
+| `Screen ▾` | The screen this answer counts for (a row of the Survey Scoring tab). Blank = the answer adds nothing, so it never changes which resources are shown |
+| `Points` | The points the answer adds to its screen. Blank or `0` = nothing |
 
 Rules that keep the survey and its data safe:
 
 - **Reorder by moving rows.** Never renumber `#` afterwards: the numbers are
   names for the data, not positions, and changing them splits the answers of a
   question across two columns.
-- **A question with a skip rule must come after the question it depends on.**
+- **The branch question stays the first row**, and a question with a skip rule
+  comes after the question it depends on, in the same branch.
 - **Empty rows are ignored**, wherever they are. A new question shows only once
   it has its English text and at least one answer with text.
-- **Changing wording never touches the data**, because answers are stored as
-  IDs, never as text.
+- **Changing wording, points or screens never touches the data**, because
+  answers are stored as IDs, never as text.
+
+### How a survey edit shows up
+
+- **Wording** (a question, an answer, a text of the results page) shows on the
+  visitor's next visit, in the languages that were edited.
+- **Points and lines** change who matches which screen from the visitor's next
+  visit on.
+- **Who gets a question, and the skip rules**, change the path people walk. A
+  visitor who had started the survey and comes back after such a change starts
+  afresh, unless the change leaves their path as it was.
+- **A new question** needs a new `#` and `Question ID` that were never used
+  before, its rows in both tabs, and `Who gets it`. Its answers then arrive in
+  a new column of the responses file.
+- **Every submission carries the scores** as they stood at the time: one column
+  per screen (`score_K-10`, `score_AUDIT-C`, `score_JAMA`, `score_BBGS`,
+  `score_Firearm`; empty when the person was not asked that screen) and one
+  column, `matchedScreens`, naming the screens that matched.
+- **The four tabs are read as one set.** When one of them cannot be read, the
+  survey runs on the last complete set that visitor's browser received, and
+  when there is none, on the copy kept with the website. A visitor who was on
+  the site in the last ten minutes always has such a set.
+- **A mistake in a tab is refused as a whole**, and the browser's console names
+  the tab and the row: an ID used twice, a rule naming a question or an answer
+  that does not exist, `Who gets it` naming a branch the first question does not
+  offer, or a renamed column header.
+
+## Survey Scoring tab
+
+One row per screen. The survey adds up the `Points` of the answers a person
+picked. At the line or above, the screen matches and its resources show on
+the results page, with a line such as "Your mental-health score was 24 (line
+20), so we show these resources." People who match nothing see the thank-you
+text and a button that opens the full list.
+
+| Column | What goes in it |
+| --- | --- |
+| `Screen ▾ *` | The name used in the Survey Choices tab: `K-10`, `AUDIT-C`, `JAMA`, `BBGS`, `Firearm` |
+| `Full name` | The screen's full name |
+| `Given in branch ▾` | The branch whose people are asked the questions of this screen (`Everyone` for the firearm question) |
+| `Counted answers` | Which answers add up to the score, in words |
+| `Highest possible` | The highest score a person can get |
+| `Line (matched at or above) *` | At this score or above the screen matches and its resources show. Below it, they do not |
+| `National topic ▾` | Which national resources (the Survey Resources tab) belong to this screen |
+| `Column in the team's list` | The column of the team's Resources sheet (the list the survey gets with the ZIP code) that marks resources for this screen. Rows with `TRUE` there show when the screen matches |
+| `Note` | Where the line comes from, and what the team should know |
+
+To move a line, change one number in `Line (matched at or above)`. The
+starting lines are K-10 `20` (bands commonly cited: 20 to 24 mild, 25 to 29
+moderate, 30 and more severe), AUDIT-C `3`, JAMA `1`, BBGS `1` and Firearm
+`1`. The AUDIT-C points and line are starting values for the team to review,
+because the survey's alcohol questions are not the published AUDIT-C ones.
+
+## Survey Text tab
+
+One row per piece of wording on the results page, in three languages. The
+website fills in `{score}` and `{line}` with the numbers of the person who
+took the survey.
+
+| Column | What goes in it |
+| --- | --- |
+| `Text ID ▾ *` | The name the website knows this text by. Never change it: the page looks for the text by this name |
+| `Where it shows` | Where on the results page this text appears |
+| `English *` | The English text. Blank keeps the website's built-in wording |
+| `Spanish`, `Portuguese` | The translations. Blank shows the English text |
+
+The rows hold the thank-you text for people who matched nothing
+(`results.noMatchLead`, `results.noMatchClose`) and its button
+(`results.seeAll`), the headings (`results.matchedTitle`, `results.allTitle`
+and one `topic.…` per topic), and the reason line of each screen
+(`reason.…`).
 
 ## Survey's local resources sheet
 
@@ -367,7 +440,9 @@ name ("hunterdon health") shows all of them.
 - **Fallback guarantee:** if a tab can't be reached (unpublished, deleted,
   Google outage), visitors who were on the site in the last ten minutes keep
   their last good copy, and everyone else gets the backup copy kept with the
-  website. The page never breaks.
+  website. The page never breaks. For the survey the same holds, with one
+  difference: when the tabs can't be read, a visitor who has an older set of
+  the four keeps that set rather than the backup copy.
 - **A renamed column does not wipe the page.** If a tab no longer looks like
   the tab the website expects, the website keeps showing the last good copy.
 - **Reverting:** remove the tab's link from `config.js` and the website shows
@@ -404,3 +479,17 @@ name ("hunterdon health") shows all of them.
   (`Title`, `From`, `Description`), so a copy published earlier keeps working.
 - A link added to `config.js` needs a deploy of that branch. After that, the
   tab is read on every page load with no further deploys.
+- `src/frontend/static/survey-sheet.js` reads the four survey tabs (Survey
+  Questions `1142627538`, Survey Choices `1728246231`, Survey Scoring
+  `741082145`, Survey Text `600247053`) and builds the survey from them: the
+  questions with their rules, the scores, and the wording of the results page.
+  `script.js` only runs the survey and draws the page.
+- The survey's backup copy is `questions.json` (title, version, settings and
+  the questions), `survey-scoring.json` and `survey-text.json`, all in
+  `src/frontend/static`. Rebuild the three from the tabs after the tabs were
+  edited for a while: `node src/util/survey-builtin/build.mjs` (add `--check`
+  to only compare, or give a folder that holds the four CSV files). Commit the
+  result. The version in `questions.json` is kept; raise it by hand when a
+  change should tell the responses apart.
+- The survey waits up to six seconds for the four tabs; after that it runs on
+  the stored set or the backup copy, and says so in the browser's console.

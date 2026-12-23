@@ -1,0 +1,57 @@
+[
+  {
+    "id": "K-10",
+    "name": "Kessler Psychological Distress Scale (K-10)",
+    "branch": "Mental Health",
+    "counted": "The ten mental-health questions, each 0 to 4 points",
+    "max": 40,
+    "line": 20,
+    "topic": "depression",
+    "listColumn": "Mental Health",
+    "note": "Bands commonly cited: 20 to 24 mild, 25 to 29 moderate, 30 and more severe."
+  },
+  {
+    "id": "AUDIT-C",
+    "name": "Alcohol Use Disorders Identification Test, consumption part (adapted)",
+    "branch": "Substance Use",
+    "counted": "How often alcohol was drunk, drinking to cope, days with more than one drink",
+    "max": 10,
+    "line": 3,
+    "topic": "alcohol",
+    "listColumn": "Alcohol",
+    "note": "The questions are not the published AUDIT-C ones, so the points and the line are starting values for the team to review."
+  },
+  {
+    "id": "JAMA",
+    "name": "Single-question drug use screen (Smith et al., 2010)",
+    "branch": "Substance Use",
+    "counted": "Times an illegal drug or a prescription medication was used non-medically",
+    "max": 1,
+    "line": 1,
+    "topic": "substances",
+    "listColumn": "Substances/Opioids",
+    "note": "One or more times is positive."
+  },
+  {
+    "id": "BBGS",
+    "name": "Brief Biosocial Gambling Screen, plus one question",
+    "branch": "Gambling",
+    "counted": "Three yes-or-no questions and the question about the relationship with gambling",
+    "max": 4,
+    "line": 1,
+    "topic": "gambling",
+    "listColumn": "Gambling",
+    "note": "One yes on the three questions is positive. The fourth question counts unless the answer is that the person never thinks about gambling."
+  },
+  {
+    "id": "Firearm",
+    "name": "Firearm access",
+    "branch": "Everyone",
+    "counted": "Firearm access answered yes",
+    "max": 1,
+    "line": 1,
+    "topic": "firearm_access",
+    "listColumn": "Firearms",
+    "note": "A yes shows the gun-safety resources."
+  }
+]

@@ -35,12 +35,6 @@ const loadResourcesJSON = async () => {
     RESOURCES_DB = [];
   }
 };
-const loadQuestionsJSON = async () => {
-  const url = '../static/questions.json';
-  const r = await fetch(url, { cache: 'no-cache' });
-  if (!r.ok) throw new Error(`Failed to load ${url}: HTTP ${r.status}`);
-  return r.json();
-};
 
 /* Backend endpoints — values come from static/config.js (PUTHH_CONFIG), which is
    loaded before this file. The literals below are only a fallback if config.js
@@ -94,64 +88,10 @@ function showToast(message) {
   setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 280); }, 1600);
 }
 
-/* Visibility rules for branching */
-function isVisible(question, answers) {
-  const c = question.showIf;
-  if (!c) return true;
-
-  const evalCond = (cond) => {
-    if (!cond) return true;
-    if (Array.isArray(cond.and)) return cond.and.every(evalCond);
-    if (Array.isArray(cond.or)) return cond.or.some(evalCond);
-    if (cond.not) return !evalCond(cond.not);
-
-    const qid = cond.questionId || cond.q;
-    if (!qid) return true;
-
-    const a = answers[qid];
-    if (a === undefined || a === null || (Array.isArray(a) && a.length === 0)) return false;
-
-    const arr = Array.isArray(a) ? a : [a];
-
-    if (cond.equals !== undefined) return a === cond.equals;
-    if (Array.isArray(cond.anyOf)) return arr.some(v => cond.anyOf.includes(v));
-    if (cond.notEquals !== undefined) return a !== cond.notEquals;
-    if (cond.contains !== undefined) return arr.includes(cond.contains);
-
-    return true;
-  };
-
-  return evalCond(c);
-}
-
-function isPotentiallyVisible(question, answers) {
-  const c = question.showIf;
-  if (!c) return true;
-
-  const evalCond = (cond) => {
-    if (!cond) return true;
-    if (Array.isArray(cond.and)) return cond.and.every(evalCond);
-    if (Array.isArray(cond.or)) return cond.or.some(evalCond);
-    if (cond.not) return !evalCond(cond.not);
-
-    const qid = cond.questionId || cond.q;
-    if (!qid) return true;
-
-    const a = answers[qid];
-    if (a === undefined || a === null || (Array.isArray(a) && a.length === 0)) return true;
-
-    const arr = Array.isArray(a) ? a : [a];
-
-    if (cond.equals !== undefined) return a === cond.equals;
-    if (Array.isArray(cond.anyOf)) return arr.some(v => cond.anyOf.includes(v));
-    if (cond.notEquals !== undefined) return a !== cond.notEquals;
-    if (cond.contains !== undefined) return arr.includes(cond.contains);
-
-    return true;
-  };
-
-  return evalCond(c);
-}
+/* The questions, their answers and the rules of branching come from static/survey-sheet.js:
+   the spreadsheet's four survey tabs, or the survey's built-in copy of them. The same file
+   holds isVisible / isPotentiallyVisible, the scores of the screens and the wording of the
+   results page. */
 
 async function captureBrowserGPS({
   highAccuracy = false,      // false reduces timeouts indoors; you can retry with true if needed
@@ -280,18 +220,6 @@ function tFmt(key, fallback, vars = {}) {
   return s;
 }
 
-/* Localized topic name (depression → depresión, …) */
-function tTopic(tag) {
-  const lang = getSelectedLanguage();
-  return (TRANSLATIONS[lang]?.topics?.[tag]) || (TRANSLATIONS.en?.topics?.[tag]) || tag;
-}
-
-/* Localized "why" reason (English source string → translated) */
-function tReason(reason) {
-  const lang = getSelectedLanguage();
-  return (TRANSLATIONS[lang]?.reasons?.[reason]) || reason;
-}
-
 function applyTranslations(lang) {
   const dict = TRANSLATIONS[lang] || {};
   const en = TRANSLATIONS.en || {};
@@ -321,8 +249,13 @@ function getLanguage() {
 
 /* Dynamic survey controller */
 class DynamicSurvey {
-  constructor(config) {
+  constructor(config, extra = {}) {
     this.config = config || { title: 'Survey', version: '1.0', settings: {}, questions: [] };
+    // the screens (Survey Scoring) and the wording of the results page (Survey Text);
+    // where they came from: 'spreadsheet' or 'built-in copy'
+    this.scoring = Array.isArray(extra.scoring) ? extra.scoring : [];
+    this.texts = extra.texts && typeof extra.texts === 'object' ? extra.texts : {};
+    this.source = extra.source || 'built-in copy';
     this.settings = {
       autoAdvanceSingle: !!config?.settings?.autoAdvanceSingle,
       requireNextOnMultiple: typeof config?.settings?.requireNextOnMultiple === 'boolean'
@@ -382,9 +315,8 @@ class DynamicSurvey {
       helpRestartBtn: document.getElementById('helpRestartBtn'),
       helpBtn: document.getElementById('helpBtn'),
       restartBtn: document.getElementById('restartBtn'),
-      whyLink: document.getElementById('whyLink'),
-      whyContent: document.getElementById('whyContent'),
-      whySection: document.getElementById('whySection'),
+      helpTools: document.querySelector('.help-container .help-tools'),
+      emailRow: document.querySelector('.help-container .unified-search-actions'),
       resourceSearch: document.getElementById('resourceSearch'),
       unifiedSearchWrap: document.querySelector('.unified-search-bar-wrap'),
       searchChipsContainer: document.getElementById('searchChipsContainer'),
@@ -418,11 +350,6 @@ class DynamicSurvey {
     this.dom.restartBtn?.addEventListener('click', () => this.restart());
     this.dom.helpBackBtn?.addEventListener('click', () => this.backToSummary());
     this.dom.helpRestartBtn?.addEventListener('click', () => this.restart());
-
-    this.dom.whyLink?.addEventListener('click', (e) => {
-      e.preventDefault();
-      this.toggleWhySection();
-    });
 
     // Unified search filter & typeahead dropdown listeners
     this.dom.resourceSearch?.addEventListener('input', () => {
@@ -748,6 +675,9 @@ class DynamicSurvey {
 
     this.dom.root.innerHTML = this.questions.map(q => this.tplQuestion(q)).join('');
     this.hydrateFromStorage();
+    // Answers kept from an earlier visit that belong to questions not on this path (or to
+    // questions the survey no longer has) are dropped now, not at the first new answer.
+    this.pruneHiddenAnswers();
 
     // Re-sync navHistory from storage. Re-inits after clearAllProgress()
     // (e.g. "Start Fresh") used to leak the previous attempt's in-memory
@@ -761,13 +691,22 @@ class DynamicSurvey {
     const visible = this.getVisibleIds();
     if (!visible.length) return this.showCompletion();
 
+    // Progress kept from an earlier visit counts only when it fits the survey as it stands: every
+    // required question before the saved position was answered on the way there. A half-finished
+    // survey from before the questions or their order changed does not fit: the person starts afresh.
+    const saved = this.getStoredCurrent();
+    if (saved && saved !== 'complete' && Object.keys(this.answers).length > 0 && !this.progressReached(saved)) {
+      this.answers = {};
+      this.clearAllProgress();
+      this.questions.forEach(q => this.getContainer(q.id)?.querySelectorAll('.option.selected').forEach(b => b.classList.remove('selected')));
+    }
+
     // Only restore a saved position when there is real progress (same
     // criteria as the DOMContentLoaded hasProgress() gate). A stray
     // dyn:currentId with no saved answers otherwise restores a mid-survey
     // question underneath the "Who is this for?" overlay — hitting the
     // exit ramp then "Back to beginning" then Begin landed users on that
     // stale question instead of Q1.
-    const saved = this.getStoredCurrent();
     const hasSavedAnswers = Object.keys(this.answers).length > 0;
     this.currentId = (hasSavedAnswers && visible.includes(saved)) ? saved : visible[0];
 
@@ -781,6 +720,16 @@ class DynamicSurvey {
     this.showQuestion(this.currentId, { pushHistory: true });
     this.updateProgress();
     this.updateBackButtonState();
+  }
+
+  /* Whether saved answers can have led to a saved position: every required question before it
+     that is on the person's path carries an answer. */
+  progressReached(step) {
+    const index = this.questions.findIndex(q => q.id === step);
+    if (index < 0) return false;
+    const mustAnswer = q => q.required || (q.type === 'multiple' && this.settings.requireNextOnMultiple);
+    const answered = q => { const a = this.answers[q.id]; return Array.isArray(a) ? a.length > 0 : typeof a === 'string' && a !== ''; };
+    return this.questions.slice(0, index).every(q => !isVisible(q, this.answers) || !mustAnswer(q) || answered(q));
   }
 
   /* Localized question/option text with English fallback */
@@ -832,14 +781,14 @@ class DynamicSurvey {
     // active selection onto the trigger so it shows the translated value.
     this.syncSortSelection();
 
-    // 3) Help page: re-render title/subtitle/cards/why in the new language
+    // 3) Help page: re-render title/subtitle/cards in the new language
     const helpVisible = this.dom.help?.classList.contains('active');
     if (helpVisible && this._lastHelpRender) {
       const zipVal = this.dom.zipInput?.value;
-      const local = this._localList;
       this.renderHelpResources(this._lastHelpRender);
       if (this.dom.zipInput && zipVal) this.dom.zipInput.value = zipVal;
-      if (local) this.renderLocalResources(local.list, local.place);
+      const local = this._localList;
+      if (local && !this.resultsMode()) this.renderLocalResources(local.list, local.place);
       if (this._helpShowsUrgent) {
         if (this.dom.helpTitle) this.dom.helpTitle.textContent = t('urgent.title', 'Immediate Support');
         if (this.dom.helpSubtitle) this.dom.helpSubtitle.textContent = t('urgent.subtitle', 'If there is immediate danger, call 911. These resources can help right now — crisis lines are listed first.');
@@ -847,12 +796,6 @@ class DynamicSurvey {
     } else {
       // Off-screen: still refresh the back-button label for the stored origin
       this.updateHelpNavButtons();
-    }
-
-    // 4) "Why" toggle link label
-    if (this.dom.whyLink && this.dom.whyContent) {
-      const open = this.dom.whyContent.style.display === 'block';
-      this.dom.whyLink.textContent = open ? t('help.whyHide', 'Hide details') : t('help.why', 'Why are we showing you these resources?');
     }
   }
 
@@ -1258,88 +1201,27 @@ class DynamicSurvey {
     this._lastHelpRender = { all, from }; // remembered so the page can always re-render
     this.updateHelpNavButtons();
 
+    // The results of a finished survey: the resources of every screen that matched
+    if (this.resultsMode()) return this.renderResults();
+
     const grid = this.dom.helpGrid; if (!grid) return;
-
-    // Firearm crisis check: boost crisis resources + show warning banner
-    const firearmCrisis = this.isFirearmCrisis();
-    const crisisFirst = (list) => {
-      if (!firearmCrisis) return list;
-      return list.slice().sort((a, b) => {
-        const aCrisis = (a.risk || 999) === 1 ? 0 : 1;
-        const bCrisis = (b.risk || 999) === 1 ? 0 : 1;
-        if (aCrisis !== bCrisis) return aCrisis - bCrisis;
-        return (a.risk || 999) - (b.risk || 999);
-      });
-    };
-
-    let cards = [];
-    let grouped = null; // { recommended, others } when relevance partition applies
-    if (all) {
-      if (this.dom.helpTitle) this.dom.helpTitle.textContent = t('help.allTitle', 'Resources');
-      if (this.dom.helpSubtitle) this.dom.helpSubtitle.textContent = t('help.allSubtitle', 'Browse the full list of available resources.');
-      cards = crisisFirst((RESOURCES_DB || []).slice()
-        .sort((a, b) => (a.risk || 999) - (b.risk || 999)));
-    } else {
-      const topics = this.computeSelectedTopics();
-      const copy = this.helpCopyFromResponses(topics);
-      if (this.dom.helpTitle) this.dom.helpTitle.textContent = copy.title;
-      if (this.dom.helpSubtitle) this.dom.helpSubtitle.textContent = copy.subtitle;
-
-      // Partition (never hide): survey-relevant first, everything else after a divider
-      const byRisk = (a, b) => (a.risk || 999) - (b.risk || 999);
-      const matches = (r) => (Array.isArray(r.tags) ? r.tags.map(t => String(t).toLowerCase()) : []).some(t => topics.has(t));
-      const recommended = crisisFirst((RESOURCES_DB || []).filter(matches).sort(byRisk));
-      const others = crisisFirst((RESOURCES_DB || []).filter(r => !matches(r)).sort(byRisk));
-      cards = recommended.concat(others);
-      grouped = { recommended, others };
-    }
-
-    // Firearm crisis warning banner (prepended to grid)
-    const firearmBanner = firearmCrisis ? `
-      <div class="firearm-crisis-banner">
-        <i class="fas fa-triangle-exclamation"></i>
-        <div>
-          <strong>If you are in crisis or considering suicide, please call or text 988 now.</strong>
-          <p>Firearm access combined with emotional distress significantly increases risk. Help is available right now — crisis lines are listed first below.</p>
-        </div>
-      </div>
-    ` : '';
-
-    this._renderedCards = cards; // cache for search + email (spans BOTH groups)
-
-    const noMatchCard = `
-        <div class="help-card">
-          <h4>${t('noMatch.title', 'No resources matched.')}</h4>
-          <div class="help-meta">${t('noMatch.meta', 'Check back later. In the meantime, consider checking in on your friends!')}</div>
-          <div class="help-actions">
-            <button class="chip" type="button" id="seeAllAnywayBtn"><i class="fas fa-list"></i> ${t('noMatch.seeAll', 'See resources anyway')}</button>
-          </div>
-        </div>
-      `;
-
-    if (grouped) {
-      grid.innerHTML = firearmBanner + this.groupedCardsHTML(grouped.recommended, grouped.others,
-        card => this.helpCardHTML(card), noMatchCard);
-    } else {
-      grid.innerHTML = firearmBanner + (cards.length
-        ? cards.map(card => this.helpCardHTML(card)).join('')
-        : noMatchCard);
-    }
-
-    // H2: "See resources anyway" → show the full list
-    document.getElementById('seeAllAnywayBtn')?.addEventListener('click', () => {
-      this.renderHelpResources({ all: true, from: this.helpOrigin });
+    this.setHelpChrome({
+      title: from === 'summary' ? this.st('results.allTitle', t('help.allTitle', 'Resources')) : t('help.allTitle', 'Resources'),
+      subtitle: t('help.allSubtitle', 'Browse the full list of available resources.'), tools: true
     });
+    this._resultSections = null;
+    const cards = (RESOURCES_DB || []).slice().sort((a, b) => (a.risk || 999) - (b.risk || 999)); // crisis lines first
+    grid.innerHTML = cards.map(card => this.helpCardHTML(card)).join('');
+
+    // The team's list goes back under its own heading (the results page shows it inside its sections)
+    if (this._localList) this.renderLocalResources(this._localList.list, this._localList.place);
+    else {
+      if (this.dom.localSection) this.dom.localSection.style.display = 'none';
+      if (this.dom.nationalTitle) this.dom.nationalTitle.style.display = 'none';
+    }
 
     // Reset search box on re-render
     if (this.dom.resourceSearch) { this.dom.resourceSearch.value = ''; }
-
-    if (!all) {
-      this.renderWhySection();
-      if (this.dom.whySection) this.dom.whySection.style.display = 'block';
-    } else {
-      if (this.dom.whySection) this.dom.whySection.style.display = 'none';
-    }
   }
 
   /* Localized national-resource fields (title/description/meta/action labels)
@@ -1377,43 +1259,6 @@ class DynamicSurvey {
             <div class="help-actions">${actions}</div>
         </div>
         `;
-  }
-
-  /* Relevance partition renderer shared by national + local grids.
-     NEVER hides anything: "Recommended for you" first, then a styled
-     divider and "More resources". Falls back gracefully when a group
-     is empty (no divider when there's nothing to divide). */
-  groupedCardsHTML(recommended, others, renderCard, emptyHTML = '') {
-    const rec = (recommended || []).map(renderCard).join('');
-    const more = (others || []).map(renderCard).join('');
-    if (!rec && !more) return emptyHTML;
-    if (!rec) return more; // nothing survey-relevant → flat list, no divider
-    if (!more) return rec;
-    return `
-      <div class="resource-group-heading recommended"><i class="fas fa-star" aria-hidden="true"></i> ${t('group.recommended', 'Recommended for you')}</div>
-      ${rec}
-      <div class="resource-divider" role="separator">
-        <span class="resource-divider-label">${t('group.more', 'More resources')}</span>
-      </div>
-      ${more}`;
-  }
-
-  /* Map a local-resource row's boolean topic fields to the survey topic set */
-  localTopicMatch(row, topicsSet) {
-    if (!topicsSet || !topicsSet.size) return false;
-    const truthy = (v) => v === true || String(v).toLowerCase() === 'true';
-    const MAP = {
-      depression: 'Mental Health',
-      alcohol: 'Alcohol',
-      substances: 'Substances/Opioids',
-      gambling: 'Gambling',
-      abuse: 'Abuse/Violence'
-    };
-    for (const tag of topicsSet) {
-      const field = MAP[tag];
-      if (field && truthy(row[field])) return true;
-    }
-    return false;
   }
 
   /* Max-distance slider label ("50 mi") kept in sync with the slider */
@@ -1842,18 +1687,20 @@ class DynamicSurvey {
       this.dom.helpGrid.querySelectorAll('.help-card').forEach(cardEl => {
         if (cardEl.id === 'searchNoMatch') return;
         const cardTitle = (cardEl.dataset.title || cardEl.querySelector('h4')?.textContent || '').trim().toLowerCase();
-        const cardText = cardEl.textContent.toLowerCase();
+        const cardText = (cardEl.textContent + ' ' + (cardEl.dataset.keywords || '')).toLowerCase();
+        const cardUnion = (cardEl.dataset.union || '').toLowerCase();
 
         let match = true;
 
         if (directTitle) {
           match = (cardTitle === directTitle || cardTitle.includes(directTitle));
         } else {
-          if (q && !this.matchQuery(cardText, q)) match = false;
+          if (q && !this.matchQuery(cardText, q) && !this.matchQuery(cardUnion, q)) match = false;
           if (tagChips.length > 0) {
-            // Match against data-tags attribute (space-separated tag values set in helpCardHTML)
+            // National cards carry their tags in data-tags (set in helpCardHTML); the team's cards
+            // (those with a data-union) are matched by their text, as in the local grid
             const cardTags = (cardEl.dataset.tags || '').toLowerCase().split(' ').filter(Boolean);
-            const hasTagMatch = tagChips.every(tc => cardTags.includes(tc));
+            const hasTagMatch = tagChips.every(tc => ('union' in cardEl.dataset) ? cardText.includes(tc) : cardTags.includes(tc));
             if (!hasTagMatch) match = false;
           }
           if (unionChips.length > 0) {
@@ -1863,12 +1710,17 @@ class DynamicSurvey {
         }
 
         cardEl.style.display = match ? '' : 'none';
-        if (match) n1++;
+        // on the results page the team's cards sit in this grid too, inside the sections
+        if (match) { if (cardEl.classList.contains('local-card')) n2++; else n1++; }
       });
     }
 
+    // On the results page the team's resources are listed once each inside the sections, and the
+    // grid under the list is hidden: it takes no part in the search or in the deduplication.
+    const localGridShown = !!this.dom.localSection && getComputedStyle(this.dom.localSection).display !== 'none';
+
     // 2. Local grid cards
-    if (this.dom.localGrid) {
+    if (this.dom.localGrid && localGridShown) {
       this.dom.localGrid.querySelectorAll('.help-card').forEach(cardEl => {
         if (cardEl.id === 'searchNoMatch') return;
         const cardTitle = (cardEl.dataset.title || cardEl.querySelector('h4')?.textContent || '').trim().toLowerCase();
@@ -1904,8 +1756,8 @@ class DynamicSurvey {
     // VISIBLE local card so every resource appears exactly once — the local
     // row (with union/address context) is the canonical entry.
     const normKey = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    const visibleLocal = [...(this.dom.localGrid?.querySelectorAll('.help-card') || [])]
-      .filter(c => c.id !== 'searchNoMatch' && c.style.display !== 'none');
+    const visibleLocal = localGridShown ? [...(this.dom.localGrid?.querySelectorAll('.help-card') || [])]
+      .filter(c => c.id !== 'searchNoMatch' && c.style.display !== 'none') : [];
     const localTitles = new Set(visibleLocal.map(c => normKey(c.dataset.title)).filter(Boolean));
     const localPhones = new Set(visibleLocal
       .flatMap(c => [...c.querySelectorAll('a[href^="tel:"]')].map(a => normKey(a.getAttribute('href'))))
@@ -1925,14 +1777,14 @@ class DynamicSurvey {
 
     // 4. Hide group headings/dividers when filtering
     [this.dom.helpGrid, this.dom.localGrid].forEach(grid => {
-      grid?.querySelectorAll('.resource-divider, .resource-group-heading').forEach(el => {
+      grid?.querySelectorAll('.resource-divider, .resource-group-heading, .results-reason, .results-topic').forEach(el => {
         el.style.display = hasFilter ? 'none' : '';
       });
     });
 
     // 4. Update ZIP status notice with filter count if local results exist
     if (this._zipResults && this.dom.zipStatus) {
-      const totalLocal = (this._localList?.list || []).length;
+      const totalLocal = this._zipResults.count ?? (this._localList?.list || []).length;
       const place = this._zipResults.place || '';
       const miles = (m) => Math.round(m / 1609.34);
       const list = this._localList?.list || [];
@@ -1940,9 +1792,9 @@ class DynamicSurvey {
         ? tFmt('zip.foundDist', ' — nearest is ~{d} mi away', { d: miles(list[0].distance) })
         : '';
       if (hasFilter && totalLocal > 0) {
-        this.dom.zipStatus.textContent = tFmt('zip.foundFiltered', 'Found {n} local resource(s) near {place}{dist} ({showing} matching active filters).', { n: totalLocal, place, dist, showing: n2 });
+        this.dom.zipStatus.textContent = tFmt('zip.foundFiltered', 'Found {n} local resource(s) near {place}{dist} ({showing} matching active filters).', { n: totalLocal, place, dist, showing: this.resultsMode() ? n1 + n2 : n2 });
       } else if (totalLocal > 0) {
-        this.dom.zipStatus.textContent = tFmt('zip.found', 'Found {n} local resource(s) near {place}{dist}. National resources are listed below.', { n: totalLocal, place, dist });
+        this.dom.zipStatus.textContent = this.zipFoundMessage(totalLocal, place, dist);
       }
     }
 
@@ -2004,20 +1856,20 @@ class DynamicSurvey {
       const list = this.expandLocalRows(Array.isArray(data.resources) ? data.resources : []);
       const place = data.zip_code_info ? `${data.zip_code_info.city}, ${data.zip_code_info.state}` : zip;
 
-      this._zipResults = { list, place };
+      this._zipResults = { list, place, count: list.length };
       this.updateSliderLockState();
       this.syncSortOptions();
       this.refreshLocalResults();
 
       if (list.length === 0) {
         setStatus(tFmt('zip.none', 'No local resources were found within 100 miles of {place}. Showing national resources below.', { place }));
-        this.renderHelpResources({ all: true, from: this.helpOrigin });
+        if (!this.resultsMode()) this.renderHelpResources({ all: true, from: this.helpOrigin });
       } else {
         const miles = (m) => Math.round(m / 1609.34);
         const dist = list[0]?.distance != null
           ? tFmt('zip.foundDist', ' — nearest is ~{d} mi away', { d: miles(list[0].distance) })
           : '';
-        setStatus(tFmt('zip.found', 'Found {n} local resource(s) near {place}{dist}. National resources are listed below.', { n: list.length, place, dist }));
+        setStatus(this.zipFoundMessage(list.length, place, dist));
       }
 
       if (this.dom.zipClearBtn) this.dom.zipClearBtn.style.display = '';
@@ -2030,12 +1882,20 @@ class DynamicSurvey {
       this.syncSortOptions();
       this.refreshLocalResults();
       setStatus(tFmt('zip.none', 'No local resources were found for ZIP {place}. Showing national resources below.', { place: zip }), false);
-      this.renderHelpResources({ all: true, from: this.helpOrigin });
+      if (!this.resultsMode()) this.renderHelpResources({ all: true, from: this.helpOrigin });
       if (this.dom.zipClearBtn) this.dom.zipClearBtn.style.display = '';
       this.updateZipPopoverLabel();
     } finally {
       if (this.dom.zipSearchBtn) this.dom.zipSearchBtn.disabled = false;
     }
+  }
+
+  /* The line under the ZIP box after a lookup. Only the full list has the national resources
+     "below"; on the results page the team's resources stand inside the sections. */
+  zipFoundMessage(n, place, dist) {
+    return this.resultsMode()
+      ? tFmt('zip.foundResults', 'Found {n} local resource(s) near {place}{dist}. Those for your topics are shown with their distance.', { n, place, dist })
+      : tFmt('zip.found', 'Found {n} local resource(s) near {place}{dist}. National resources are listed below.', { n, place, dist });
   }
 
   /* Fetch the full resource list once (max-radius=-1 → no ZIP, no distance) and cache it. */
@@ -2361,78 +2221,88 @@ class DynamicSurvey {
 
     this.renderLocalResources(list, place);
   }
-  /* Convert a raw backend resource row into a help-card and render local section */
-  renderLocalResources(list, place) {
-    const grid = this.dom.localGrid;
-    const section = this.dom.localSection;
-    if (!grid || !section) return;
+  /* One row of the team's list: its name, its links and the card made from them. Used by the
+     full list and by the sections of the results page. */
+  localHeader(r) {
+    const title = String(this.field(r, 'title') || '').trim();
+    const union = String(this.field(r, 'Union/Contractor') || '').trim();
+    if (!this.isNA(title)) return title;
+    return !this.isNA(union) ? union : t('local.fallbackName', 'Local resource');
+  }
 
+  /* Phone, text line, e-mail, website and meeting link; `phone` marks the numbers a national
+     card can share (the card then stands in for this row) */
+  localLinks(r) {
+    const links = [];
+    const phone = this.field(r, 'phone number');
+    if (phone && /\d/.test(String(phone))) {
+      const ext = this.field(r, 'extension');
+      const extTxt = !this.isNA(ext) ? ` (${String(ext).trim()})` : '';
+      links.push({ icon: 'fas fa-phone', label: `${String(phone).trim()}${extTxt}`, href: `tel:${String(phone).replace(/[^\d+]/g, '')}`, phone: true });
+    }
+    const textLine = this.field(r, 'text line');
+    if (textLine && !this.isNA(textLine) && /\d/.test(String(textLine))) {
+      links.push({ icon: 'fas fa-comment-dots', label: `${t('local.text', 'Text')} ${String(textLine).trim()}`, href: `sms:${String(textLine).replace(/[^\d+]/g, '')}`, phone: true });
+    }
+    const email = this.field(r, 'email');
+    if (email && String(email).includes('@')) links.push({ icon: 'fas fa-envelope', label: t('local.email', 'Email'), href: `mailto:${email}` });
+    const web = this.field(r, 'web address');
+    if (web && /^https?:\/\//i.test(String(web))) links.push({ icon: 'fas fa-globe', label: t('local.website', 'Website'), href: String(web), blank: true });
+    const calRaw = this.field(r, 'calendar/zoom invite');
+    const calUrl = !this.isNA(calRaw) ? String(calRaw).trim() : '';
+    if (/^https?:\/\//i.test(calUrl)) links.push({ icon: 'fas fa-video', label: t('local.calendar', 'Meeting Link'), href: calUrl, blank: true });
+    return links;
+  }
+
+  truthy(v) {
+    return v === true || String(v).toLowerCase() === 'true';
+  }
+
+  localCardHTML(r) {
     const miles = (m) => (m == null ? null : Math.round(m / 1609.34));
-    const truthy = (v) => v === true || String(v).toLowerCase() === 'true';
+    // Topic support rendered as chips (icon + label) instead of a plain sentence
+    const TOPIC_META = [
+      ['Mental Health', 'fa-brain'],
+      ['Alcohol', 'fa-wine-glass'],
+      ['Substances/Opioids', 'fa-pills'],
+      ['Abuse/Violence', 'fa-shield-halved'],
+      ['Gambling', 'fa-dice'],
+      ['Firearms', 'fa-gun']
+    ];
+    const chips = TOPIC_META
+      .filter(([key]) => this.truthy(this.field(r, key)))
+      .map(([key, icon]) => `<span class="topic-chip"><i class="fas ${icon}" aria-hidden="true"></i>${t('ltag.' + key, key)}</span>`);
 
-    const cardHTML = (r) => {
-      // Topic support rendered as chips (icon + label) instead of a plain sentence
-      const TOPIC_META = [
-        ['Mental Health', 'fa-brain'],
-        ['Alcohol', 'fa-wine-glass'],
-        ['Substances/Opioids', 'fa-pills'],
-        ['Abuse/Violence', 'fa-shield-halved'],
-        ['Gambling', 'fa-dice'],
-        ['Firearms', 'fa-gun'],
-      ];
-      const chips = TOPIC_META
-        .filter(([key]) => truthy(this.field(r, key)))
-        .map(([key, icon]) => `<span class="topic-chip"><i class="fas ${icon}" aria-hidden="true"></i>${t('ltag.' + key, key)}</span>`);
+    // Header: the resource's actual title; union/contractor as a sub-line when present
+    const header = this.localHeader(r);
+    const union = String(this.field(r, 'Union/Contractor') || '').trim();
+    const subline = (!this.isNA(union) && union.toLowerCase() !== header.toLowerCase())
+      ? `<div class="local-union-sub"><i class="fas fa-people-group" aria-hidden="true"></i><span>${union}</span></div>`
+      : '';
 
-      // Header: the resource's actual title; union/contractor as a sub-line when present
-      const title = String(this.field(r, 'title') || '').trim();
-      const union = String(this.field(r, 'Union/Contractor') || '').trim();
-      const header = !this.isNA(title)
-        ? title
-        : (!this.isNA(union) ? union : t('local.fallbackName', 'Local resource'));
-      const subline = (!this.isNA(union) && union.toLowerCase() !== header.toLowerCase())
-        ? `<div class="local-union-sub"><i class="fas fa-people-group" aria-hidden="true"></i><span>${union}</span></div>`
-        : '';
+    const actions = this.localLinks(r).map(a => `<a class="chip" href="${a.href}"${a.blank ? ' target="_blank" rel="noopener noreferrer"' : ''}><i class="${a.icon}"></i> ${a.label}</a>`);
 
-      const actions = [];
-      const phone = this.field(r, 'phone number');
-      if (phone && /\d/.test(String(phone))) {
-        const ext = this.field(r, 'extension');
-        const extTxt = !this.isNA(ext) ? ` (${String(ext).trim()})` : '';
-        actions.push(`<a class="chip" href="tel:${String(phone).replace(/[^\d+]/g, '')}"><i class="fas fa-phone"></i> ${String(phone).trim()}${extTxt}</a>`);
-      }
-      const textLine = this.field(r, 'text line');
-      if (textLine && !this.isNA(textLine) && /\d/.test(String(textLine))) {
-        actions.push(`<a class="chip" href="sms:${String(textLine).replace(/[^\d+]/g, '')}"><i class="fas fa-comment-dots"></i> ${t('local.text', 'Text')} ${String(textLine).trim()}</a>`);
-      }
-      const email = this.field(r, 'email');
-      if (email && String(email).includes('@')) actions.push(`<a class="chip" href="mailto:${email}"><i class="fas fa-envelope"></i> ${t('local.email', 'Email')}</a>`);
-      const web = this.field(r, 'web address');
-      if (web && /^https?:\/\//i.test(String(web))) actions.push(`<a class="chip" href="${web}" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe"></i> ${t('local.website', 'Website')}</a>`);
-      const calRaw = this.field(r, 'calendar/zoom invite');
-      const calUrl = !this.isNA(calRaw) ? String(calRaw).trim() : '';
-      if (/^https?:\/\//i.test(calUrl)) actions.push(`<a class="chip" href="${calUrl}" target="_blank" rel="noopener noreferrer"><i class="fas fa-video"></i> ${t('local.calendar', 'Meeting Link')}</a>`);
+    const d = miles(r.distance);
+    const badge = d != null
+      ? `<span class="distance-badge"><i class="fas fa-route" aria-hidden="true"></i> ${tFmt('local.milesAway', '~{d} mi away', { d })}</span>`
+      : '';
+    const addr = this.field(r, 'physical address');
+    const address = !this.isNA(addr)
+      ? `<div class="local-address"><i class="fas fa-location-dot" aria-hidden="true"></i><span>${addr}</span></div>`
+      : '';
+    const notes = this.field(r, 'notes');
+    const notesHtml = !this.isNA(notes)
+      ? `<div class="local-notes">${notes}</div>`
+      : '';
+    // Calendar/Zoom details: URL handled above as an action chip; free text
+    // (e.g. "Zoom: 822 5160 8337, Passcode: 625319") becomes an info line
+    const calRaw = this.field(r, 'calendar/zoom invite');
+    const calLine = (!this.isNA(calRaw) && !/^https?:\/\//i.test(String(calRaw).trim()))
+      ? `<div class="local-address"><i class="fas fa-video" aria-hidden="true"></i><span>${String(calRaw).trim()}</span></div>`
+      : '';
 
-      const d = miles(r.distance);
-      const badge = d != null
-        ? `<span class="distance-badge"><i class="fas fa-route" aria-hidden="true"></i> ${tFmt('local.milesAway', '~{d} mi away', { d })}</span>`
-        : '';
-      const addr = this.field(r, 'physical address');
-      const address = !this.isNA(addr)
-        ? `<div class="local-address"><i class="fas fa-location-dot" aria-hidden="true"></i><span>${addr}</span></div>`
-        : '';
-      const notes = this.field(r, 'notes');
-      const notesHtml = !this.isNA(notes)
-        ? `<div class="local-notes">${notes}</div>`
-        : '';
-      // Calendar/Zoom details: URL handled above as an action chip; free text
-      // (e.g. "Zoom: 822 5160 8337, Passcode: 625319") becomes an info line
-      const calLine = (calUrl && !/^https?:\/\//i.test(calUrl))
-        ? `<div class="local-address"><i class="fas fa-video" aria-hidden="true"></i><span>${calUrl}</span></div>`
-        : '';
-
-      const keywords = String(this.field(r, 'alt filter keywords') || '').trim();
-      return `
+    const keywords = String(this.field(r, 'alt filter keywords') || '').trim();
+    return `
         <div class="help-card local-card" data-title="${header.replace(/"/g, '&quot;')}" data-union="${(union || '').replace(/"/g, '&quot;')}" data-keywords="${keywords.replace(/"/g, '&quot;')}">
           <div class="help-card-header">
             <h4>${header}</h4>
@@ -2445,7 +2315,20 @@ class DynamicSurvey {
           ${calLine}
           ${actions.length ? `<div class="help-actions">${actions.join('')}</div>` : ''}
         </div>`;
-    };
+  }
+
+  /* Draw the team's list into its grid. On the results page the rows are shown inside the
+     sections instead: only the (re-)sorted list is kept, and the page is drawn again. */
+  renderLocalResources(list, place) {
+    const grid = this.dom.localGrid;
+    const section = this.dom.localSection;
+    if (!grid || !section) return;
+
+    if (this.resultsMode()) {
+      this._localList = { list, place };
+      if (this.dom.help?.classList.contains('active')) this.renderResults();
+      return;
+    }
 
     const emptyHTML = `
         <div class="help-card empty-search-card" style="grid-column: 1 / -1;">
@@ -2455,15 +2338,7 @@ class DynamicSurvey {
           </p>
         </div>`;
 
-    if (this._localSort === 'relevance' && list.length) {
-      // Relevance view: partition into Recommended / More (never hide)
-      const topics = this.computeSelectedTopics();
-      const recommended = list.filter(r => this.localTopicMatch(r, topics));
-      const others = list.filter(r => !this.localTopicMatch(r, topics));
-      grid.innerHTML = this.groupedCardsHTML(recommended, others, cardHTML, emptyHTML);
-    } else {
-      grid.innerHTML = list.length ? list.map(cardHTML).join('') : emptyHTML;
-    }
+    grid.innerHTML = list.length ? list.map(r => this.localCardHTML(r)).join('') : emptyHTML;
 
     // Title reflects the active mode: ZIP proximity vs. the full local list
     const titleEl = section.querySelector('.local-resources-title');
@@ -2497,31 +2372,39 @@ class DynamicSurvey {
     if (Array.isArray(this._allLocalResources)) this.refreshLocalResults();
   }
 
-  /* H6: email results to oneself via prefilled mailto: */
-  emailResults() {
-    const topics = this.computeSelectedTopics();
-    const topicList = Array.from(topics).map(tag => tTopic(tag));
-    const cards = Array.isArray(this._renderedCards) ? this._renderedCards : [];
-
+  /* The text of the e-mail: the same sections as the results page (at most 15 resources) */
+  emailLines() {
     const lines = [];
     lines.push(t('email.line1', 'My Protecting Under the Hard Hat results'));
     lines.push('');
-    if (topicList.length) {
-      lines.push(tFmt('email.topics', 'Areas my responses pointed to: {topics}', { topics: topicList.join(', ') }));
-      lines.push('');
-    }
-    lines.push(t('email.recommended', 'Recommended resources:'));
-    cards.slice(0, 15).forEach(card => {
-      const l = this.localizedResource(card);
-      lines.push(`- ${l.title}${l.description ? `: ${l.description}` : ''}`);
-      l.actions.forEach(a => {
-        if (a.href && !a.href.startsWith('#')) lines.push(`    ${a.label}: ${a.href.replace(/^tel:|^sms:|^mailto:/, m => m)}`);
+    const sections = this.resultsMode() ? (this._resultSections || []) : [];
+    if (!sections.length) {
+      lines.push(this.st('results.noMatchLead', 'Thank you for taking the survey. Based on your answers, no specific resources were matched.'));
+      lines.push(`${this.st('results.seeAll', 'See all of our resources')}: ${SURVEY_PUBLIC_URL}?resources=1`);
+    } else {
+      let listed = 0;
+      const card = (title, description, links) => {
+        if (listed >= 15) return;
+        listed++;
+        lines.push(`- ${title}${description ? `: ${description}` : ''}`);
+        links.forEach(a => { if (a.href && !a.href.startsWith('#')) lines.push(`    ${a.label}: ${a.href.replace(/^tel:|^sms:|^mailto:/, m => m)}`); });
+      };
+      sections.forEach(s => {
+        lines.push(s.reasons.length ? s.reasons.join(' ') : this.st('results.matchedTitle', 'Resources for you'));
+        lines.push(s.title, '');
+        s.national.forEach(c => { const l = this.localizedResource(c); card(l.title, l.description, l.actions); });
+        s.local.forEach(r => card(this.localHeader(r), '', this.localLinks(r)));
+        lines.push('');
       });
-    });
-    lines.push('');
+    }
     lines.push(t('email.disclaimer', 'This is not a diagnosis. If you are concerned about your wellbeing, consider talking to a qualified professional.'));
     lines.push(`${t('email.survey', 'Survey:')} ${SURVEY_PUBLIC_URL}`);
+    return lines;
+  }
 
+  /* H6: email results to oneself via a prefilled mailto */
+  emailResults() {
+    const lines = this.emailLines();
     const subject = encodeURIComponent(t('email.subject', 'My Wellbeing Survey Results — Protecting Under the Hard Hat'));
     const body = encodeURIComponent(lines.join('\n'));
     window.location.href = `mailto:?subject=${subject}&body=${body}`;
@@ -2645,162 +2528,6 @@ class DynamicSurvey {
     showToast(t('feedback.thanks', 'Thanks for the feedback!'));
   }
 
-  renderWhySection() {
-    const topicsMap = this.computeSelectedTopicsWithReasons();
-    const content = this.dom.whyContent;
-    if (!content) return;
-
-    let html = `<p class="why-lead">${t('help.whyLead', 'Your responses indicated the following information:')}</p>`;
-    topicsMap.forEach((entry, tag) => {
-      const mergedReasons = new Set([...entry.groupReasons, ...entry.reasons]);
-      if (mergedReasons.size > 0) {
-        const tagName = tTopic(tag);
-        const tagLabel = tagName.charAt(0).toUpperCase() + tagName.slice(1);
-        html += `<div class="why-group">
-          <strong>${tFmt('help.whyGroup', '{tag} Support:', { tag: tagLabel })}</strong>
-          <ul>
-            ${Array.from(mergedReasons).map(r => `<li>${tReason(r)}</li>`).join('')}
-          </ul>
-        </div>`;
-      }
-    });
-
-    content.innerHTML = html.length > 70 ? html : `<p>${t('help.whyGeneral', 'Your responses suggest general wellbeing support.')}</p>`;
-  }
-
-  toggleWhySection() {
-    const container = this.dom.whyContent;
-    const link = this.dom.whyLink;
-    if (!container || !link) return;
-
-    const isHidden = container.style.display === 'none' || !container.style.display;
-    container.style.display = isHidden ? 'block' : 'none';
-    link.textContent = isHidden ? t('help.whyHide', 'Hide details') : t('help.why', 'Why are we showing you these resources?');
-  }
-  selectedTopicsObject() {
-    const set = this.computeSelectedTopics();
-    const known = new Set((RESOURCES_DB || []).flatMap(r => Array.isArray(r.tags) ? r.tags.map(t => String(t).toLowerCase()) : []));
-    if (!known.size) ['depression', 'alcohol', 'substances', 'abuse'].forEach(t => known.add(t));
-    const obj = {}; known.forEach(t => { obj[t] = set.has(t); }); return obj;
-  }
-  computeUrgencyLevel() {
-    const a = this.answers;
-    let highest = 'low';
-    const urgencyMap = { 'low': 0, 'moderate': 1, 'urgent': 2 };
-    const revMap = ['low', 'moderate', 'urgent'];
-
-    Object.keys(a).forEach(qid => {
-      const q = this.getQuestion(qid); if (!q) return;
-      const val = a[qid];
-      const check = (oid) => {
-        const o = (q.options || []).find(opt => String(opt.id) === String(oid));
-        if (o && o.urgency && urgencyMap[o.urgency] > urgencyMap[highest]) {
-          highest = o.urgency;
-        }
-      };
-      if (Array.isArray(val)) val.forEach(check);
-      else if (val != null) check(val);
-    });
-    return highest;
-  }
-
-  /* Firearm + high-risk check: user answered "Yes" to firearm access
-     AND screened with urgent risk level (depression, substances, gambling) */
-  isFirearmCrisis() {
-    const topics = this.computeSelectedTopics();
-    if (!topics.has('firearm_access')) return false;
-    return this.computeUrgencyLevel() === 'urgent';
-  }
-
-  computeSelectedTopicsWithReasons() {
-    const topics = new Map(), removes = new Set(), a = this.answers;
-    const getOpt = (q, id) => (q.options || []).find(o => String(o.id) === String(id)) || null;
-
-    const addTopic = (tag, reason, groupReason) => {
-      tag = tag.toLowerCase();
-      if (!topics.has(tag)) topics.set(tag, { reasons: new Set(), groupReasons: new Set() });
-      const entry = topics.get(tag);
-      if (groupReason) entry.groupReasons.add(groupReason);
-      else if (reason) entry.reasons.add(reason);
-    };
-
-    const addTags = (o, q) => {
-      const cands = [o?.indicates, o?.topics, o?.topicAdds, o?.tagsAdd];
-      const tags = [];
-      for (const c of cands) if (Array.isArray(c) && c.length) tags.push(...c.map(x => String(x).toLowerCase()));
-
-      tags.forEach(t => addTopic(t, o.reason, o.groupReason));
-    };
-
-    const remTags = (o) => {
-      const cands = [o?.indicatesRemove, o?.topicRemoves, o?.tagsRemove];
-      for (const c of cands) if (Array.isArray(c) && c.length) return c.map(x => String(x).toLowerCase());
-      return [];
-    };
-
-    const evalCond = (cond) => {
-      if (!cond) return false;
-      if (Array.isArray(cond.all)) return cond.all.every(evalCond);
-      if (Array.isArray(cond.any)) return cond.any.some(evalCond);
-      if (cond.not) return !evalCond(cond.not);
-      if (typeof cond.exists === 'string') {
-        const v = a[cond.exists];
-        return v !== undefined && v !== null && (!Array.isArray(v) || v.length > 0);
-      }
-      const qid = cond.q || cond.questionId; if (!qid) return false;
-      const v = a[qid], arr = Array.isArray(v) ? v : v != null ? [v] : [];
-      if (cond.equals !== undefined) return v === cond.equals;
-      if (Array.isArray(cond.anyOf)) return arr.some(x => cond.anyOf.includes(x));
-      if (cond.notEquals !== undefined) return v !== cond.notEquals;
-      return false;
-    };
-
-    const rules = Array.isArray(this.config?.topicRules) ? this.config.topicRules
-      : Array.isArray(this.config?.settings?.topicRules) ? this.config.settings.topicRules : [];
-
-    rules.forEach(r => {
-      const when = r.when || r.if || r.condition; if (!when) return;
-      if (evalCond(when)) {
-        (r.add || []).forEach(t => addTopic(t, r.reason, r.groupReason));
-        (r.remove || []).forEach(t => removes.add(String(t).toLowerCase()));
-      }
-    });
-
-    Object.keys(a).forEach(qid => {
-      const q = this.getQuestion(qid); if (!q) return;
-      const val = a[qid];
-      if (q.type === 'single' && typeof val === 'string') {
-        const o = getOpt(q, val); if (!o) return;
-        addTags(o, q);
-        remTags(o).forEach(t => removes.add(t));
-      }
-      if (q.type === 'multiple' && Array.isArray(val)) {
-        const ex = new Set((q.exclusiveOptionIds || []).map(String));
-        const isExcl = (id) => ex.has(String(id)) || !!getOpt(q, id)?.exclusive;
-        const onlyExcl = val.length > 0 && val.every(isExcl);
-        if (onlyExcl) {
-          val.forEach(id => {
-            const o = getOpt(q, id); if (!o) return;
-            remTags(o).forEach(t => removes.add(t));
-          });
-          return;
-        }
-        val.forEach(id => {
-          if (isExcl(id)) return;
-          const o = getOpt(q, id); if (!o) return;
-          addTags(o, q);
-          remTags(o).forEach(t => removes.add(t));
-        });
-      }
-    });
-
-    removes.forEach(t => topics.delete(t));
-    if (topics.size === 0) {
-      (this.settings.defaultTopics || []).forEach(t => addTopic(t, null, null));
-    }
-    return topics;
-  }
-
   /* Helpers for consistent question numbering across all payloads */
   getQuestionPrefix(qId) {
     const q = this.getQuestion(qId);
@@ -2817,27 +2544,109 @@ class DynamicSurvey {
     return result;
   }
 
-  computeSelectedTopics() {
-    return new Set(this.computeSelectedTopicsWithReasons().keys());
+  /* ---- The results of a finished survey ---- */
+
+  /* True while the resources page shows the results of the survey (not the full list) */
+  resultsMode() {
+    const last = this._lastHelpRender;
+    return !!(last && !last.all && last.from === 'summary');
   }
-  helpCopyFromResponses(topicsSet) {
-    const level = this.computeUrgencyLevel();
-    const list = Array.from(topicsSet).map(tag => tTopic(tag));
-    const and = t('topics.and', ' and ');
-    const human = list.length ? list.join(', ').replace(/, ([^,]*)$/, `${and}$1`) : t('topics.general', 'general wellbeing');
-    if (level === 'urgent') return {
-      title: t('copy.urgentTitle', 'Urgent Support Options'),
-      subtitle: tFmt('copy.urgentSub', 'Based on your responses, here are resources for {topics}. If there’s immediate danger, call your local emergency number.', { topics: human })
-    };
-    if (level === 'moderate') return {
-      title: t('copy.modTitle', 'Support and Self‑Help Resources'),
-      subtitle: tFmt('copy.modSub', 'Here are supportive resources for {topics}. Consider reaching out for professional advice if things feel tough.', { topics: human })
-    };
-    return {
-      title: t('copy.lowTitle', 'Wellbeing Tips & Helpful Resources'),
-      subtitle: tFmt('copy.lowSub', 'You reported lower concern. Explore these resources for {topics}, and keep them handy if you ever need extra support.', { topics: human })
-    };
+
+  /* One line of the Survey Text tab in the chosen language; `fallback` is the built-in wording */
+  st(id, fallback, vars) {
+    return surveyText(this.texts, id, getSelectedLanguage(), fallback, vars);
   }
+
+  /* The score of every screen for the answers given so far (static/survey-sheet.js) */
+  computeScores() {
+    return screenScores(this.questions, this.scoring, this.answers);
+  }
+
+  /* Heading, subtitle and tools of the resources page; an empty text hides its element */
+  setHelpChrome({ title = '', subtitle = '', tools = true } = {}) {
+    if (this.dom.helpTitle) { this.dom.helpTitle.textContent = title; this.dom.helpTitle.style.display = title ? '' : 'none'; }
+    if (this.dom.helpSubtitle) { this.dom.helpSubtitle.textContent = subtitle; this.dom.helpSubtitle.style.display = subtitle ? '' : 'none'; }
+    [this.dom.helpTools, this.dom.emailRow].forEach(el => { if (el) el.style.display = tools ? '' : 'none'; });
+  }
+
+  /* The sections of the results page, in the order of the Survey Scoring tab: one per topic whose
+     screen matched, each opened by the reason lines of its screens. A section holds the national
+     resources of the topic (crisis lines first) and the team's resources flagged for it. Every
+     resource appears once on the page: the national card, which is translated, stands in for its
+     copy in the team's list. A matched topic that has no resource at all is left out. */
+  resultSections() {
+    const norm = v => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const number = href => /^(tel|sms):/i.test(String(href || '')) ? norm(String(href).replace(/[^\d]/g, '')) : '';
+    const byRisk = (a, b) => (a.risk || 999) - (b.risk || 999);
+    const nationalTitles = new Set(), nationalNumbers = new Set(), localTitles = new Set();
+    const local = this._localList?.list || [];
+    const sections = [];
+    this.computeScores().filter(s => s.matched).forEach(screen => {
+      const topic = screen.topic.toLowerCase();
+      let section = sections.find(x => x.key === topic);
+      if (!section) {
+        section = { key: topic, title: this.st(`topic.${screen.topic || screen.id}`, screen.name || screen.id), reasons: [], national: [], local: [] };
+        sections.push(section);
+      }
+      const reason = this.st(`reason.${screen.id}`, '', { score: screen.score, line: screen.line });
+      if (reason) section.reasons.push(reason);
+
+      (RESOURCES_DB || []).filter(card => (card.tags || []).some(tag => String(tag).toLowerCase() === topic)).sort(byRisk).forEach(card => {
+        const title = norm(card.title);
+        if (nationalTitles.has(title)) return;                      // already on the page, in an earlier section
+        nationalTitles.add(title);
+        (card.actions || []).forEach(a => { const n = number(a.href); if (n) nationalNumbers.add(n); });
+        section.national.push(card);
+      });
+      if (!screen.listColumn) return;
+      local.forEach(row => {
+        if (!this.truthy(this.field(row, screen.listColumn))) return;
+        const title = norm(this.localHeader(row));
+        const links = this.localLinks(row);
+        if (localTitles.has(title) || nationalTitles.has(title) || links.some(a => nationalNumbers.has(number(a.href)))) return;
+        localTitles.add(title);
+        section.local.push(row);
+      });
+    });
+    return sections.filter(s => s.national.length || s.local.length);
+  }
+
+  /* People who matched nothing see the closing text and one button that opens the full list. */
+  renderResults() {
+    const grid = this.dom.helpGrid; if (!grid) return;
+    this._resultSections = this.resultSections();
+    if (this.dom.localSection) this.dom.localSection.style.display = 'none';
+    if (this.dom.nationalTitle) this.dom.nationalTitle.style.display = 'none';
+
+    if (!this._resultSections.length) {
+      this.setHelpChrome({ title: '', subtitle: '', tools: false });
+      grid.innerHTML = `
+        <div class="results-ending">
+          <p class="results-lead">${esc(this.st('results.noMatchLead', 'Thank you for taking the survey. Based on your answers, no specific resources were matched.'))}</p>
+          <div class="help-actions">
+            <button class="chip" type="button" id="seeAllAnywayBtn"><i class="fas fa-list"></i> ${esc(this.st('results.seeAll', 'See all of our resources'))}</button>
+          </div>
+          <p class="results-close">${esc(this.st('results.noMatchClose', "Protecting Under the Hard Hat's purpose is to get resources in people's hands to both help and educate. Please share our site with friends and coworkers."))}</p>
+        </div>`;
+      document.getElementById('seeAllAnywayBtn')?.addEventListener('click', () => {
+        this.renderHelpResources({ all: true, from: this.helpOrigin });
+      });
+      return;
+    }
+
+    this.setHelpChrome({ title: this.st('results.matchedTitle', 'Resources for you'), subtitle: '', tools: true });
+    const place = this._localList?.place;
+    grid.innerHTML = this._resultSections.map(s => `
+      <div class="results-section">
+        ${s.reasons.map(r => `<p class="results-reason">${esc(r)}</p>`).join('')}
+        <h3 class="results-topic">${esc(s.title)}</h3>
+        ${s.national.map(card => this.helpCardHTML(card)).join('')}
+        ${s.local.length ? `
+        <div class="resource-divider" role="separator"><span class="resource-divider-label">${place ? t('local.title', 'Resources near you') : t('local.allTitle', 'Local resources')}</span></div>
+        ${s.local.map(row => this.localCardHTML(row)).join('')}` : ''}
+      </div>`).join('');
+  }
+
   showHelpPage() {
     const c = this.dom.completion, h = this.dom.help; if (!h) return;
     c?.classList.remove('active'); if (c) c.style.display = 'none';
@@ -2927,6 +2736,10 @@ class DynamicSurvey {
       platform: navigator.platform
     };
 
+    // The score of each screen (null when its questions were not asked), and the screens that
+    // matched for this person, as the spreadsheet's lines stood at the time
+    const scores = this.computeScores();
+
     // Pre-initialize all questions to null so unanswered ones appear explicitly.
     // The backend can find the last non-null entry to determine where user stopped.
     const allAnswers = {};
@@ -2947,6 +2760,8 @@ class DynamicSurvey {
         query,
         gps,
         answers: allAnswers,
+        scores: Object.fromEntries(scores.map(s => [`score_${s.id}`, s.score])),
+        matchedScreens: scores.filter(s => s.matched).map(s => s.id).join(','),
         clickedResources: [],
         deviceID: this.deviceID,
         sessionID: this.sessionID,
@@ -3132,11 +2947,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   await loadResourcesJSON();
 
-  let config;
-  try { config = await loadQuestionsJSON(); }
+  let data;
+  try { data = await loadSurveyData(); }
   catch (e) { console.error(e); showToast(t('toast.loadFailed', 'Failed to load survey questions.')); return; }
 
-  window.survey = new DynamicSurvey(config);
+  window.survey = new DynamicSurvey(data.config, data);
 
   // Resume / Mode logic
   const resumeOverlay = document.getElementById('resumeOverlay');
@@ -3176,9 +2991,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   resumeBtn?.addEventListener('click', () => {
     closeResume();
-    const step = localStorage.getItem('dyn:currentId');
-    if (step && step !== 'complete') {
-      window.survey.showQuestion(step, { pushHistory: true });
+    // the question the survey was put on by its own checks, never a stored position that is not on this path
+    if (window.survey.currentId) {
+      window.survey.showQuestion(window.survey.currentId, { pushHistory: true });
     }
   });
 

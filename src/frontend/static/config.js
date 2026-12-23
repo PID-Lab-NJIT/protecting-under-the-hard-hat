@@ -26,8 +26,14 @@ const PUTHH_CONFIG = {
   LINKS_SHEET_URL: CONTENT_SHEET_CSV + '&gid=1441889108',        // "Links": Name, What it is, URL
   RESOURCES_SHEET_URL: CONTENT_SHEET_CSV + '&gid=1888883986',    // "Resources": Section, Section intro, Title, Icon, Description, Link
   SITETEXT_SHEET_URL: CONTENT_SHEET_CSV + '&gid=1120409627',     // "Page Text": Page, Which text, Text
-  // In the spreadsheet but not read by the site yet: Order Materials, Survey
-  // Resources, Survey Questions, Survey Choices.
+  // The survey's four tabs. The survey page reads them on each load (it waits a few seconds for
+  // them); while a link is empty, or when the tabs cannot be used, the survey runs on its built-in
+  // copy (static/questions.json, survey-scoring.json, survey-text.json).
+  SURVEY_QUESTIONS_SHEET_URL: CONTENT_SHEET_CSV + '&gid=1142627538', // "Survey Questions": the questions, their order, who gets each one, the skip rules
+  SURVEY_CHOICES_SHEET_URL: CONTENT_SHEET_CSV + '&gid=1728246231',   // "Survey Choices": every answer, its text, the screen it counts for and its points
+  SURVEY_SCORING_SHEET_URL: CONTENT_SHEET_CSV + '&gid=741082145',    // "Survey Scoring": one row per screen: the line, its topic, its column in the team's list
+  SURVEY_TEXT_SHEET_URL: CONTENT_SHEET_CSV + '&gid=600247053',       // "Survey Text": the wording of the results page, in three languages
+  // In the spreadsheet but not read by the site yet: Order Materials, Survey Resources.
   // Google Form: Order Materials (iframe appends ?embedded=true)
   GOOGLE_FORM_URL: 'https://docs.google.com/forms/d/e/1FAIpQLScNOBfKAanjziMngN4BmT3u5t5XD_xUlo1_dXkkg3mvdpPFqQ/viewform',
   // Public-facing survey URL used in share/email text
